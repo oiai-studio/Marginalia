@@ -1,7 +1,9 @@
 {
   "schemaVersion": 1,
   "key": "2026-11-28",
-  "status": "sending",
+  "status": "smtp-accepted",
   "sha256": "d1eefde6fa3caa5d9e50eac65e697830e2ba94a673dd39bc908e70dd7fdb9f75",
-  "startedAt": "2026-11-28T17:31:47.991Z"
+  "startedAt": "2026-11-28T17:31:47.991Z",
+  "messageId": "<179588710925.2383.5006946099906991439@marginalia.local>",
+  "acceptedAt": "2026-11-28T17:31:51.647Z"
 }
