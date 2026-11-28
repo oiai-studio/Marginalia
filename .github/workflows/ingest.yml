@@ -88,6 +88,7 @@ jobs:
         with:
           name: research-run-${{ github.run_number }}
           path: .research-output/
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 30
 
