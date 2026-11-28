@@ -19,7 +19,9 @@
     "ready": "node scripts/ready.mjs",
     "pipeline:run": "node scripts/pipeline/run.mjs",
     "import:backlog": "node scripts/import/resolve-backlog.mjs",
-    "import:seed": "node scripts/import/seed-queue.mjs"
+    "import:seed": "node scripts/import/seed-queue.mjs",
+    "test:kindle": "node --test scripts/kindle/*.test.mjs && python3 -m unittest discover -s scripts/kindle -p \"test_*.py\"",
+    "kindle:prepare": "node scripts/kindle/run.mjs"
   },
   "dependencies": {
     "@ai-sdk/gateway": "^4.0.157",

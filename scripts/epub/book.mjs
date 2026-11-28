@@ -34,14 +34,15 @@ export function readPapers(edition) {
 }
 
 export function makeBook(edition, { proof = '01', overviews = null, glyphs = null } = {}) {
-  if (!/^[0-9]{2}$/.test(proof)) throw new Error('Proof number must have two digits.');
+  if (proof !== null && !/^[0-9]{2}$/.test(proof)) throw new Error('Proof number must have two digits.');
   const papers = readPapers(edition);
   if (overviews) {
     if (overviews.schemaVersion !== 1 || overviews.editionId !== edition.id) throw new Error('Overview supplement belongs to another edition.');
     for (let i = 0; i < papers.length; i++) {
       const snapshot = edition.papers[i];
       const record = overviews.papers?.[snapshot.fileName];
-      if (!record || record.snapshotSha256 !== snapshot.sha256 || typeof record.overview !== 'string' || !record.overview.trim()) {
+      if (!record) continue;
+      if (record.snapshotSha256 !== snapshot.sha256 || typeof record.overview !== 'string' || !record.overview.trim()) {
         throw new Error(`Missing or stale overview: ${snapshot.fileName}`);
       }
       papers[i].overview = validateOverview(record.overview);
@@ -50,8 +51,8 @@ export function makeBook(edition, { proof = '01', overviews = null, glyphs = nul
   const start = date(edition.window.start);
   const end = date(new Date(new Date(edition.window.end).getTime() - 86400000));
   const period = `${start} to ${end}`;
-  const title = `Marginalia | ${edition.id} | Proof ${proof}`;
-  const identifier = `urn:marginalia:edition:${edition.id}:proof:${proof}`;
+  const title = proof === null ? `Marginalia | ${end}` : `Marginalia | ${edition.id} | Proof ${proof}`;
+  const identifier = `urn:marginalia:edition:${edition.id}${proof === null ? "" : `:proof:${proof}`}`;
   const modified = new Date(edition.updatedAt).toISOString().replace(/\.\d{3}Z$/, 'Z');
   const files = new Map();
   const images = new Map();

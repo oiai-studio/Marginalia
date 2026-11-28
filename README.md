@@ -129,3 +129,7 @@ docs/v1-todo.md         current status and open threads
 ## The rest of the spec
 
 This README covers the pipeline. For everything else — the content schema, the closed vocabularies, the visual design, the house writing style, and the non-goals that keep the site small — start at [`docs/planning/CLAUDE.md`](docs/planning/CLAUDE.md).
+
+## Kindle delivery
+
+The Friday research workflow can build, validate and email the saved edition after successful Vercel publication. See [account setup, testing and delivery recovery](docs/kindle-delivery.md). Delivery remains disabled until the mail secrets are configured, a test is checked, and `KINDLE_DELIVERY_ENABLED=true` is set.
