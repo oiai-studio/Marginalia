@@ -40,6 +40,19 @@ RESEARCH_INPUT=.research-output/search.json npm run research:run  # resume saved
 
 Local diagnostics stay in ignored `.research-output/`. A non-dry run also archives the report under `data/research-runs/`. Paper failures remain visible and do not block unrelated papers; total processing failure exits unsuccessfully. Tool-reported failures or truncated searches stop before ingestion. The legacy `npm run pipeline:run` command remains available for comparison.
 
+## Kindle layout proofs
+
+EPUB styling is being tested separately from weekly delivery. Generate a manual proof from a saved edition:
+
+```sh
+npm run epub:proof -- 2026-11-28 01
+npm run test:epub
+```
+
+The output is under `output/epub/<edition>-proof-<number>/`: an EPUB, its extracted XHTML/CSS, a structural validation report and an interactive `preview.html`. The HTML uses the same content and typography rules, with text-size controls, but it is a browser approximation rather than Amazon's conversion. The EPUB is reflowable, leaves the reader's body font and size available, and includes clickable contents, separate paper sections, stacked study details and links to full papers. It contains the saved published summaries, not full paper text or the broader unvalidated search digest.
+
+Proof numbers give revisions distinct book titles and identifiers so they can be compared on a Kindle. Before enabling weekly generation/delivery, test an EPUB through Send to Kindle at normal and larger text sizes. See [the proof checklist](docs/kindle-proof.md). No Kindle delivery is scheduled yet.
+
 ## How a paper gets onto the site
 
 Every entry is selected, resolved, extracted, validated and published automatically. The default weekly research path selects during web discovery; the legacy broad-retrieval path has an additional scoring stage:
