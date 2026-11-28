@@ -5,3 +5,4 @@ data/research-runs/
 .claude/
 .env*
 *.log
+data/kindle-deliveries/

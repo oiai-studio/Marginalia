@@ -97,3 +97,13 @@ test('the cover shows only the closing date and omits proof and explanatory copy
   assert.doesNotMatch(cover, /Reading proof|Original summaries|Links lead|>Contents<\/a>|21 November 2026 to/);
   assert.match(book.files.get('EPUB/nav.xhtml'), /epub:type="toc"/);
 });
+
+test('weekly editions have a stable identity without proof labels and allow absent overviews', () => {
+  const edition = fixture();
+  const supplement = { schemaVersion: 1, editionId: edition.id, papers: {} };
+  const book = makeBook(edition, { proof: null, overviews: supplement });
+  assert.equal(book.title, 'Marginalia | 27 November 2026');
+  assert.match(book.files.get('EPUB/package.opf'), /urn:marginalia:edition:2026-11-28</);
+  assert.doesNotMatch(book.files.get('EPUB/package.opf'), /Proof null|proof:null/);
+  assert.match(book.files.get('EPUB/paper-01.xhtml'), /What they found/);
+});

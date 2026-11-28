@@ -6,6 +6,7 @@ import { runResearchSearch, shortlistFromDigest, DEFAULT_MODEL, DEFAULT_PROMPT }
 import { ingestShortlist, ingestSummary } from './ingest.mjs';
 import { loadKnownIds, loadRejectedIds } from '../pipeline/dedupe.mjs';
 import { saveEdition } from './edition.mjs';
+import { generateOverviews } from '../epub/overviews.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -46,6 +47,7 @@ async function main() {
   }
   if (!dryRun) {
     const edition = await saveEdition(report, root);
+    if (edition.papers.length) await generateOverviews(edition.id, { allowPartial: true });
     console.log(`Edition ${edition.id}: ${edition.papers.length} paper snapshots saved for EPUB generation.`);
   }
 }

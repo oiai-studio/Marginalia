@@ -47,3 +47,7 @@ No additional AI calls are needed for artwork. The renderer runs locally at buil
 ## Shared overviews on the website
 
 Expanded website entries reuse the saved edition overview before "What they found". Build-time imports pick up future supplements automatically; displaying an overview makes no model calls. Missing overviews add no placeholder. The lookup validates the snapshot checksum, overview length and source URL, and only displays prose while the current paper’s title, authors, source, publication details, theme, signals and finding still match the saved context. Adding an author count does not invalidate prose. Website rendering does not itself schedule overview generation or Kindle delivery.
+
+## Delivery integration
+
+The manual proof scripts now also support regular editions without proof labels. The gated weekly delivery workflow and one-time account setup are documented in [kindle-delivery.md](kindle-delivery.md). Device receipt and layout must still be checked on the target Kindle; SMTP acceptance alone does not establish either.

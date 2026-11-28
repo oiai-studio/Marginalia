@@ -40,9 +40,8 @@ export async function writeOverview(fullText, paper, { callModel = callAstra } =
   throw error;
 }
 
-async function main() {
+export async function generateOverviews(id, { allowPartial = false } = {}) {
   const root = fileURLToPath(new URL('../../', import.meta.url));
-  const id = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(id || '')) throw new Error('Usage: node scripts/epub/overviews.mjs YYYY-MM-DD');
   const edition = JSON.parse(await readFile(path.join(root, 'data/editions', `${id}.json`), 'utf8'));
   const papers = readPapers(edition);
@@ -64,18 +63,23 @@ async function main() {
     console.log(`Reading paper for overview: ${paper.title}`);
     // Keep the cited arXiv version where the saved source URL names one.
     const arxivId = snapshot.url.match(/\/(?:abs|html)\/(\d{4}\.\d{4,5}v\d+)/)?.[1] || snapshot.arxivId;
-    const fullText = await fetchCandidateFullText({ source: arxivId ? 'arxiv' : 'crossref', arxivId, url: snapshot.url });
-    const overview = await writeOverview(fullText, paper);
-    supplement.papers[snapshot.fileName] = { snapshotSha256: snapshot.sha256,
-      fullTextSha256: createHash('sha256').update(fullText).digest('hex'), sourceUrl: snapshot.url,
-      model: DEFAULT_MODEL, createdAt: new Date().toISOString(), overview };
-    // Checkpoint each successful paper so a retry avoids paying for it again.
-    await writeFile(file, JSON.stringify(supplement, null, 2) + '\n');
-    console.log(`Overview saved (${wordCount(overview)} words).`);
+    try {
+      const fullText = await fetchCandidateFullText({ source: arxivId ? 'arxiv' : 'crossref', arxivId, url: snapshot.url });
+      const overview = await writeOverview(fullText, paper);
+      supplement.papers[snapshot.fileName] = { snapshotSha256: snapshot.sha256,
+        fullTextSha256: createHash('sha256').update(fullText).digest('hex'), sourceUrl: snapshot.url,
+        model: DEFAULT_MODEL, createdAt: new Date().toISOString(), overview };
+      // Checkpoint each successful paper so a retry avoids paying for it again.
+      await writeFile(file, JSON.stringify(supplement, null, 2) + '\n');
+      console.log(`Overview saved (${wordCount(overview)} words).`);
+    } catch (error) {
+      if (!allowPartial) throw error;
+      console.warn(`Overview unavailable for ${snapshot.fileName}: ${error.message}`);
+    }
   }
   console.log(`Overviews: ${file}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(error => { console.error(`Overview generation failed: ${error.message}`); process.exitCode = 1; });
+  generateOverviews(process.argv[2]).catch(error => { console.error(`Overview generation failed: ${error.message}`); process.exitCode = 1; });
 }

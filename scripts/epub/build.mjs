@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { makeBook, browserProof } from './book.mjs';
 import { editionGlyphs } from './glyphs.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const id = process.argv[2] || '2026-11-28';
-const proof = process.argv[3] || '01';
-const overviewFile = process.argv[4];
-if (!/^\d{4}-\d{2}-\d{2}$/.test(id) || !/^\d{2}$/.test(proof)) throw new Error('Usage: npm run epub:proof -- YYYY-MM-DD 01');
+export async function buildEpub(id, { proof = null, overviewFile } = {}) {
+if (!/^\d{4}-\d{2}-\d{2}$/.test(id) || (proof !== null && !/^\d{2}$/.test(proof))) throw new Error('Choose an edition date and optional two-digit proof number.');
 const edition = JSON.parse(await readFile(path.join(root, 'data/editions', `${id}.json`), 'utf8'));
+if (!edition.papers.length) return null;
 const css = await readFile(new URL('./book.css', import.meta.url), 'utf8');
-const overviews = overviewFile ? JSON.parse(await readFile(path.resolve(root, overviewFile), 'utf8')) : null;
+let overviews = null;
+try { overviews = JSON.parse(await readFile(overviewFile ? path.resolve(root, overviewFile) : path.join(root, 'data/edition-overviews', `${id}.json`), 'utf8')); }
+catch (error) { if (error.code !== 'ENOENT' || overviewFile) throw error; }
 const book = makeBook(edition, { proof, overviews, glyphs: await editionGlyphs(edition) });
 book.files.set('EPUB/book.css', css);
-const out = path.join(root, 'output/epub', `${id}-proof-${proof}`);
+const suffix = proof === null ? '' : `-proof-${proof}`;
+const out = path.join(root, 'output/epub', `${id}${suffix}`);
 const source = path.join(out, 'source');
 await rm(source, { recursive: true, force: true });
 for (const [name, contents] of book.files) {
@@ -24,7 +26,15 @@ for (const [name, contents] of book.files) {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, contents);
 }
-const target = path.join(out, `Marginalia-${id}-proof-${proof}.epub`);
+const target = path.join(out, `Marginalia-${id}${suffix}.epub`);
 execFileSync('python3', [fileURLToPath(new URL('./package.py', import.meta.url)), source, target], { stdio: 'inherit' });
-await writeFile(path.join(out, 'preview.html'), browserProof(book, css));
-console.log(`EPUB: ${target}\nBrowser proof: ${path.join(out, 'preview.html')}\nPaper briefs: ${book.papers.length}`);
+if (proof !== null) await writeFile(path.join(out, 'preview.html'), browserProof(book, css));
+console.log(`EPUB: ${target}\nPaper briefs: ${book.papers.length}`);
+return { target, out, title: book.title, edition };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const id = process.argv[2];
+  const proof = process.argv[3] === '--edition' ? null : (process.argv[3] || '01');
+  buildEpub(id, { proof, overviewFile: process.argv[4] }).catch(error => { console.error(error.message); process.exitCode = 1; });
+}

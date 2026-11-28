@@ -17,5 +17,6 @@ jobs:
       - run: npm ci
       - run: npm run test:research
       - run: npm run test:epub
+      - run: npm run test:kindle
       - run: npm run check
       - run: npm run build
