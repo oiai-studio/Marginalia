@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 
-export function deliveryKey(editionId, test = false) {
+export function deliveryKey(editionId, test = false, proof = '05') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(editionId)) throw new Error('Invalid edition date.');
-  return `${editionId}${test ? '-test' : ''}`;
+  if (test && !/^\d{2}$/.test(proof || '')) throw new Error('Invalid proof number.');
+  return `${editionId}${test ? `-test-${proof}` : ''}`;
 }
 
 export function checkMailConfig(env) {

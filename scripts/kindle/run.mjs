@@ -13,13 +13,14 @@ async function main() {
   const id = process.env.KINDLE_EDITION_ID;
   const test = process.env.KINDLE_TEST === 'true';
   const send = process.env.KINDLE_SEND === 'true';
-  const key = deliveryKey(id, test);
+  const proof = test ? '05' : null;
+  const key = deliveryKey(id, test, proof);
   if (send) {
     checkMailConfig(process.env);
     if (process.env.GITHUB_ACTIONS !== 'true' || process.env.GITHUB_REF !== 'refs/heads/main') throw new Error('Sending runs from the main-branch GitHub workflow so receipts remain durable.');
   }
-  const preparedFile = path.join(root, 'output/epub', `${id}${test ? '-proof-04' : ''}`, 'prepared.json');
-  const book = send ? JSON.parse(await readFile(preparedFile, 'utf8')) : await buildEpub(id, { proof: test ? '04' : null });
+  const preparedFile = path.join(root, 'output/epub', `${id}${proof ? `-proof-${proof}` : ''}`, 'prepared.json');
+  const book = send ? JSON.parse(await readFile(preparedFile, 'utf8')) : await buildEpub(id, { proof });
   if (!book) { console.log('No new papers this week; no EPUB to send.'); return; }
   if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `epub=${book.target}\n`, { flag: 'a' });
   if (!send) {

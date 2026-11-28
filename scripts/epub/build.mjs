@@ -17,7 +17,7 @@ let overviews = null;
 try { overviews = JSON.parse(await readFile(overviewFile ? path.resolve(root, overviewFile) : path.join(root, 'data/edition-overviews', `${id}.json`), 'utf8')); }
 catch (error) { if (error.code !== 'ENOENT' || overviewFile) throw error; }
 const glyphs = await editionGlyphs(edition);
-const cover = await editionCover(edition, glyphs);
+const cover = await editionCover(edition);
 const book = makeBook(edition, { proof, overviews, glyphs, cover });
 book.files.set('EPUB/book.css', css);
 const suffix = proof === null ? '' : `-proof-${proof}`;
