@@ -2,7 +2,7 @@
 
 ## Research ingest update, 2026-11-28
 
-The Vercel research test succeeded with GPT-6.2 Astra. The next phase connects that same search function to registry resolution, first-publication date checks, deduplication, full-text extraction and a review PR. See README's "Weekly research ingest" section. The updated workflow prepares Friday 07:00 UTC runs when merged to the default branch; it retains manual dry runs and the older discovery/scoring path as a comparison. Gateway and DeepSeek repository secrets are configured. EPUB and Kindle delivery remain a later phase.
+The Vercel research test succeeded with GPT-6.2 Astra. That same search function now feeds registry resolution, date checks, deduplication and full-text extraction. Rob has explicitly removed the weekly PR gate: validated papers publish directly every Friday at 07:00 UTC. `data/editions/` snapshots preserve each batch as the source for EPUB generation. Gateway and DeepSeek repository secrets are configured. EPUB generation and Kindle delivery remain the next connection; see README's "Weekly research ingest" section.
 
 The August notes below are historical. Their paused schedule and scoring calibration describe the legacy pipeline, not the new research discovery path.
 

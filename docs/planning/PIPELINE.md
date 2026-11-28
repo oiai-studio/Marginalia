@@ -2,9 +2,9 @@
 
 ## Default discovery changed on 2026-11-28
 
-The successful Vercel research test now supplies the weekly shortlist through the shared `scripts/research/search.mjs` function. `scripts/research/run.mjs` converts the digest into structured title/URL records, checks them against the digest, resolves their identities and first-publication dates through arXiv/Crossref, deduplicates, then reuses the full-text extraction and PR review gate described below. It does not reapply the old scoring filter or drain the backlog. Every outcome and the search evidence are archived in `data/research-runs/`; local and failed-run diagnostics live in ignored `.research-output/` and Actions artifacts.
+The successful Vercel research test now supplies the weekly shortlist through the shared `scripts/research/search.mjs` function. `scripts/research/run.mjs` converts the digest into structured title/URL records, checks them against the digest, resolves their identities and first-publication dates through arXiv/Crossref, deduplicates, then reuses full-text extraction. Validated entries publish automatically, as explicitly authorised by Rob on 2026-11-28. It does not reapply the old scoring filter or drain the backlog. Every outcome and the search evidence are archived in `data/research-runs/`; local and failed-run diagnostics live in ignored `.research-output/` and Actions artifacts.
 
-Friday 07:00 UTC scheduling is defined in `ingest.yml` and becomes active on the default branch. Manual runs default to dry mode. `AI_GATEWAY_API_KEY` authenticates discovery in GitHub Actions, and `DEEPSEEK_API_KEY` authenticates extraction. The manual `legacy` discovery option retains the earlier retrieval and judging behaviour documented below. See README's "Weekly research ingest" section for commands and limits.
+Friday 07:00 UTC scheduling is defined in `ingest.yml`. Manual runs default to dry mode. `AI_GATEWAY_API_KEY` authenticates discovery in GitHub Actions, and `DEEPSEEK_API_KEY` authenticates extraction. The manual `legacy` discovery option retains the earlier retrieval and judging behaviour as a dry-run comparison. See README's "Weekly research ingest" section for commands and limits. The legacy notes below retain their original review flow as history; the current publishing rules are in the Publishing section.
 
 ## Legacy retrieval and shared extraction
 
@@ -120,8 +120,6 @@ This prompt is deliberately forcing `not reported` to be a first-class answer ra
 
 ## Publishing
 
-Publishing happens on merge. Entries are written `status: published`, so the pull request is the review gate: merge to publish the lot, delete a file to reject that paper. The build renders published entries only, and `validate-entries.mjs` still fails the build on a bad entry, which now blocks the merge — the right shape of gate, since a broken entry can no longer sit quietly in a queue.
+The research workflow writes `status: published` entries and `data/editions/<window-end>.json` snapshots, then runs the full validated site build. Only a successful build reaches the commit step. The job commits the content, report and edition directly to main and explicitly calls the reusable Pages deployment with that exact commit SHA. This explicit deployment is necessary because a `GITHUB_TOKEN` push does not trigger another push-based workflow.
 
-The practical consequence, worth stating plainly: a bad extraction that gets merged is live immediately. That is the cost of the trade, and the reason the PR body carries the repairs, near-misses and skips rather than just a list of titles.
-
-A `make ready` helper that lists queued entries with their titles and themes would save him opening twenty files, and is worth building once the rest works.
+There is no weekly review PR. A publication push that races another change fails rather than overwriting main. Dry runs cannot publish, and manual non-dry runs are restricted to main and research discovery. Diagnostics remain available in Actions and the versioned run report. The edition records the digest, paper identities and exact published entry markdown with content hashes. Reruns preserve existing snapshots and append only newly published papers. These are the future EPUB source; full paper text is never copied into the edition.

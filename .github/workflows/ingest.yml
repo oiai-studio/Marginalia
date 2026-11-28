@@ -1,8 +1,8 @@
 name: Weekly ingest
 
 # The successful research test now supplies discovery. Friday 07:00 UTC
-# is 07:00 London in winter and 08:00 in summer. Publishing still requires
-# merging the generated PR. The previous retrieval/judging path remains
+# is 07:00 London in winter and 08:00 in summer. Validated papers publish
+# directly to main and GitHub Pages. The previous retrieval/judging path remains
 # available as an explicit manual comparison.
 on:
   schedule:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Discover, resolve and report only; no extraction, entries or PR'
+        description: 'Discover, resolve and report only; no extraction or publishing'
         type: boolean
         default: true
       discovery_source:
@@ -28,8 +28,7 @@ on:
         required: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: weekly-ingest-${{ github.ref }}
@@ -39,8 +38,21 @@ jobs:
   ingest:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      commit_sha: ${{ steps.publish.outputs.commit_sha }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Restrict publication to main
+        if: ${{ !inputs.dry_run }}
+        env:
+          PUBLICATION_REF: ${{ github.ref }}
+          PUBLICATION_SOURCE: ${{ inputs.discovery_source }}
+        run: |
+          test "$PUBLICATION_REF" = refs/heads/main || { echo 'Publish from main only; use dry_run on other branches.'; exit 1; }
+          test "$PUBLICATION_SOURCE" != legacy || { echo 'Legacy retrieval is a dry-run comparison; publish through research ingestion.'; exit 1; }
 
       - uses: actions/setup-node@v4
         with:
@@ -78,7 +90,7 @@ jobs:
           PIPELINE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           PIPELINE_SCORE_THRESHOLD: ${{ inputs.score_threshold }}
 
-      - name: Prepare research PR summary
+      - name: Prepare research summary
         if: ${{ success() && inputs.discovery_source != 'legacy' }}
         run: cp .research-output/summary.md scripts/pipeline/run-summary.md
 
@@ -92,27 +104,37 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Validate before opening a PR
+      - name: Validate before publishing
         if: ${{ !inputs.dry_run }}
         run: npm run build
 
-      - name: Count new entries
-        id: count
-        run: echo "n=$(git status --porcelain src/content/entries | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
-
-      - name: Show review summary
+      - name: Show run summary
         if: success()
         run: cat scripts/pipeline/run-summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Open pull request
+      - name: Publish validated content
+        id: publish
         if: ${{ !inputs.dry_run }}
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: 'Weekly ingest: ${{ steps.count.outputs.n }} new entries'
-          title: 'Weekly ingest — ${{ steps.count.outputs.n }} papers'
-          body-path: scripts/pipeline/run-summary.md
-          branch: ingest/weekly-${{ github.run_number }}
-          add-paths: |
-            src/content/entries/**
-            data/backlog-queue.csv
-            data/research-runs/**
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p data/research-runs data/editions
+          git add -- src/content/entries data/backlog-queue.csv data/research-runs data/editions
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish weekly research and edition'
+            git push origin HEAD:main
+          fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # GITHUB_TOKEN pushes do not trigger the push-based Pages workflow.
+  # Deploy explicitly, including retries where ingestion has nothing new to commit.
+  deploy:
+    needs: ingest
+    if: ${{ needs.ingest.outputs.commit_sha != '' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      commit_sha: ${{ needs.ingest.outputs.commit_sha }}

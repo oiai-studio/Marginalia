@@ -20,19 +20,21 @@ GitHub Pages still uses `/Marginalia/`; Vercel uses `/`. The comparison page its
 
 ## Weekly research ingest
 
-The successful search test now feeds the existing extraction and review process. `scripts/research/search.mjs` is shared with the test page, so its prompt, date rules, tools and model-step budget are identical. A separate structured-output pass copies only the main selected papers from the digest; code rejects titles or URLs absent from that digest. Every selected paper is then resolved by title and identifier against arXiv or Crossref. The registry supplies its metadata, and code checks its publication date against the search window. Missing or imprecise dates, unresolved titles, existing entries and rejected IDs never reach extraction.
+The successful search test now feeds the existing extraction and validation process. `scripts/research/search.mjs` is shared with the test page, so its prompt, date rules, tools and model-step budget are identical. A separate structured-output pass copies only the main selected papers from the digest; code rejects titles or URLs absent from that digest. Every selected paper is then resolved by title and identifier against arXiv or Crossref. The registry supplies its metadata, and code checks its publication date against the search window. Missing or imprecise dates, unresolved titles, existing entries and rejected IDs never reach extraction.
 
-The search model supplies the shortlist. The older relevance-scoring filter is not reapplied to that shortlist, because it would change the selection whose discovery quality was tested. DeepSeek still extracts from each paper's full text, using the existing closed vocabularies and 40-word finding limit. The default extraction ceiling is 15 papers; surplus and failures appear in the review report. The research run does not drain the historical backlog queue.
+The search model supplies the shortlist. The older relevance-scoring filter is not reapplied to that shortlist, because it would change the selection whose discovery quality was tested. DeepSeek still extracts from each paper's full text, using the existing closed vocabularies and 40-word finding limit. The default extraction ceiling is 15 papers; surplus and failures appear in the run report. The research run does not drain the historical backlog queue.
 
-`ingest.yml` runs on Fridays at **07:00 UTC** (07:00 London in winter, 08:00 in summer), once this workflow is on the default branch. It opens a PR containing entries and `data/research-runs/<window-end>.json`, which records the digest, sources, tool activity and every paper decision. The PR summary includes the digest and exclusions. Entries publish only when the PR is merged. Reports are also available as Actions artifacts for 30 days, including diagnostics from failed or dry runs. The workflow validates the site before opening a publishing PR.
+`ingest.yml` runs on Fridays at **07:00 UTC** (07:00 London in winter, 08:00 in summer). After the full site build passes, it commits new entries, the run report and the weekly edition directly to main, then explicitly deploys that commit to GitHub Pages. No weekly PR or approval is required. Automatic commits do not trigger GitHub's push-based workflows, so ingestion calls the reusable deployment itself.
 
-GitHub Actions needs the repository secrets `AI_GATEWAY_API_KEY` and `DEEPSEEK_API_KEY`. Vercel's deployment OIDC token does not authenticate an unrelated GitHub runner. The dedicated `marginalia-weekly-research` Gateway key is capped at $10 per month; the existing DeepSeek account is billed separately. Set the `RESEARCH_MODEL` repository variable to change the scheduled model without editing code. A manual workflow run can override the model, select the legacy retrieval/scoring pipeline, or run in dry mode (the manual default).
+`data/research-runs/<window-end>.json` records the digest, sources, tool activity and every decision. `data/editions/<window-end>.json` stores the selected papers' exact published entry markdown, canonical links and content hashes for future EPUB generation. Reruns retain existing snapshots without duplicates and append new successes. The initial edition contains the six validated test papers. Reports are also kept as Actions artifacts for 30 days. A failed run or failed site validation does not publish; a failed deployment can be rerun against the saved publication commit.
+
+GitHub Actions needs the repository secrets `AI_GATEWAY_API_KEY` and `DEEPSEEK_API_KEY`. Vercel's deployment OIDC token does not authenticate an unrelated GitHub runner. The dedicated `marginalia-weekly-research` Gateway key is capped at $10 per month; the existing DeepSeek account is billed separately. Set the `RESEARCH_MODEL` repository variable to change the scheduled model without editing code. A manual workflow run can override the model, run in dry mode (the manual default), or select legacy retrieval/scoring as a dry-run comparison. Publishing is restricted to research runs on main.
 
 Local commands read `.env.local` (server-only Gateway and DeepSeek keys):
 
 ```sh
 npm run research:run                         # discover + resolve + report, no entry writes
-RESEARCH_DRY_RUN=0 npm run research:run      # also extract and write entries for review
+RESEARCH_DRY_RUN=0 npm run research:run      # also extract entries and save an edition locally
 RESEARCH_INPUT=.research-output/search.json npm run research:run  # resume saved discovery
 ```
 
@@ -40,14 +42,11 @@ Local diagnostics stay in ignored `.research-output/`. A non-dry run also archiv
 
 ## How a paper gets onto the site
 
-Every entry is selected, resolved, extracted and reviewed. The default weekly research path selects during web discovery; the legacy broad-retrieval path has an additional scoring stage:
+Every entry is selected, resolved, extracted, validated and published automatically. The default weekly research path selects during web discovery; the legacy broad-retrieval path has an additional scoring stage:
 
 ```
-1. FIND        →  2. JUDGE        →  3. RESOLVE      →  4. EXTRACT       →  5. REVIEW
-   a candidate     score it on        confirm it's a     an LLM reads        a human decides
-   paper turns up  relevance and      real paper, get    the full text and   what ships, by
-                   usefulness, and    its canonical ID   fills in the        merging or deleting
-                   drop the rest                         fields
+Find -> resolve identity and date -> deduplicate -> extract full text
+     -> snapshot edition -> validate site -> commit and deploy
 ```
 
 **1. Find.** New candidates come from two places:
@@ -60,11 +59,11 @@ Every entry is selected, resolved, extracted and reviewed. The default weekly re
 
 **2. Judge (legacy retrieval only).** Broad API retrieval casts a wide net, so the legacy path scores each candidate on relevance, design usefulness, evidence and novelty, then selects in code. Its near-miss table remains available for comparison. The research path uses the web-search shortlist and records registry, date and extraction exclusions instead.
 
-**5. Review.** The entry is written to [`src/content/entries/`](src/content/entries/) as a file with `status: published`, and goes live when the pull request is merged. Reviewing that PR is the gate: merge to publish, delete the file to reject. Nothing reaches the site without a human merging it.
+**5. Validate and publish.** Valid entries are written to `src/content/entries/` with `status: published`. The full site build checks their schema, findings, duplicates and source links before GitHub Actions commits them directly to main and deploys the site. Rob explicitly removed the human-merge gate on 2026-11-28.
 
 ## What the LLM does
 
-The extraction model's job is narrow on purpose: read one paper's full text and extract facts into a fixed schema (see [`docs/planning/CONTENT-MODEL.md`](docs/planning/CONTENT-MODEL.md)). It does not judge relevance, write opinions or decide what ships. Selection belongs to discovery and final editorial review.
+The extraction model's job is narrow on purpose: read one paper's full text and extract facts into a fixed schema (see [`docs/planning/CONTENT-MODEL.md`](docs/planning/CONTENT-MODEL.md)). It does not judge relevance, write opinions or decide what ships. Selection belongs to research discovery, with registry and automated validation checks before publication.
 
 Hard rules it follows (the full prompt is in [`docs/planning/PIPELINE.md`](docs/planning/PIPELINE.md)):
 
@@ -74,11 +73,11 @@ Hard rules it follows (the full prompt is in [`docs/planning/PIPELINE.md`](docs/
 
 ## What the human does
 
-Everything the LLM deliberately doesn't do:
+Routine weekly publication is automatic. Rob can still maintain the system when needed:
 
-- **Reviews selection.** Check the proposed shortlist and the run's exclusion report. The legacy scoring path also includes its near-miss table.
-- **Publishes.** Merging the pull request is what makes an entry visible. The machine proposes; nothing goes live until Rob merges.
-- **Maintains the reject list.** Papers waved off in review go in [`data/rejected.txt`](data/rejected.txt) so the weekly ingest never resurfaces them.
+- **Inspects failures when needed.** Run reports retain selection, exclusions and extraction failures; they do not require weekly approval.
+- **Tunes the workflow.** Adjust the prompt, model, vocabulary or extraction limits when the results need improvement.
+- **Maintains the reject list.** Papers removed from the index go in [`data/rejected.txt`](data/rejected.txt) so the weekly ingest never resurfaces them.
 - **Breaks ties.** If a paper's primary theme is a genuine coin toss, or an extraction needs a tag outside the closed list, that's flagged for a human call — the LLM never invents a value to fill the gap.
 
 ## Commands

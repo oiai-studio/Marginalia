@@ -83,7 +83,7 @@ export async function ingestShortlist(papers, { window, known, dryRun = true, ce
       onProgress(`Extracting: ${candidate.title}`);
       const result = await process(candidate, 'pipeline', { status: 'published' });
       decisions.push({ ...decision, status: result.ok ? 'written' : 'failed', fileName: result.fileName,
-        reason: result.ok ? 'Ready for review. Merge the PR to publish.' : result.errors.join('; '),
+        reason: result.ok ? 'Ready for automated validation and publication.' : result.errors.join('; '),
         repairs: result.extraction?.repairs, proposedTags: result.extraction?.proposedTags });
     } catch (error) {
       decisions.push({ ...decision, status: 'failed', reason: error.message });
@@ -98,9 +98,9 @@ export function ingestSummary(report) {
   const counts = {};
   for (const decision of report.decisions) counts[decision.status] = (counts[decision.status] || 0) + 1;
   return [
-    '# Weekly research for review', '',
+    '# Weekly research publication', '',
     `Window: ${report.search.window.start} inclusive to ${report.search.window.end} exclusive.`,
-    `Model: ${report.search.model}. ${report.dryRun ? 'Dry run: no entries written.' : 'Merge this PR to publish the new entries.'}`,
+    `Model: ${report.search.model}. ${report.dryRun ? 'Dry run: no entries written.' : 'Valid entries publish automatically after the site build passes.'}`,
     `Outcomes: ${JSON.stringify(counts)}.`, '',
     '## Paper decisions', '',
     '| Paper | Result | Reason |', '|---|---|---|',

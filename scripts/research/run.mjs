@@ -5,6 +5,7 @@ import path from 'node:path';
 import { runResearchSearch, shortlistFromDigest, DEFAULT_MODEL, DEFAULT_PROMPT } from './search.mjs';
 import { ingestShortlist, ingestSummary } from './ingest.mjs';
 import { loadKnownIds, loadRejectedIds } from '../pipeline/dedupe.mjs';
+import { saveEdition } from './edition.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -38,10 +39,14 @@ async function main() {
     await writeFile(path.join(archiveDir, `${search.window.end.slice(0, 10)}.json`), JSON.stringify(report, null, 2));
   }
   console.log(decisions.map(d => `${d.status}: ${d.title}${d.status === 'failed' ? ` (${d.reason})` : ''}`).join('\n'));
-  console.log('Report and PR summary saved in .research-output/.');
+  console.log('Report and publication summary saved in .research-output/.');
   // Preserve reports for partial failures; never make total processing failure look successful.
   if (papers.length && !decisions.some(d => ['ready', 'written', 'duplicate', 'outside-window'].includes(d.status))) {
     throw new Error('No shortlisted paper could be processed. Inspect the run report.');
+  }
+  if (!dryRun) {
+    const edition = await saveEdition(report, root);
+    console.log(`Edition ${edition.id}: ${edition.papers.length} paper snapshots saved for EPUB generation.`);
   }
 }
 
