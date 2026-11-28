@@ -47,6 +47,7 @@ export async function processCandidate(candidate, source, { status = 'published'
   const { fileName } = await writeEntryFile({
     title: candidate.title,
     authors: candidate.authors ?? 'not reported',
+    authorCount: candidate.authorCount,
     institutions: extraction.data.institutions,
     published: candidate.published ?? new Date(),
     status,

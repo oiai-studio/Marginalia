@@ -49,6 +49,7 @@ export function buildEntryMarkdown(input) {
   const {
     title,
     authors,
+    authorCount,
     institutions,
     published,
     added = new Date(),
@@ -82,6 +83,7 @@ export function buildEntryMarkdown(input) {
   ];
   if (arxivId) lines.push(`arxiv_id: ${yamlStr(arxivId)}`);
   if (doi) lines.push(`doi: ${yamlStr(doi)}`);
+  if (Number.isInteger(authorCount) && authorCount > 0) lines.push(`author_count: ${authorCount}`);
   lines.push(
     '',
     `theme: ${theme}`,

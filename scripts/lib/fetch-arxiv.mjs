@@ -141,6 +141,14 @@ export async function getById(arxivId) {
   return entries[0] ?? null;
 }
 
+/** Registry metadata for a bounded batch, used to recover full author counts. */
+export async function getByIds(arxivIds) {
+  if (!Array.isArray(arxivIds) || arxivIds.length < 1 || arxivIds.length > 50 || !arxivIds.every(looksLikeArxivId)) {
+    throw new Error('Supply 1 to 50 valid arXiv identifiers.');
+  }
+  return rawQuery({ id_list: arxivIds.join(','), max_results: String(arxivIds.length) });
+}
+
 export async function searchByTitle(title, { maxResults = 5 } = {}) {
   return rawQuery({
     search_query: `ti:"${title}"`,

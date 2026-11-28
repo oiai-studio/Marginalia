@@ -14,6 +14,8 @@ a { color: inherit; text-decoration: underline; }
 .byline { font-size: 0.9em; margin-bottom: 0.35em; }
 .publication { font-size: 0.85em; margin-bottom: 1.2em; }
 .theme { font-size: 0.85em; margin-bottom: 1.15em; }
+.paper-opener { page-break-inside: avoid; break-inside: avoid; }
+.paper-glyph { display: block; width: 4.5em; max-width: 35%; height: auto; margin: 0 0 1em; page-break-after: avoid; break-after: avoid; }
 .finding { font-size: 1em; }
 .signals { margin-top: 1.2em; padding-top: 0.85em; border-top: 0.06em solid; }
 .signals p { font-size: 0.85em; line-height: 1.4; margin-bottom: 0.55em; }

@@ -33,7 +33,7 @@ export function readPapers(edition) {
   });
 }
 
-export function makeBook(edition, { proof = '01', overviews = null } = {}) {
+export function makeBook(edition, { proof = '01', overviews = null, glyphs = null } = {}) {
   if (!/^[0-9]{2}$/.test(proof)) throw new Error('Proof number must have two digits.');
   const papers = readPapers(edition);
   if (overviews) {
@@ -54,6 +54,16 @@ export function makeBook(edition, { proof = '01', overviews = null } = {}) {
   const identifier = `urn:marginalia:edition:${edition.id}:proof:${proof}`;
   const modified = new Date(edition.updatedAt).toISOString().replace(/\.\d{3}Z$/, 'Z');
   const files = new Map();
+  const images = new Map();
+  if (glyphs) {
+    for (let i = 0; i < papers.length; i++) {
+      const image = glyphs[edition.papers[i].fileName];
+      if (!image || !/^glyphs\/[a-f0-9]{24}\.png$/.test(image.href) || !Buffer.isBuffer(image.png)) throw new Error('Missing or invalid paper glyph.');
+      papers[i].glyph = image.href;
+      images.set(image.href, image.png);
+      files.set(`EPUB/${image.href}`, image.png);
+    }
+  }
   const bodies = [];
   function page(file, heading, body, type) {
     files.set(`EPUB/${file}`, xhtml(heading, body, type));
@@ -81,7 +91,7 @@ export function makeBook(edition, { proof = '01', overviews = null } = {}) {
     const publication = [date(p.published), reported(p.venue) ? p.venue : '', p.venue_type === 'preprint' ? 'Preprint' : p.venue_type === 'peer-reviewed' ? 'Peer-reviewed' : ''].filter(Boolean).join(' · ');
     page(p.file, p.title, `<section epub:type="chapter" id="paper-${p.index}">
 <p class="eyebrow">Marginalia / ${String(p.index).padStart(2, '0')} of ${String(papers.length).padStart(2, '0')}</p>
-<h1>${escapeXml(p.title)}</h1>${reported(p.authors) ? `<p class="byline">${escapeXml(p.authors)}</p>` : ''}
+<div class="paper-opener">${p.glyph ? `<img class="paper-glyph" src="${p.glyph}" width="96" height="96" alt="" role="presentation"/>` : ''}<h1>${escapeXml(p.title)}</h1></div>${reported(p.authors) ? `<p class="byline">${escapeXml(p.authors)}</p>` : ''}
 <p class="publication">${escapeXml(publication)}</p>
 ${reported(p.theme) ? `<p class="theme">${escapeXml(nice(p.theme))}</p>` : ''}
 ${p.overview ? `<p class="overview">${escapeXml(p.overview)}</p>` : ''}
@@ -101,6 +111,7 @@ ${signals ? `<div class="signals"><h2>Study details</h2>${signals}</div>` : ''}
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id" xml:lang="en-GB">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">${identifier}</dc:identifier><dc:title>${escapeXml(title)}</dc:title><dc:language>en-GB</dc:language><dc:creator>Marginalia</dc:creator><dc:publisher>Marginalia</dc:publisher><dc:description>Original research briefs on UX design and AI.</dc:description><meta property="dcterms:modified">${modified}</meta></metadata>
 <manifest><item id="css" href="book.css" media-type="text/css"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+${[...images.keys()].map((href,i)=>`<item id="glyph-${i}" href="${href}" media-type="image/png"/>`).join('\n')}
 ${bodies.map((p, i) => `<item id="page-${i}" href="${p.file}" media-type="application/xhtml+xml"${p.file === 'nav.xhtml' ? ' properties="nav"' : ''}/>`).join('\n')}</manifest>
 <spine toc="ncx">${bodies.map((p, i) => `<itemref idref="page-${i}"/>`).join('')}</spine>
 <guide><reference type="toc" title="Contents" href="nav.xhtml"/><reference type="text" title="Paper briefs" href="${papers[0].file}"/></guide></package>`);
@@ -118,9 +129,10 @@ html { background:#dedede; } body { margin:0; color:#222; font-family:Georgia,se
 .proof-controls p { margin:0 0 8px; } .proof-controls label { display:inline-block; margin-right:16px; }
 .reader { max-width:600px; box-sizing:border-box; margin:24px auto; padding:2em 1.6em; background:white; font-size:20px; }
 .proof-controls select { max-width:100%; }
+.reader.eink .paper-glyph { filter:grayscale(1); }
 .proof-section { border-bottom:1px solid #ccc; padding-bottom:2em; margin-bottom:2em; }
 @media (max-width:650px) { .reader { margin:0; padding:1.4em; } }
-</style></head><body><header class="proof-controls"><p><strong>EPUB layout proof ${escapeXml(book.proof)}.</strong> Browser approximation. Kindle conversion and device testing are still required.</p><label>Text size <select id="size"><option value="20">Normal</option><option value="26">Large</option><option value="32">Extra large</option></select></label><label>Show <select id="chapter"><option value="all">Whole edition</option>${book.bodies.map((b,i)=>`<option value="${i}">${escapeXml(b.heading)}</option>`).join('')}</select></label></header>
-<main class="reader">${book.bodies.map((p,i)=>`<article class="proof-section" id="proof-${i}" data-chapter="${i}">${p.body}</article>`).join('')}</main>
-<script>const reader=document.querySelector('.reader');document.querySelector('#size').onchange=e=>reader.style.fontSize=e.target.value+'px';document.querySelector('#chapter').onchange=e=>{document.querySelectorAll('.proof-section').forEach(p=>p.hidden=e.target.value!=='all'&&p.dataset.chapter!==e.target.value);window.scrollTo(0,0)};document.querySelectorAll('.reader a').forEach(a=>{const name=a.getAttribute('href');const files=${JSON.stringify(book.bodies.map(p=>p.file))};const index=files.indexOf(name);if(index>=0){a.href='#proof-'+index;a.onclick=()=>{document.querySelector('#chapter').value='all';document.querySelectorAll('.proof-section').forEach(p=>p.hidden=false)}}});</script></body></html>`;
+</style></head><body><header class="proof-controls"><p><strong>EPUB layout proof ${escapeXml(book.proof)}.</strong> Browser approximation. Kindle conversion and device testing are still required.</p><label>Text size <select id="size"><option value="20">Normal</option><option value="26">Large</option><option value="32">Extra large</option></select></label><label>Artwork <select id="artwork"><option value="colour">Colour</option><option value="eink">Greyscale approximation</option></select></label><label>Show <select id="chapter"><option value="all">Whole edition</option>${book.bodies.map((b,i)=>`<option value="${i}">${escapeXml(b.heading)}</option>`).join('')}</select></label></header>
+<main class="reader">${book.bodies.map((p,i)=>`<article class="proof-section" id="proof-${i}" data-chapter="${i}">${p.body.replaceAll('src="glyphs/', 'src="source/EPUB/glyphs/')}</article>`).join('')}</main>
+<script>const reader=document.querySelector('.reader');document.querySelector('#size').onchange=e=>reader.style.fontSize=e.target.value+'px';document.querySelector('#artwork').onchange=e=>reader.classList.toggle('eink',e.target.value==='eink');document.querySelector('#chapter').onchange=e=>{document.querySelectorAll('.proof-section').forEach(p=>p.hidden=e.target.value!=='all'&&p.dataset.chapter!==e.target.value);window.scrollTo(0,0)};document.querySelectorAll('.reader a').forEach(a=>{const name=a.getAttribute('href');const files=${JSON.stringify(book.bodies.map(p=>p.file))};const index=files.indexOf(name);if(index>=0){a.href='#proof-'+index;a.onclick=()=>{document.querySelector('#chapter').value='all';document.querySelectorAll('.proof-section').forEach(p=>p.hidden=false)}}});</script></body></html>`;
 }

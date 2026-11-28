@@ -33,3 +33,13 @@ Build this revision with `npm run epub:proof -- 2026-11-28 02 data/edition-overv
 - The browser proof was inspected at normal and extra-large type. The reading frame stays 600 pixels wide as the text grows, and the contents link navigates correctly.
 
 Generated artifacts and external validation tools stay under ignored `output/` and `.research-output/`. The book builder uses Node.js, the existing frontmatter parser and Python's standard library. Once the optional overviews are prepared, rendering a proof makes no model calls.
+
+## Proof 03 adds the paper glyphs
+
+The supplied renderer and preset are preserved unchanged in `src/lib/paper-glyphs/`, with the original kit under `docs/paper-glyphs-kit/`. Each paper gets the same deterministic artwork on the website and in the EPUB. The title seeds the layout; the primary theme selects the palette. Full author counts were recovered from arXiv metadata for existing entries and are carried forward by weekly ingestion. Historical edition snapshots remain unchanged; where they predate `author_count`, the proof builder reuses the current entry’s verified count only when its source URL still matches the snapshot.
+
+The website displays SVGs at 80px, left aligned above the paper title. The book embeds 512px PNGs at a modest reading size (4.5em, capped at 35% of the column). PNGs preserve multiply overprinting without relying on Kindle SVG support. A non-breaking opener groups the glyph with its title; each paper remains its own spine document. Actual pagination still needs Amazon conversion and a device test.
+
+Build with `npm run epub:proof -- 2026-11-28 03 data/edition-overviews/2026-11-28.json`. The browser proof offers Colour and Greyscale approximation; the latter is only a colour filter, not an e-ink display simulation. Proofs 01 and 02 remain separate. Fourteen EPUB tests pass, structural validation checks 67 internal references, and EPUBCheck reports zero errors or warnings. Browser checks cover the website and the book opener in colour and greyscale at normal and large text.
+
+No additional AI calls are needed for artwork. The renderer runs locally at build time; `sharp` flattens the EPUB PNGs with librsvg. Tests cover deterministic identity, the five theme mappings, unknown author counts, source-kit parity, multiply blending and embedded book assets.

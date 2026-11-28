@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { makeBook, browserProof } from './book.mjs';
+import { editionGlyphs } from './glyphs.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const id = process.argv[2] || '2026-11-28';
@@ -13,7 +14,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(id) || !/^\d{2}$/.test(proof)) throw new Error('
 const edition = JSON.parse(await readFile(path.join(root, 'data/editions', `${id}.json`), 'utf8'));
 const css = await readFile(new URL('./book.css', import.meta.url), 'utf8');
 const overviews = overviewFile ? JSON.parse(await readFile(path.resolve(root, overviewFile), 'utf8')) : null;
-const book = makeBook(edition, { proof, overviews });
+const book = makeBook(edition, { proof, overviews, glyphs: await editionGlyphs(edition) });
 book.files.set('EPUB/book.css', css);
 const out = path.join(root, 'output/epub', `${id}-proof-${proof}`);
 const source = path.join(out, 'source');

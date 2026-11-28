@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Paper glyphs, rendered in the browser</title>
+<style>
+  body{font:13px/1.4 ui-monospace,monospace;background:#efe9dd;color:#262524;padding:24px}
+  .row{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #d8d1c3}
+  .row svg{width:56px;height:56px;display:block}
+</style>
+<p>Serve this folder over http (for example <code>npx serve .</code> from the package root) and open /examples/browser.html.</p>
+<div id="list"></div>
+<script type="module">
+  import { createRenderer } from '../src/paper-glyph.js';
+  const [preset, papers] = await Promise.all([
+    fetch('../presets/rob-default.json').then(r => r.json()),
+    fetch('./papers.json').then(r => r.json()),
+  ]);
+  const render = createRenderer(preset);
+  const list = document.getElementById('list');
+  for (const p of papers) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = render(p);          // SVG built from your own preset
+    const t = document.createElement('span');
+    t.textContent = p.title;            // titles go in as text, never markup
+    row.append(t);
+    list.append(row);
+  }
+</script>
