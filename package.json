@@ -13,6 +13,9 @@
     "check": "astro check",
     "test:research": "node --test scripts/research/*.test.mjs",
     "research:run": "node --env-file-if-exists=.env.local scripts/research/run.mjs",
+    "epub:proof": "node scripts/epub/build.mjs",
+    "epub:overviews": "node --env-file-if-exists=.env.local scripts/epub/overviews.mjs",
+    "test:epub": "node --test scripts/epub/*.test.mjs",
     "ready": "node scripts/ready.mjs",
     "pipeline:run": "node scripts/pipeline/run.mjs",
     "import:backlog": "node scripts/import/resolve-backlog.mjs",
@@ -23,6 +26,7 @@
     "@fontsource/ibm-plex-mono": "^5.1.0",
     "ai": "^7.0.184",
     "astro": "^7.2.0",
+    "sharp": "^0.35.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {

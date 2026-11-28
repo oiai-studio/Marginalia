@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import type { Entry } from '../lib/entries';
 import SignalStrip from './SignalStrip.astro';
+import { getOverview } from '../lib/overviews';
+import { glyphKey } from '../lib/paper-glyphs/index.mjs';
 
 interface Props {
   entry: Entry;
@@ -9,6 +11,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const { data } = entry;
+const overview = getOverview(entry);
 const { Content } = await render(entry);
 
 const publishedDate = data.published.toISOString().slice(0, 10);
@@ -18,6 +21,7 @@ const institutionsAbsent = data.institutions === 'not reported';
 <details class="entry rule">
   <summary>
     <div class="entry-head">
+      <img class="paper-glyph" src={`${import.meta.env.BASE_URL}glyphs/${glyphKey(data)}.svg`} width="80" height="80" alt="" loading="lazy" decoding="async" />
       <h2 class="prose title">{data.title}</h2>
       <div class="muted chrome venue-line">{data.venue} &middot; {publishedDate}</div>
       <div class="muted chrome institutions-line" title={institutionsAbsent ? 'not reported' : undefined}>
@@ -31,6 +35,7 @@ const institutionsAbsent = data.institutions === 'not reported';
     <SignalStrip signals={data.signals} mode="stacked" />
 
     <div class="prose findings">
+      {overview && <p class="overview">{overview}</p>}
       <Content />
     </div>
 
@@ -68,6 +73,14 @@ const institutionsAbsent = data.institutions === 'not reported';
   .title {
     font-size: var(--fs-body);
     font-weight: 400;
+  }
+
+  .paper-glyph {
+    display: block;
+    width: 80px;
+    height: 80px;
+    align-self: flex-start;
+    margin-bottom: 8px;
   }
 
   .entry-body {

@@ -58,6 +58,7 @@ export async function ingestShortlist(papers, { window, known, dryRun = true, ce
         doi: r.type === 'doi' ? r.id.toLowerCase() : undefined,
         title: r.title, published: r.published, url: r.url,
         authors: formatAuthors(r.authors), abstract: r.abstract,
+        authorCount: r.authors?.length || undefined,
         venue: r.venue, venueType: r.venueType,
       };
       decision.candidate = candidate;

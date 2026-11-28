@@ -1,6 +1,6 @@
 # Build it as a typed document, not a designed page
 
-The reference is a museum archive index: aged off-white paper, one typewriter face at one or two sizes, and every piece of interface furniture made out of characters rather than components. Checkboxes are `[x]` and `[ ]`. Column headers are `[LIKE THIS]`. Rules are dashed lines. There is no colour, no icon set, and nothing that could not have come off a monospaced printer.
+The reference is a museum archive index: aged off-white paper, one typewriter face at one or two sizes, and every piece of interface furniture made out of characters rather than components. Checkboxes are `[x]` and `[ ]`. Column headers are `[LIKE THIS]`. Rules are dashed lines. The interface has no accent colour or icon set. Paper glyphs are the authorised exception: small coloured artworks above paper titles, using Rob’s supplied renderer and preset.
 
 That direction suits this project almost too well. A site whose entire argument is "here are the appraisal fields, you decide" should look like a printout of the fields.
 
@@ -73,7 +73,7 @@ That default is not a hard ban. This is a static site, not an app — no framewo
 
 The references are object archives, so photographs carry them. This site has no objects. Do not solve that by pulling figures out of the papers: it reintroduces the content duplication the project is built to avoid, and the licensing varies paper by paper.
 
-The texture here comes from the aligned columns and the field gaps instead. If a single image is ever wanted on the homepage, it goes greyscale with a slight desaturation and a touch of warmth over it so it sits in the paper stock rather than on top of it: `filter: grayscale(1) contrast(0.92) sepia(0.08)`. One, at most, and the site is better without it.
+On 28 November 2026 Rob requested deterministic square paper glyphs on both the index and EPUB briefs. Render the supplied `docs/paper-glyphs-kit` preset at build time, at 80px on the website, left aligned above each title. Preserve its colours and overprint; keep the interface palette unchanged. The image is decorative (`alt=""`), and the written title and theme remain available independently of colour. Use flattened PNGs in the EPUB so conversion does not need SVG blend-mode support.
 
 ## Never signal the site's own staleness
 

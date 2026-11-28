@@ -1,0 +1,83 @@
+[
+ {
+  "title": "Delegation without abdication: how knowledge workers supervise autonomous agents",
+  "theme": 1,
+  "inst": "mix",
+  "authors": 7,
+  "insts": 3,
+  "trust": 70,
+  "month": 9
+ },
+ {
+  "title": "Shared mental models in human-AI pair writing",
+  "theme": 0,
+  "inst": "uni",
+  "authors": 3,
+  "insts": 1,
+  "trust": 55,
+  "month": 4
+ },
+ {
+  "title": "When the assistant remembers: attachment and trust in long-term chatbot use",
+  "theme": 2,
+  "inst": "uni",
+  "authors": 2,
+  "insts": 2,
+  "trust": 40,
+  "month": 7
+ },
+ {
+  "title": "Steering large language models through direct manipulation interfaces",
+  "theme": 3,
+  "inst": "ind",
+  "authors": 12,
+  "insts": 1,
+  "trust": 70,
+  "month": 11
+ },
+ {
+  "title": "Designing with generative models: a field study of 42 product teams",
+  "theme": 4,
+  "inst": "mix",
+  "authors": 7,
+  "insts": 3,
+  "trust": 77,
+  "month": 4
+ },
+ {
+  "title": "Calibrating reliance: explanations, uncertainty and the quiet override",
+  "theme": 1,
+  "inst": "uni",
+  "authors": 1,
+  "insts": 1,
+  "trust": 30,
+  "month": 6
+ },
+ {
+  "title": "Towards a grammar of conversational repair for voice agents",
+  "theme": 3,
+  "inst": "mix",
+  "authors": 24,
+  "insts": 6,
+  "trust": 60,
+  "month": 10
+ },
+ {
+  "title": "Co-creative sketching with diffusion models in early-stage packaging design",
+  "theme": 4,
+  "inst": "ind",
+  "authors": 4,
+  "insts": 1,
+  "trust": 50,
+  "month": 8
+ },
+ {
+  "title": "Who is accountable? Mapping responsibility in multi-agent workplace tools",
+  "theme": 0,
+  "inst": "mix",
+  "authors": 46,
+  "insts": 9,
+  "trust": 75,
+  "month": 1
+ }
+]

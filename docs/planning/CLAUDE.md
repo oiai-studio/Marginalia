@@ -8,7 +8,7 @@ Rob has been tracking new HCI and AI papers weekly for months and has a large ba
 
 Each entry is one paper, reduced to a set of appraisal signals (who was tested, on which model, in what setting) plus two lines of summary, and a link out to the original. The reader draws their own conclusion. The site does not score, rank, or rate papers.
 
-The editorial act is selection. Nothing else.
+The editorial act is selection. Rob also authorised a short contextual overview before the findings, shared between the EPUB and expanded website entry whenever a saved overview is available (28 November 2026). It explains the research question and approach without adding a quality verdict.
 
 Since 2026-11-28 Rob has explicitly authorised automatic weekly publication. The successful web research workflow selects papers, registry resolution verifies identities and dates, and full-text extraction fills the entry fields. Automated validation gates publication; there is no weekly human approval or content PR. Saved reports retain exclusions and failures, and weekly edition snapshots supply the later EPUB/Kindle workflow. The earlier scored retrieval remains a manual dry-run comparison.
 
