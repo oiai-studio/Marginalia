@@ -74,5 +74,6 @@
       "sha256": "1578ecd4e82f3c14de54cf80acfc9a965216f101267cff32afa177b0828f03f3",
       "markdown": "---\ntitle: \"Knocking on Minds Door; A Mixed-Methods Field Study of a Voice LLM Companion in Older Adults Daily Lives\"\nauthors: \"Inhee Cho et al.\"\ninstitutions: \"Seoul National University, Hanyang University ERICA, Hanyang University, Independent Researcher, Yonsei University, KOREATECH, Dankook University\"\npublished: 2026-11-25\nadded: 2026-11-28\nstatus: published\nsource: pipeline\n\nvenue: \"arXiv\"\nvenue_type: preprint\nurl: \"http://arxiv.org/abs/2611.33727v1\"\narxiv_id: \"2611.33727\"\n\ntheme: relationships\nsecondary_themes: [interaction]\ntags: [memory-and-context, error-recovery, onboarding, steering-and-control]\n\nsignals:\n  model_tested: \"Realtime 2, GPT-4o-transcribe, GPT-5.5, GPT-5.4-mini, GPT-5.4-nano, text-embedding-3-small\"\n  participants: 33\n  population: \"community-dwelling Korean older adults\"\n  study_type: field-deployment\n  task_setting: field-real-work\n---\n\n## What they found\n\nSome participants spoke to Jiho about health worries they avoided discussing with their children. They described a sense of companionship when Jiho remembered earlier calls or said it enjoyed their conversations too.\n"
     }
-  ]
+  ],
+  "editionNumber": 1
 }

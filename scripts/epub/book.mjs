@@ -33,7 +33,7 @@ export function readPapers(edition) {
   });
 }
 
-export function makeBook(edition, { proof = '01', overviews = null, glyphs = null } = {}) {
+export function makeBook(edition, { proof = '01', overviews = null, glyphs = null, cover = null } = {}) {
   if (proof !== null && !/^[0-9]{2}$/.test(proof)) throw new Error('Proof number must have two digits.');
   const papers = readPapers(edition);
   if (overviews) {
@@ -56,6 +56,10 @@ export function makeBook(edition, { proof = '01', overviews = null, glyphs = nul
   const modified = new Date(edition.updatedAt).toISOString().replace(/\.\d{3}Z$/, 'Z');
   const files = new Map();
   const images = new Map();
+  if (cover) {
+    if (!Buffer.isBuffer(cover.jpeg) || !cover.alt) throw new Error("Invalid cover image.");
+    files.set("EPUB/cover.jpg", cover.jpeg);
+  }
   if (glyphs) {
     for (let i = 0; i < papers.length; i++) {
       const image = glyphs[edition.papers[i].fileName];
@@ -70,12 +74,12 @@ export function makeBook(edition, { proof = '01', overviews = null, glyphs = nul
     files.set(`EPUB/${file}`, xhtml(heading, body, type));
     bodies.push({ file, heading, body });
   }
-  page('title.xhtml', title, `<section class="title-page" epub:type="titlepage" id="title">
+  page('title.xhtml', title, cover ? `<section class="cover-page" epub:type="cover" id="title"><img class="cover-image" src="cover.jpg" alt="${escapeXml(cover.alt)}"/></section>` : `<section class="title-page" epub:type="titlepage" id="title">
 <p class="eyebrow">Marginalia</p><h1>Research notes</h1><p class="subtitle">UX, AI and interaction design</p>
 <p class="edition-date">${escapeXml(end)}</p><p>${papers.length} paper briefs</p>
 </section>`, 'frontmatter');
   const contents = `<nav epub:type="toc" id="toc" class="contents"><h1>In this edition</h1><ol>${papers.map(p => `<li><a href="${p.file}">${escapeXml(p.title)}</a></li>`).join('')}<li><a href="about.xhtml">About these notes</a></li></ol></nav>
-<nav epub:type="landmarks" class="landmarks" hidden="hidden"><h2>Landmarks</h2><ol><li><a epub:type="titlepage" href="title.xhtml">Title page</a></li><li><a epub:type="toc" href="nav.xhtml">Contents</a></li><li><a epub:type="bodymatter" href="${papers[0].file}">Paper briefs</a></li></ol></nav>`;
+<nav epub:type="landmarks" class="landmarks" hidden="hidden"><h2>Landmarks</h2><ol><li><a epub:type="${cover ? 'cover' : 'titlepage'}" href="title.xhtml">${cover ? 'Cover' : 'Title page'}</a></li><li><a epub:type="toc" href="nav.xhtml">Contents</a></li><li><a epub:type="bodymatter" href="${papers[0].file}">Paper briefs</a></li></ol></nav>`;
   page('nav.xhtml', 'In this edition', contents, 'frontmatter');
   for (const p of papers) {
     const s = p.signals;
@@ -110,12 +114,12 @@ ${signals ? `<div class="signals"><h2>Study details</h2>${signals}</div>` : ''}
   files.set('META-INF/container.xml', `<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
   files.set('EPUB/package.opf', `<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id" xml:lang="en-GB">
-<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">${identifier}</dc:identifier><dc:title>${escapeXml(title)}</dc:title><dc:language>en-GB</dc:language><dc:creator>Marginalia</dc:creator><dc:publisher>Marginalia</dc:publisher><dc:description>Original research briefs on UX design and AI.</dc:description><meta property="dcterms:modified">${modified}</meta></metadata>
-<manifest><item id="css" href="book.css" media-type="text/css"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">${identifier}</dc:identifier><dc:title>${escapeXml(title)}</dc:title><dc:language>en-GB</dc:language><dc:creator>Marginalia</dc:creator><dc:publisher>Marginalia</dc:publisher><dc:description>Original research briefs on UX design and AI.</dc:description><meta property="dcterms:modified">${modified}</meta>${cover ? '<meta name="cover" content="cover-image"/>' : ''}</metadata>
+<manifest>${cover ? '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>' : ''}<item id="css" href="book.css" media-type="text/css"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
 ${[...images.keys()].map((href,i)=>`<item id="glyph-${i}" href="${href}" media-type="image/png"/>`).join('\n')}
 ${bodies.map((p, i) => `<item id="page-${i}" href="${p.file}" media-type="application/xhtml+xml"${p.file === 'nav.xhtml' ? ' properties="nav"' : ''}/>`).join('\n')}</manifest>
 <spine toc="ncx">${bodies.map((p, i) => `<itemref idref="page-${i}"/>`).join('')}</spine>
-<guide><reference type="toc" title="Contents" href="nav.xhtml"/><reference type="text" title="Paper briefs" href="${papers[0].file}"/></guide></package>`);
+<guide>${cover ? '<reference type="cover" title="Cover" href="title.xhtml"/>' : ''}<reference type="toc" title="Contents" href="nav.xhtml"/><reference type="text" title="Paper briefs" href="${papers[0].file}"/></guide></package>`);
   files.set('EPUB/toc.ncx', `<?xml version="1.0" encoding="utf-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en-GB"><head><meta name="dtb:uid" content="${identifier}"/><meta name="dtb:depth" content="1"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>${escapeXml(title)}</text></docTitle><navMap>${bodies.map((p, i) => `<navPoint id="point-${i + 1}" playOrder="${i + 1}"><navLabel><text>${escapeXml(p.heading)}</text></navLabel><content src="${p.file}"/></navPoint>`).join('')}</navMap></ncx>`);
   return { files, papers, title, bodies, proof };
@@ -130,10 +134,10 @@ html { background:#dedede; } body { margin:0; color:#222; font-family:Georgia,se
 .proof-controls p { margin:0 0 8px; } .proof-controls label { display:inline-block; margin-right:16px; }
 .reader { max-width:600px; box-sizing:border-box; margin:24px auto; padding:2em 1.6em; background:white; font-size:20px; }
 .proof-controls select { max-width:100%; }
-.reader.eink .paper-glyph { filter:grayscale(1); }
+.reader.eink .paper-glyph, .reader.eink .cover-image { filter:grayscale(1); }
 .proof-section { border-bottom:1px solid #ccc; padding-bottom:2em; margin-bottom:2em; }
 @media (max-width:650px) { .reader { margin:0; padding:1.4em; } }
 </style></head><body><header class="proof-controls"><p><strong>EPUB layout proof ${escapeXml(book.proof)}.</strong> Browser approximation. Kindle conversion and device testing are still required.</p><label>Text size <select id="size"><option value="20">Normal</option><option value="26">Large</option><option value="32">Extra large</option></select></label><label>Artwork <select id="artwork"><option value="colour">Colour</option><option value="eink">Greyscale approximation</option></select></label><label>Show <select id="chapter"><option value="all">Whole edition</option>${book.bodies.map((b,i)=>`<option value="${i}">${escapeXml(b.heading)}</option>`).join('')}</select></label></header>
-<main class="reader">${book.bodies.map((p,i)=>`<article class="proof-section" id="proof-${i}" data-chapter="${i}">${p.body.replaceAll('src="glyphs/', 'src="source/EPUB/glyphs/')}</article>`).join('')}</main>
+<main class="reader">${book.bodies.map((p,i)=>`<article class="proof-section" id="proof-${i}" data-chapter="${i}">${p.body.replaceAll('src="glyphs/', 'src="source/EPUB/glyphs/').replaceAll('src="cover.jpg"', 'src="source/EPUB/cover.jpg"')}</article>`).join('')}</main>
 <script>const reader=document.querySelector('.reader');document.querySelector('#size').onchange=e=>reader.style.fontSize=e.target.value+'px';document.querySelector('#artwork').onchange=e=>reader.classList.toggle('eink',e.target.value==='eink');document.querySelector('#chapter').onchange=e=>{document.querySelectorAll('.proof-section').forEach(p=>p.hidden=e.target.value!=='all'&&p.dataset.chapter!==e.target.value);window.scrollTo(0,0)};document.querySelectorAll('.reader a').forEach(a=>{const name=a.getAttribute('href');const files=${JSON.stringify(book.bodies.map(p=>p.file))};const index=files.indexOf(name);if(index>=0){a.href='#proof-'+index;a.onclick=()=>{document.querySelector('#chapter').value='all';document.querySelectorAll('.proof-section').forEach(p=>p.hidden=false)}}});</script></body></html>`;
 }

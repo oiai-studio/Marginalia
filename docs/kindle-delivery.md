@@ -2,7 +2,7 @@
 
 Friday 07:00 UTC runs the existing GitHub research workflow. It resolves and extracts new papers, saves the edition, generates short full-paper overviews using Astra, validates the website, commits entries and overview supplements directly to main, and verifies the Vercel deployment. Once enabled, a dependent job builds and sends the EPUB. Nothing runs on Rob’s computer for the scheduled job.
 
-The book includes the same saved overviews and deterministic glyphs as the website. A failed optional overview is omitted rather than replaced with a placeholder; validated findings still publish. Existing valid overviews are cached. Empty editions send nothing. Regular editions have stable dated titles and identifiers without proof labels; a test uses the separate Proof 03 identity.
+The book includes the same saved overviews and deterministic glyphs as the website. A failed optional overview is omitted rather than replaced with a placeholder; validated findings still publish. Existing valid overviews are cached. Empty editions send nothing. Regular editions have stable dated titles and identifiers without proof labels; a test uses the separate Proof 04 identity.
 
 ## One-time account setup
 
@@ -25,3 +25,11 @@ Before contacting SMTP, the job commits a `sending` claim to `data/kindle-delive
 If SMTP fails, the job records `uncertain` and fails visibly in GitHub Actions. If the runner stops during sending or cannot save its final receipt, the durable claim remains. Both states block automatic resending because SMTP might already have accepted the message. Check Gmail Sent, Amazon’s response and the Kindle before deliberately removing that edition’s receipt and retrying. Do not delete a claim just because a run failed. GitHub Actions notifications provide failure alerts; delivery is not silently reported as successful.
 
 The weekly workflow can be rerun to retry an unsent edition after a build/deployment failure. A delivery failure does not undo the already published site. Editing content after an edition has been accepted does not silently send another edition with the same date.
+
+## Generated covers and issue numbers
+
+Each non-empty edition has a stored `editionNumber`, beginning with 001 for the first saved edition. New non-empty editions receive the next number; retries and added papers retain the original number. Empty weeks consume no number. The cover uses the existing closing date, not the proof revision or build date.
+
+The builder generates a 1600 × 2560 JPEG with an outlined IBM Plex Mono masthead, four of the edition’s own paper glyphs, issue number and closing date. The source font is the existing bundled Fontsource IBM Plex Mono font. Type is converted to paths before rasterisation so host fonts cannot change the cover. No additional model calls are needed.
+
+The image is embedded as the EPUB 3 `cover-image`, linked through the Kindle-compatible cover metadata and guide, and displayed in the opening XHTML page. This gives Amazon the cover information needed for conversion; the library thumbnail still needs a Send-to-Kindle device check. Proof 04 has a separate identity from the previously tested Proof 03.
