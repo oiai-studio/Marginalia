@@ -1,82 +1,57 @@
 {
   "schemaVersion": 1,
   "dryRun": false,
-  "completedAt": "2026-11-28T15:22:36.039Z",
+  "completedAt": "2026-11-28T15:52:42.432Z",
   "search": {
     "model": "openai/gpt-6.2-astra",
     "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
-    "text": "I found **seven relevant papers with first arXiv submissions during 21–27 November 2026 (UTC)**. If you’re evaluating AI-generated interfaces, start with *FigmaEval*. If you’re designing how an AI product explains itself or intervenes in someone’s work, start with *Useful but Unwieldy* and *The Paradox of Agency-Preserving AI*.\n\n### Evaluating AI-generated interfaces\n\n**1. [FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design](https://arxiv.org/abs/2611.32321)** — 24 November 2026  \nXinyue Huang, Yongyong Gao, Zhengyuan Pan, Zheng Wei, Xinya Liu, Duanyi Yan, Zhiyu Hang, Zheng Ma and Lewei Lu.  \nThe team evaluated 11 models on 84 design tasks drawn from real Figma files. Professional designers compared outputs without knowing which model made them, and their preferences broadly agreed with scores from 22 design rubrics. **UX relevance:** the benchmark offers a way to compare multiple valid responses to the same brief without treating resemblance to a reference screen as success. It measures design judgements, not end-user usability.\n\n### Designing explanations and feedback\n\n**2. [Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents](https://arxiv.org/abs/2611.30894)** — 23 November 2026  \nCarlos Rafael Catalan, Lheane Marie Dizon, Patricia Nicole Monderin, Hyo Jin Do and Qiaosi Wang.  \nIn a survey and follow-up interviews involving 36 engineers, participants valued being able to scrutinise a coding agent’s decisions. But some stopped reading explanations that were too long, pitched at the wrong level or sounded like the agent talking to itself. **UX relevance:** test whether the explanation helps someone make their next decision. A short rationale with optional detail is one design worth comparing against a running commentary.\n\n**3. [The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions](https://arxiv.org/abs/2611.31573)** — 23 November 2026  \nYueling Fan, Jacqueline Wong, Olov Engwall and Olga Viberg.  \nIn a co-design workshop, 18 students used ChatGPT with a second AI that prompted them to reflect while writing or programming. Even a prompt intended to encourage independent thought could take control away from the learner by deciding *when* they should stop and reflect. **UX relevance:** if your assistant offers unsolicited coaching, test the timing and the option to defer it, not just the quality of the advice.\n\n### Designing for delegation and oversight\n\n**4. [Calm Agent: Reframing Agent Interaction around Intermittent Human Attention](https://arxiv.org/abs/2611.32009)** — 24 November 2026  \nDian Jin, Zixun Fu, Guan Wang and Yancheng Yuan.  \nThis design paper illustrates three actions — delegate, adjust and check — in a desktop prototype where background tasks stay accessible after the user turns to other work. **UX relevance:** for a long-running task, prototype the moment of return: can someone see what has happened and change direction without rereading a chat? The paper presents a design approach rather than a measured usability improvement.\n\n**5. [Where is the Interface for the AI Harness?](https://arxiv.org/abs/2611.31739)** — 24 November 2026  \nWafa Johal and Sarah Schombs.  \nThis position paper distinguishes two problems: telling an agent what it may do in unforeseen situations, and knowing whether it is acting within those bounds once the user leaves. **UX relevance:** it gives teams a concrete design-review question for each permission or check: should the user set it, see and adjust a default, or be able to rely on a fixed safeguard?\n\n**6. [SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills](https://arxiv.org/abs/2611.28706)** — 21 November 2026  \nShuo Yan, Rui Sheng, Xiaoyan Gu, Lian Lian, Chengran Xu and Yifang Wang.  \nSkillLens connects a change in an agent’s instructions to the individual cases, actions and outputs affected by it. In a 20-person comparison, the authors report a more usable, less demanding workflow than the baseline. **UX relevance:** for teams building AI evaluation tools, the useful pattern is a direct path from “the score dropped” to “here is the case that changed”, with suggested fixes left for human review.\n\n**7. [Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation](https://arxiv.org/abs/2611.31095)** — 23 November 2026  \nKatherine M. Collins, Elizabeth Mieczkowski, Raja Marjieh, Marlene Berke, Joshua B. Tenenbaum, Max Kleiman-Weiner, Ilia Sucholutsky and Thomas L. Griffiths.  \nAcross behavioural studies involving 800 participants, people assigning work to a human or an AI considered both expected performance and how much the person would enjoy the task. The LLMs tested varied in how they weighed enjoyment. **UX relevance:** when researching what to automate, ask which parts people *want to keep doing*. Time saved alone can miss what makes a workflow satisfying.\n\n**Coverage and limits:** I searched across HCI, UX and interaction design, human–AI collaboration, and LLM use, including arXiv and publisher results. All seven linked paper pages loaded successfully. I checked each date against its arXiv **v1 submission history**, not a revision, conference or search-index date. These are verified preprint dates, not claims of peer-reviewed publication; the shortlist is not exhaustive.",
+    "text": "I found **seven papers** relevant to UX design and AI for **21–27 November 2026 (UTC)**: six first-version arXiv preprints and one journal article. Start with **FigmaEval** if you’re choosing an AI design tool, or **Useful but Unwieldy** if you’re designing how an AI product explains its actions.\n\n### Evaluating AI-generated interfaces\n\n**[FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design](https://arxiv.org/abs/2611.32321)**  \nXinyue Huang, Yongyong Gao, Zhengyuan Pan, Zheng Wei, Xinya Liu, Duanyi Yan, Zhiyu Hang, Zheng Ma and Lewei Lu · 24 November 2026 · arXiv preprint  \nEleven models tackled 84 design tasks derived from real Figma files. Professional designers compared outputs without knowing which model made them, and their preferences broadly agreed with scores from 22 expert-designed criteria. **For UX practice:** this offers a way to compare tools when several layouts could satisfy the same brief. It measures design quality as judged by designers, not usability with end users.\n\n### Designing explanations, nudges and conversations\n\n**[Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents](https://arxiv.org/abs/2611.30894)**  \nCarlos Rafael Catalan, Lheane Marie Dizon, Patricia Nicole Monderin, Hyo Jin Do and Qiaosi Wang · 23 November 2026 · arXiv preprint  \nIn a survey and follow-up interviews involving 36 software engineers, participants valued explanations that helped them scrutinise an agent’s decisions. They sometimes stopped reading when messages were too long, pitched at the wrong level or sounded as though the agent was talking to itself. **For UX practice:** test whether someone can use an explanation to check a decision, rather than treating the presence of a reasoning panel as evidence of transparency.\n\n**[The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions](https://arxiv.org/abs/2611.31573)**  \nYueling Fan, Jacqueline Wong, Olov Engwall and Olga Viberg · 23 November 2026 · arXiv preprint  \nIn a co-design workshop, 18 students used ChatGPT with an additional assistant that prompted them to reflect while writing or programming. The tension was about *timing* as much as content: a prompt meant to encourage independent thought could interrupt a learner who was already thinking. **For UX practice:** when testing coaching features, compare automatic prompts with help the user can request or defer.\n\n**[Knocking on Minds Door; A Mixed-Methods Field Study of a Voice LLM Companion in Older Adults Daily Lives](https://arxiv.org/abs/2611.33727)**  \nInhee Cho, Jinyoung Jeong, Byung Ju Kim, Jiwon Baek, Jungmin Lee, Jiseob Park and Youngjae Yoo · 25 November 2026 · arXiv preprint  \nThirty-three older adults in Korea used a telephone-style AI companion for two weeks; 25 continued afterwards. Participants valued being addressed by name and remembered across calls, even as they reported difficulty knowing when to speak. **For UX practice:** test conversational memory and turn-taking separately. Remembering a previous call can make an interaction feel personal without making the next exchange easy to navigate.\n\n### Giving people control over AI agents\n\n**[Calm Agent: Reframing Agent Interaction around Intermittent Human Attention](https://arxiv.org/abs/2611.32009)**  \nDian Jin, Zixun Fu, Guan Wang and Yancheng Yuan · 24 November 2026 · arXiv preprint  \nA desktop prototype illustrates three things people need to do with background agents: delegate work, adjust it and check progress. A persistent view of the task connects all three. **For UX practice:** prototype the moment someone returns after an absence. Can they see what has happened and change course without rereading a chat? This is a design proposal, not a demonstrated usability improvement.\n\n**[Where is the Interface for the AI Harness?](https://arxiv.org/abs/2611.31739)**  \nWafa Johal and Sarah Schombs · 24 November 2026 · arXiv preprint  \nThis position paper distinguishes two problems: telling an agent what it may do before it starts, and understanding or controlling what it does once the user leaves. The authors argue that permissions and checks surrounding the model are interface decisions, not just developer settings. **For UX practice:** review which limits people should set themselves, which defaults they should be able to inspect, and which safeguards should always apply.\n\n**[The arc of uncertainty across clinicians’ interactions with AI](https://doi.org/10.1007/s44163-026-02851-3)**  \nRyan W. Hunton, Tama The and Jonathan Ilgen · 21 November 2026 · *Discover Artificial Intelligence*, first published online  \nThe authors trace uncertainty through four decisions: whether to consult an LLM, what context to supply, how to interpret its answer and whether to act. **For UX practice:** use those decisions to structure a walkthrough of a high-stakes AI tool. A warning beside the final answer cannot address a problem that began when someone chose an unsuitable tool or omitted important context.\n\n**Coverage and limits:** I searched across HCI, UX, interaction design, co-design and human–AI collaboration, including arXiv, ACM and Springer results. I checked the six preprint dates against arXiv’s version-one submission histories rather than search-result dates. Springer’s article page did not load, but its [publisher-deposited Crossref record](https://api.crossref.org/works/10.1007/s44163-026-02851-3) explicitly confirms the first-online date. This is a verified shortlist, not an exhaustive review; newly released work may not yet be indexed.",
     "window": {
       "start": "2026-11-21T00:00:00.000Z",
       "end": "2026-11-28T00:00:00.000Z"
     },
-    "completedAt": "2026-11-28T10:33:56.042Z",
-    "elapsedMs": 40150,
+    "completedAt": "2026-11-28T15:52:01.769Z",
+    "elapsedMs": 54228,
     "usage": {
-      "inputTokens": 48088,
+      "inputTokens": 73807,
       "inputTokenDetails": {
-        "noCacheTokens": 673,
-        "cacheReadTokens": 23017,
-        "cacheWriteTokens": 24398
+        "noCacheTokens": 676,
+        "cacheReadTokens": 42130,
+        "cacheWriteTokens": 31001
       },
-      "outputTokens": 1613,
+      "outputTokens": 1791,
       "outputTokenDetails": {
-        "textTokens": 1613,
+        "textTokens": 1791,
         "reasoningTokens": 0
       },
-      "totalTokens": 49701,
+      "totalTokens": 75598,
       "raw": {
-        "input_tokens": 24401,
+        "input_tokens": 31004,
         "input_tokens_details": {
-          "cache_write_tokens": 2844,
+          "cache_write_tokens": 8875,
           "cache_write_tokens_details": {
             "ttl_12h_tokens": 0,
-            "ttl_30m_tokens": 2844
+            "ttl_30m_tokens": 8875
           },
-          "cached_tokens": 21554
+          "cached_tokens": 22126
         },
-        "output_tokens": 1239,
+        "output_tokens": 1267,
         "output_tokens_details": {
           "reasoning_tokens": 0
         },
-        "total_tokens": 25640
+        "total_tokens": 32271
       }
     },
     "finishReason": "stop",
     "sources": [
       {
+        "url": "https://arxiv.org/abs/2611.32009",
+        "title": "[2611.32009] Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
+        "fetched": true
+      },
+      {
         "url": "https://arxiv.org/html/2611.30894v1",
         "title": "Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents",
-        "fetched": false
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.31573",
-        "title": "[2611.31573] The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
-        "fetched": true
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.31739",
-        "title": "[2611.31739] Where is the Interface for the AI Harness?",
-        "fetched": true
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.31559",
-        "title": "COGENT: A Modular Cognitive Architecture for Agentic User Simulation",
-        "fetched": false
-      },
-      {
-        "url": "https://arxiv.org/html/2611.29333v1",
-        "title": "EMIP: Embodied Multi-Party Interaction Platform",
-        "fetched": false
-      },
-      {
-        "url": "https://arxiv.org/html/2611.31095",
-        "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
-        "fetched": false
-      },
-      {
-        "url": "https://arxiv.org/html/2611.28706v1",
-        "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
         "fetched": false
       },
       {
@@ -85,19 +60,19 @@
         "fetched": false
       },
       {
-        "url": "https://arxiv.org/list/cs.HC/new",
-        "title": "Human-Computer Interaction  ",
+        "url": "https://arxiv.org/abs/2611.31739",
+        "title": "[2611.31739] Where is the Interface for the AI Harness?",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.31559",
+        "title": "[2611.31559] COGENT: A Modular Cognitive Architecture for Agentic User Simulation",
         "fetched": false
       },
       {
-        "url": "https://arxiv.org/html/2611.31115v1",
-        "title": "RUIBench: What Makes a Good Robot-Use Interface?",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3803784.3816854",
-        "title": "Designing Through Dialogue: Interaction Patterns in AI-Assisted UI Prototyping | Proceedings of the 2026 Conference on Creativity and Cognition",
-        "fetched": false
+        "url": "https://arxiv.org/abs/2611.31573",
+        "title": "[2611.31573] The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+        "fetched": true
       },
       {
         "url": "https://arxiv.org/abs/2611.32321",
@@ -105,68 +80,8 @@
         "fetched": true
       },
       {
-        "url": "https://dl.acm.org/doi/10.1145/3830398.3830619",
-        "title": "AgentLens: Adaptive Visual Modalities for Human–Agent Interaction in Mobile GUI Agents | Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/full/10.1145/3800645.3813053",
-        "title": "How Designers Envision Value-Oriented AI Concepts with Generative AI | Proceedings of the 2026 Designing Interactive Systems Conference",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3800645.3812885",
-        "title": "DesignerlyLoop: Forming Design Intent through Curated Reasoning for Human-LLM Alignment | Proceedings of the 2026 Designing Interactive Systems Conference",
-        "fetched": false
-      },
-      {
-        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2755250",
-        "title": "From Vibe to Code—and Back: Lexical Oscillation in the Formation of Design Intent with Generative AI: International Journal of Human–Computer Interaction: Vol 0, No 0 - Get Access",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/full/10.1145/3816897",
-        "title": "AI LEGO: Scaffolding Cross-Functional Collaboration in Industrial Responsible AI Practices during Early Design Stages | Proceedings of the ACM on Human-Computer Interaction",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3830398.3830504",
-        "title": "MaterialVellum: Steering Generative AI by Leveraging Expressive Material Affordances to Form Design Constraints | Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3749012.3749052",
-        "title": "Generative AI: A Systematic Review of Related Interfaces and Interactions | Proceedings of the 3rd International Conference of the ACM Greek SIGCHI Chapter",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3610217",
-        "title": "Understanding Design Collaboration Between Designers and Artificial Intelligence: A Systematic Literature Review | Proceedings of the ACM on Human-Computer Interaction",
-        "fetched": false
-      },
-      {
-        "url": "https://ijsrem.com/download/ai-as-a-creative-assistant-or-creative-substitute-examining-human-ai-collaboration-in-young-learner",
-        "title": "AI as a Creative Assistant or Creative Substitute: Examining Human–AI Collaboration in Young Learner | IJSREM",
-        "fetched": false
-      },
-      {
-        "url": "https://uxpamagazine.org/beyond-the-prompt-designing-ai-interfaces-for-creative-tools/",
-        "title": "Beyond the Prompt: Designing AI Interfaces for Creative Tools - User Experience",
-        "fetched": false
-      },
-      {
-        "url": "https://arxiv.org/abs/2611.32009",
-        "title": "[2611.32009] Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
-        "fetched": true
-      },
-      {
-        "url": "https://medium.com/@blue___gene/humans-at-both-ends-ebdac1d50dae",
-        "title": "Medium",
-        "fetched": false
-      },
-      {
-        "url": "https://dl.acm.org/doi/10.1145/3847401.3847416",
-        "title": "AI in the Room: Lessons from Generative AI-Driven Co-Design in Health and Care | Proceedings of the 38th Australasian Conference on Human-Computer Interaction",
+        "url": "https://arxiv.org/abs/2611.29028",
+        "title": "[2611.29028] Do You Even Know What I Want? Improving LLMs Ability to Detect Hidden User Intent",
         "fetched": false
       },
       {
@@ -175,13 +90,93 @@
         "fetched": false
       },
       {
-        "url": "https://www.nngroup.com/articles/context-study-methodology",
-        "title": "How Research Context Affects AI-Generated Interfaces: Methodology - NN/G",
+        "url": "https://arxiv.org/html/2611.28706v1",
+        "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
         "fetched": false
       },
       {
-        "url": "https://allenai.org/papers/responsible-ai-survey",
-        "title": "\"Alongside us and not against us\": Scientists on How Scientific AI Agents Can be Developed Responsibly",
+        "url": "https://link.springer.com/article/10.1007/s44163-026-02851-3",
+        "title": "The arc of uncertainty across clinicians’ interactions with AI | Discover Artificial Intelligence | Springer Nature Link",
+        "fetched": true
+      },
+      {
+        "url": "https://link.springer.com/article/10.1007/s10758-026-10050-3",
+        "title": "From Read-Aloud Accuracy to Spontaneous Interaction: An L1-Aware Conversational AI Framework for Thai EFL Learning | Technology, Knowledge and Learning | Springer Nature Link",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3842663",
+        "title": "A Survey of Large Language Model-Empowered Agents for Recommendation and Search: Towards Next-Generation Information Retrieval | ACM Transactions on Information Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790441",
+        "title": "DuetUI: A Bidirectional Context Loop for Human-Agent Co-Generation of Task-Oriented Interfaces | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790536",
+        "title": "“It Became My Buddy, But I’m Not Afraid to Disagree”: A Multi-Session Study of UX Evaluators Collaborating with Conversational AI Assistants | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791600",
+        "title": "Feedback by Design: Understanding and Overcoming User Feedback Barriers in Conversational Agents | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791536",
+        "title": "\"Here, Let Me Help\": An Empirical Study of User Interventions in Human–Web Agent Collaboration | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791391",
+        "title": "CritiqueCrew: Orchestrating Multi-Perspective Conversational Design Critique | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3816046.3816292",
+        "title": "KNIT-C: Exploring Conversational AI Facilitation of Group Convergence Through Computational Boundary Objects | Proceedings of the 8th ACM Conference on Conversational User Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791600",
+        "title": "Feedback by Design: Understanding and Overcoming User Feedback Barriers in Conversational Agents | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://qualitati.com/blog/simulated-users-ux-testing-critique-2026",
+        "title": "Can Synthetic Users Replace UX Testing? A 2026 Critique | Blog | Qualitati",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2611.33727",
+        "title": "Knocking on Minds Door; A Mixed-Methods Field Study of a Voice LLM Companion in Older Adults Daily Lives",
+        "fetched": false
+      },
+      {
+        "url": "https://iald.org/IALD/Conferences/EAS26/Landing.aspx?EventKey=EAS26&3145dd099e4d=2",
+        "title": "\n\tIALD Enlighten Asia 2026 - Agenda\n",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3847401.3847416",
+        "title": "AI in the Room: Lessons from Generative AI-Driven Co-Design in Health and Care | Proceedings of the 38th Australasian Conference on Human-Computer Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/14606925.2026.2754377",
+        "title": "Co-creating principles for human–AI collaboration: A participatory approach to organizational GenAI integration: The Design Journal: Vol 0, No 0 - Get Access",
+        "fetched": false
+      },
+      {
+        "url": "https://aodr.org/xml/51632/51632.pdf",
+        "title": "DBPIA-NURIMEDIA",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2609.15046",
+        "title": "Personalizing Personal Health Interfaces: Co-Design with Generative AI",
         "fetched": false
       },
       {
@@ -190,35 +185,84 @@
         "fetched": true
       },
       {
-        "url": "https://arxiv.org/abs/2611.31095",
-        "title": "https://arxiv.org/abs/2611.31095",
+        "url": "https://arxiv.org/abs/2611.33727",
+        "title": "https://arxiv.org/abs/2611.33727",
         "fetched": true
       },
       {
-        "url": "https://arxiv.org/abs/2611.28706",
-        "title": "https://arxiv.org/abs/2611.28706",
+        "url": "https://api.crossref.org/works/10.1007/s44163-026-02851-3",
+        "title": "https://api.crossref.org/works/10.1007/s44163-026-02851-3",
         "fetched": true
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43069807",
+        "title": "The arc of uncertainty across clinicians' interactions with AI.",
+        "fetched": false
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13788971",
+        "title": "\n            The arc of uncertainty across clinicians’ interactions with AI - PMC\n        ",
+        "fetched": false
+      },
+      {
+        "url": "https://crossmark.crossref.org/dialog?doi=10.1007/s44163-026-02851-3",
+        "title": "Crossmark",
+        "fetched": false
+      },
+      {
+        "url": "https://www.semanticscholar.org/paper/The-arc-of-uncertainty-across-clinicians%E2%80%99-with-AI-Hunton-Th%C3%A9/921ee51617464e0ab46a899701ab7ca535738ab6",
+        "title": "[PDF] The arc of uncertainty across clinicians’ interactions with AI | Semantic Scholar",
+        "fetched": false
+      },
+      {
+        "url": "https://bioengineer.org/clinical-safety-with-artificial-intelligence-depends-on-clinicians-questioning-model-outputs",
+        "title": "Clinical Safety with Artificial Intelligence Depends on Clinicians Questioning Model Outputs",
+        "fetched": false
+      },
+      {
+        "url": "https://jmai.amegroups.org/article/view/9531/html",
+        "title": "Clinician interaction with artificial intelligence systems: a narrative review - Madan - Journal of Medical Artificial Intelligence",
+        "fetched": false
+      },
+      {
+        "url": "https://humanfactors.jmir.org/2026/1/e99117",
+        "title": "JMIR Human Factors - Investigating Context in How Clinicians Make Sense of AI: Qualitative Interview Study",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2406.07362?context=cs.HC",
+        "title": "[2406.07362] AI.vs.Clinician: Unveiling Intricate Interactions Between AI and Clinicians through an Open-Access Database",
+        "fetched": false
+      },
+      {
+        "url": "https://journals.lww.com/jmai/fulltext/2025/09000/clinician_interaction_with_artificial_intelligence.5.aspx",
+        "title": "\n\tClinician interaction with artificial intelligence systems:... : Journal of Medical Artificial Intelligence\n",
+        "fetched": false
       }
     ],
     "activity": [
       {
         "tool": "browserbase_search",
-        "query": "after:2026-11-20 before:2026-11-28 arXiv human AI interaction user experience LLM interface user study design",
+        "query": "after:2026-11-20 before:2026-11-28 UX design human AI interaction LLM user experience preprint arXiv November 2026",
         "url": null
       },
       {
         "tool": "browserbase_search",
-        "query": "ACM interaction design generative AI UX designers co-design AI interfaces published November 21–27 2026 human computer interaction DOI",
+        "query": "site:dl.acm.org OR site:link.springer.com November 2026 human–AI collaboration interaction design user study conversational interface after:2026-11-20 before:2026-11-28",
         "url": null
       },
       {
         "tool": "browserbase_search",
-        "query": "after:2026-11-20 before:2026-11-28 human AI collaboration creative work LLM interaction design user control usability accessibility user studies",
+        "query": "November 25 26 27 2026 participatory design generative AI co-design designers LLM interfaces HCI after:2026-11-20 before:2026-11-28",
         "url": null
       },
       {
         "tool": "browserbase_fetch",
         "url": "https://arxiv.org/abs/2611.32321"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.32009"
       },
       {
         "tool": "browserbase_fetch",
@@ -234,15 +278,20 @@
       },
       {
         "tool": "browserbase_fetch",
-        "url": "https://arxiv.org/abs/2611.31095"
+        "url": "https://arxiv.org/abs/2611.33727"
       },
       {
         "tool": "browserbase_fetch",
-        "url": "https://arxiv.org/abs/2611.28706"
+        "url": "https://link.springer.com/article/10.1007/s44163-026-02851-3"
       },
       {
         "tool": "browserbase_fetch",
-        "url": "https://arxiv.org/abs/2611.32009"
+        "url": "https://api.crossref.org/works/10.1007/s44163-026-02851-3"
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "\"The arc of uncertainty across clinicians’ interactions with AI\" preprint arxiv medrxiv earliest",
+        "url": null
       }
     ]
   },
@@ -261,14 +310,8 @@
         "venue": "arXiv",
         "venueType": "preprint"
       },
-      "status": "written",
-      "fileName": "2026-2611.32321.md",
-      "reason": "Ready for review. Merge the PR to publish.",
-      "repairs": [
-        "moved \"evaluation-methods\" out of secondary_themes into tags",
-        "shortened finding from 44 to 39 words"
-      ],
-      "proposedTags": []
+      "status": "duplicate",
+      "reason": "Already indexed, rejected or seen in this run."
     },
     {
       "title": "Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents",
@@ -305,6 +348,26 @@
       "reason": "Already indexed, rejected or seen in this run."
     },
     {
+      "title": "Knocking on Minds Door; A Mixed-Methods Field Study of a Voice LLM Companion in Older Adults Daily Lives",
+      "discoveryUrl": "https://arxiv.org/abs/2611.33727",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.33727",
+        "title": "Knocking on Minds Door; A Mixed-Methods Field Study of a Voice LLM Companion in Older Adults Daily Lives",
+        "published": "2026-11-25T03:45:51Z",
+        "url": "http://arxiv.org/abs/2611.33727v1",
+        "authors": "Inhee Cho et al.",
+        "abstract": "Global aging makes digital technology important for older adults healthy aging, yet graphical user interfaces remain inaccessible to many. Voice agents based on large language models may help, but users needs and reasons for sustained use remain unclear. We developed a phone-call-style companion that initiates conversations proactively and structures calls using a persona, conversation rules, and prior-call memory (facts, insights, relationship background). We conducted a two-week mixed-methods field study with 33 community-dwelling Korean older adults (29 women; aged 67-91), collecting call logs, pre-post questionnaires, and interviews. Participants made 608 calls following a daily-use recommendation; 25 continued afterward despite turn-taking difficulties. Loneliness and depression scores decreased significantly; among loneliness subfactors, only isolation (emotional loneliness) decreased significantly. Participants disclosed concerns withheld from family and linked companionship to being addressed by name, being remembered, and experiencing emotional reciprocity. We propose personalized conversation rules, accessible interaction, and user control over frequency and topics.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2611.33727.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
       "title": "Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
       "discoveryUrl": "https://arxiv.org/abs/2611.32009",
       "candidate": {
@@ -335,47 +398,25 @@
         "venue": "arXiv",
         "venueType": "preprint"
       },
-      "status": "written",
-      "fileName": "2026-2611.31739.md",
-      "reason": "Ready for review. Merge the PR to publish.",
-      "repairs": [
-        "shortened finding from 46 to 33 words"
-      ],
-      "proposedTags": []
-    },
-    {
-      "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
-      "discoveryUrl": "https://arxiv.org/abs/2611.28706",
-      "candidate": {
-        "source": "arxiv",
-        "arxivId": "2611.28706",
-        "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
-        "published": "2026-11-21T10:01:50Z",
-        "url": "http://arxiv.org/abs/2611.28706v1",
-        "authors": "Shuo Yan et al.",
-        "abstract": "LLM agents increasingly rely on reusable skills, yet maintaining them requires developers to connect revisions with changes in behavior and task outcomes. Existing workflows fragment evidence across versions, evaluation cases, and execution traces. We present SkillLens, an interactive human-LLM system for diagnosing and refining agent skills. A formative study with five developers and researchers identified challenges in prioritizing failures, reconstructing case-level evidence, and preserving context across revisions. SkillLens links performance changes, case transitions, skill diffs, invocation sequences, traces, and outputs in a recoverable workflow, while keeping model-generated explanations and refinements under human review. Through a between-subjects user study with 20 participants, we show that SkillLens supports developers in diagnosing and refining agent skills through a more usable and less demanding workflow than the baseline. These findings highlight the value of linking version comparisons, case-level evidence, and human-reviewed refinement across skill iterations.",
-        "venue": "arXiv",
-        "venueType": "preprint"
-      },
       "status": "duplicate",
       "reason": "Already indexed, rejected or seen in this run."
     },
     {
-      "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
-      "discoveryUrl": "https://arxiv.org/abs/2611.31095",
+      "title": "The arc of uncertainty across clinicians’ interactions with AI",
+      "discoveryUrl": "https://doi.org/10.1007/s44163-026-02851-3",
       "candidate": {
-        "source": "arxiv",
-        "arxivId": "2611.31095",
-        "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
-        "published": "2026-11-23T17:39:20Z",
-        "url": "http://arxiv.org/abs/2611.31095v1",
-        "authors": "Katherine M. Collins et al.",
-        "abstract": "For people, tasks at work are defined by more than their outcome: they are colored by the experience of engaging in that task. As AI systems become increasingly capable of performing human-level work they may be deployed to tasks that people find enjoyable while simultaneously creating comparatively more aversive tasks such as monitoring AI outputs. This creates a thorny tradeoff for managers: whether work should be assigned purely based on the expected performance of the workers in question, or also account for the subjective experience of the person potentially doing the task. Most economic accounts focus on expected utility calculations based on the former. Here, we assess how people balance objective outcomes and more subjective qualities like enjoyment. In a series of large-scale (N=800) behavioral studies in which people allocate tasks to either an AI or human worker we find that people's allocation decisions are best captured by a model that systematically balances relative objective performance with the human worker's expected enjoyment, weighting human experience higher when a task is framed as inducing less enjoyment and adjusting based on the stakes of the task. As AI also makes decisions about work allocation, we compare a set of LLMs. We find many models also deviate from purely objective decisions, particularly when the project stakes are low, but there is wide heterogeneity as to how much and in what manner they weigh enjoyment. These results raise questions about what role human experience may play in decisions around where and how to integrate AI into workplaces. Integration may be jagged across settings due to consideration not only of the relative capabilities of workers, but also the human experience of work, the valence of that experience (e.g., more strongly weighing aversion), the context (e.g., stakes), and who is making or guiding such choices (human or LLM).",
-        "venue": "arXiv",
-        "venueType": "preprint"
+        "source": "crossref",
+        "doi": "10.1007/s44163-026-02851-3",
+        "title": "The arc of uncertainty across clinicians’ interactions with AI",
+        "published": "2026-11-21",
+        "url": "https://doi.org/10.1007/s44163-026-02851-3",
+        "authors": "Ryan W. Hunton et al.",
+        "abstract": "Abstract Large language models (LLMs) are increasingly being used in various clinical settings to support clinical reasoning and decision-making. Although they have demonstrated strong performance on medical knowledge and reasoning tasks, and early studies suggest potential to reduce medical errors, emerging evidence also highlights important safety concerns, including clinically significant management errors in outputs that may not be readily apparent to users. How these tools can be integrated into clinical practice to consistently lead to improved patient outcomes remains an open question. AI-assisted reasoning unfolds across a sequence of decisions: whether to use AI for the clinical question, how to engage with the tool, how to interpret its output, and whether to act. Each stage in this sequence introduces distinct risks, including inappropriate tool selection, incomplete or biased inputs, overconfidence in fluent responses, and failure to recognize error or appreciate nuance. These risks are further shaped by the same clinician factors that generally affect clinical reasoning such as experience, workload, and uncertainty management. Viewing the AI-clinician interaction as a process rather than a single moment highlights several key points of vulnerability but also opportunities for training. Ultimately, the safe use of AI may depend less on the quality of the model and more on the clinician’s ability to recognize when its outputs should be questioned, verified, or set aside.",
+        "venue": "Discover Artificial Intelligence",
+        "venueType": "peer-reviewed"
       },
       "status": "failed",
-      "reason": "finding exceeds 40 words after shortening retry"
+      "reason": "unrecognised study_type \"not reported\"; unrecognised task_setting \"not reported\""
     }
   ]
 }
