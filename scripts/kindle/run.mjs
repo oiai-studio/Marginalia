@@ -18,8 +18,8 @@ async function main() {
     checkMailConfig(process.env);
     if (process.env.GITHUB_ACTIONS !== 'true' || process.env.GITHUB_REF !== 'refs/heads/main') throw new Error('Sending runs from the main-branch GitHub workflow so receipts remain durable.');
   }
-  const preparedFile = path.join(root, 'output/epub', `${id}${test ? '-proof-03' : ''}`, 'prepared.json');
-  const book = send ? JSON.parse(await readFile(preparedFile, 'utf8')) : await buildEpub(id, { proof: test ? '03' : null });
+  const preparedFile = path.join(root, 'output/epub', `${id}${test ? '-proof-04' : ''}`, 'prepared.json');
+  const book = send ? JSON.parse(await readFile(preparedFile, 'utf8')) : await buildEpub(id, { proof: test ? '04' : null });
   if (!book) { console.log('No new papers this week; no EPUB to send.'); return; }
   if (process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT, `epub=${book.target}\n`, { flag: 'a' });
   if (!send) {

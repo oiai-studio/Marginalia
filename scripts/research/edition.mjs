@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { validWindow } from './ingest.mjs';
@@ -27,6 +27,7 @@ export function buildEdition(report, entries, previous = null) {
   // Reruns retain the published edition exactly if no papers were added.
   if (previous && papers.length === previous.papers.length) return previous;
   return {
+    ...(previous?.editionNumber ? { editionNumber: previous.editionNumber } : {}),
     schemaVersion: 1, id, title: `Marginalia: ${id}`, window: report.search.window,
     createdAt: previous?.createdAt || report.completedAt, updatedAt: report.completedAt,
     model: report.search.model, digest: report.search.text, papers,
@@ -47,6 +48,10 @@ export async function saveEdition(report, root) {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   const edition = buildEdition(report, entries, previous);
   await mkdir(dir, { recursive: true });
+  if (edition.papers.length && !edition.editionNumber) {
+    const existing = await Promise.all((await readdir(dir)).filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).map(async name => JSON.parse(await readFile(path.join(dir, name), 'utf8'))));
+    edition.editionNumber = Math.max(0, ...existing.map(saved => saved.editionNumber || 0)) + 1;
+  }
   await writeFile(file, JSON.stringify(edition, null, 2) + '\n');
   return edition;
 }

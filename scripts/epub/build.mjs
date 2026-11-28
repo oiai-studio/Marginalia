@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { makeBook, browserProof } from './book.mjs';
 import { editionGlyphs } from './glyphs.mjs';
+import { editionCover } from './cover.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 export async function buildEpub(id, { proof = null, overviewFile } = {}) {
@@ -15,11 +16,15 @@ const css = await readFile(new URL('./book.css', import.meta.url), 'utf8');
 let overviews = null;
 try { overviews = JSON.parse(await readFile(overviewFile ? path.resolve(root, overviewFile) : path.join(root, 'data/edition-overviews', `${id}.json`), 'utf8')); }
 catch (error) { if (error.code !== 'ENOENT' || overviewFile) throw error; }
-const book = makeBook(edition, { proof, overviews, glyphs: await editionGlyphs(edition) });
+const glyphs = await editionGlyphs(edition);
+const cover = await editionCover(edition, glyphs);
+const book = makeBook(edition, { proof, overviews, glyphs, cover });
 book.files.set('EPUB/book.css', css);
 const suffix = proof === null ? '' : `-proof-${proof}`;
 const out = path.join(root, 'output/epub', `${id}${suffix}`);
 const source = path.join(out, 'source');
+await mkdir(out, { recursive: true });
+await writeFile(path.join(out, "cover.jpg"), cover.jpeg);
 await rm(source, { recursive: true, force: true });
 for (const [name, contents] of book.files) {
   const file = path.join(source, name);
