@@ -6,6 +6,18 @@ A public, static index of academic papers on human-AI interaction. Each entry is
 
 Live at [`oiai-studio.github.io/Marginalia`](https://oiai-studio.github.io/Marginalia/).
 
+## Manual research comparison
+
+The standalone `/research-test/` page tests discovery quality before changing the weekly pipeline. It has an editable prompt, GPT-6.2 Astra as the default, and a model selector loaded from the live Vercel AI Gateway catalogue. Every model gets the same Browserbase search and page-fetch tools through Gateway. The response includes clickable URLs, encountered sources, successful fetch markers and tool activity. Sources encountered are not necessarily papers selected in the response.
+
+Runs are independent. Up to six results remain in the browser tab's memory; refreshing clears them. Prompts, credentials and responses are not written to browser storage or the repository by the application. Requests still pass through Gateway and its providers, whose own retention policies apply. For "last week", the server supplies the same seven complete calendar dates before today in London, represented as midnight UTC boundaries. Each result shows that exact window. Publication dates and paper claims still need editorial checking.
+
+Deploy this checkout to Vercel with `vercel deploy --target preview`. Set `MARGINALIA_RESEARCH_PASSWORD` for the Preview environment first. The endpoint fails closed if it is missing. Vercel OIDC is preferred when present; otherwise set the server-only `AI_GATEWAY_API_KEY`. No provider key belongs in the browser. Vercel deployment protection may additionally require signing in to the owning Vercel account.
+
+The page remains static Astro. Vercel serves `api/research.mjs` as a Node function, with a 300-second limit and a 280-second model timeout. All models have a 12-step budget, including a final response step. `npm run dev` previews the page only; use `vercel dev` for the endpoint, with the variables in `.env.example` configured locally. `npm run test:research` checks authentication, catalogue filtering, date instructions and evidence handling. `npm run check` checks the page.
+
+GitHub Pages still uses `/Marginalia/`; Vercel uses `/`. This experiment does not schedule searches, write entries, generate EPUBs or deliver to Kindle. Next: compare results with the Friday ChatGPT digest, then agree the discovery workflow before connecting it to the existing resolve/extract/review pipeline.
+
 ## How a paper gets onto the site
 
 Every entry goes through the same four stages, whether it arrived by the weekly automated search or by hand:

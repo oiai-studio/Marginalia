@@ -1,4 +1,5 @@
 node_modules/
+.vercel/
 dist/
 .astro/
 .DS_Store
@@ -15,3 +16,4 @@ scripts/pipeline/run-summary.md
 
 # Judge scores from a dry run, kept only for local threshold tuning.
 scripts/pipeline/run-scores.json
+.vercel

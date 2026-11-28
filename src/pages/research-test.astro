@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Marginalia | Research test">
+  <main>
+    <header><a href={import.meta.env.BASE_URL}>[MARGINALIA]</a><span>[MANUAL RESEARCH TEST]</span></header>
+    <h1>Compare the search before automating it.</h1>
+    <p>Run the same question against different models. Each gets the same live web search and page-fetch tools.</p>
+    <form id="research-form">
+      <label for="password">[RESEARCH PASSWORD]</label>
+      <div class="unlock"><input id="password" type="password" autocomplete="current-password" required /><button id="load-models" type="button">[Load models]</button></div>
+      <label for="prompt">[PROMPT]</label>
+      <textarea id="prompt" rows="4" maxlength="12000" required>Search for academic papers published in the last week that combine UX design and AI or LLM use.</textarea>
+      <label for="model">[MODEL]</label>
+      <select id="model" required><option value="openai/gpt-6.2-astra">GPT-6.2 Astra</option></select>
+      <p class="note">"Last week" means the seven complete days before today. The exact window appears with each result. New runs are independent.</p>
+      <div class="actions"><button id="run" type="submit">[Run search]</button><button id="clear" type="button">[Clear results]</button></div>
+    </form>
+    <p id="status" role="status" aria-live="polite">Enter your password and load the current model catalogue, or run the default model.</p>
+    <p class="note">Prompts and results stay in this tab's memory and are sent to Vercel AI Gateway when you run a search. Refreshing clears the page. Up to six results are kept for comparison.</p>
+    <div id="results"></div>
+    <noscript>This test needs JavaScript to call the protected search endpoint.</noscript>
+  </main>
+</BaseLayout>
+<style>
+  main { max-width: 960px; margin: 0 auto; padding: 40px 0; }
+  header, .actions, .unlock { display: flex; gap: 24px; justify-content: space-between; align-items: center; }
+  header { padding-bottom: 20px; border-bottom: 1px dashed var(--rule); }
+  h1 { font-size: var(--fs-body); font-weight: 400; margin: 32px 0 12px; }
+  form { margin-top: 30px; }
+  label { display: block; margin: 20px 0 8px; font-size: var(--fs-label); letter-spacing: var(--ls-label); }
+  input, textarea, select, button { font: inherit; color: var(--ink); background: transparent; border: 1px dashed var(--rule); padding: 12px; border-radius: 0; }
+  input, textarea, select { width: 100%; box-sizing: border-box; }
+  textarea { resize: vertical; }
+  button { cursor: pointer; white-space: nowrap; }
+  button:hover { text-decoration: underline; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .actions { justify-content: flex-start; margin-top: 20px; flex-wrap: wrap; }
+  .note { font-size: var(--fs-label); }
+  #status { margin: 28px 0; }
+  :global(.research-result) { border-top: 1px dashed var(--rule); padding: 24px 0; }
+  :global(.research-result h2), :global(.research-result h3) { font: inherit; font-weight: 400; }
+  :global(.research-response) { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+  :global(.research-result li) { margin: 10px 0; overflow-wrap: anywhere; }
+  :global(.research-meta) { font-size: var(--fs-label); }
+  @media (max-width: 700px) { .unlock { flex-wrap: wrap; gap: 12px; } header { align-items: flex-start; gap: 12px; flex-wrap: wrap; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#research-form')!;
+  const password = document.querySelector<HTMLInputElement>('#password')!;
+  const prompt = document.querySelector<HTMLTextAreaElement>('#prompt')!;
+  const model = document.querySelector<HTMLSelectElement>('#model')!;
+  const status = document.querySelector<HTMLParagraphElement>('#status')!;
+  const results = document.querySelector<HTMLDivElement>('#results')!;
+  const run = document.querySelector<HTMLButtonElement>('#run')!;
+  const load = document.querySelector<HTMLButtonElement>('#load-models')!;
+  const clear = document.querySelector<HTMLButtonElement>('#clear')!;
+  const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/research`;
+  async function request(body: object) {
+    const response = await fetch(endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${password.value}` },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => ({ error: 'The server returned an unreadable response.' }));
+    if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+    return data;
+  }
+  load.addEventListener('click', async () => {
+    if (!password.reportValidity()) return;
+    load.disabled = true;
+    try {
+      const data = await request({ action: 'models' });
+      const selected = model.value;
+      model.replaceChildren(...data.models.map((item: {id: string; name: string}) => new Option(`${item.name} (${item.id})`, item.id)));
+      model.value = data.models.some((item: {id: string}) => item.id === selected) ? selected : data.defaultModel;
+      status.textContent = `${data.models.length} tool-capable models loaded from AI Gateway.`;
+    } catch (error) { status.textContent = (error as Error).message; }
+    finally { load.disabled = false; }
+  });
+  function appendTextLinks(element: HTMLElement, text: string) {
+    // Text nodes keep model output inert. Only http(s) URLs become links.
+    for (const part of text.split(/(https?:\/\/[^\s<>\[\]"()]+[^\s<>\[\]"().,;:!?])/g)) {
+      if (/^https?:\/\//.test(part)) {
+        const link = document.createElement('a'); link.href = part; link.textContent = part;
+        link.target = '_blank'; link.rel = 'noopener noreferrer'; element.append(link);
+      } else element.append(document.createTextNode(part));
+    }
+  }
+  clear.addEventListener('click', () => { results.replaceChildren(); status.textContent = 'Results cleared.'; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    run.disabled = true; load.disabled = true; clear.disabled = true;
+    status.textContent = 'Searching and checking primary sources. This can take a few minutes.';
+    const started = Date.now();
+    const timer = window.setInterval(() => { status.textContent = `Searching and checking primary sources. ${Math.round((Date.now() - started) / 1000)} seconds elapsed.`; }, 1000);
+    try {
+      const data = await request({ action: 'search', prompt: prompt.value, model: model.value });
+      const article = document.createElement('article'); article.className = 'research-result';
+      const title = document.createElement('h2'); title.textContent = `[${data.model}]`; article.append(title);
+      const meta = document.createElement('p'); meta.className = 'research-meta';
+      meta.textContent = `${data.window.start.slice(0, 10)} inclusive to ${data.window.end.slice(0, 10)} exclusive | ${Math.round(data.elapsedMs / 1000)}s | ${data.activity.filter((x: {query?: string}) => x.query).length} searches | ${data.sources.filter((x: {fetched: boolean}) => x.fetched).length} pages fetched | ${data.completedAt}`;
+      article.append(meta);
+      const question = document.createElement('p'); question.textContent = data.prompt; article.append(question);
+      const answer = document.createElement('div'); answer.className = 'research-response'; appendTextLinks(answer, data.text); article.append(answer);
+      const sources = document.createElement('details'); const summary = document.createElement('summary');
+      summary.textContent = `[Sources encountered: ${data.sources.length}]`; sources.append(summary);
+      const explanation = document.createElement('p'); explanation.textContent = 'Search results and fetched pages, including candidates the model may have excluded. A successful fetch does not verify the model\'s claims.'; sources.append(explanation);
+      const list = document.createElement('ul');
+      for (const source of data.sources) { const item = document.createElement('li'); const link = document.createElement('a'); link.href = source.url; link.textContent = source.title; link.target = '_blank'; link.rel = 'noopener noreferrer'; item.append(link, source.fetched ? ' [fetched]' : ' [search result or unsuccessful fetch]'); list.append(item); }
+      sources.append(list); article.append(sources);
+      const activity = document.createElement('details'); const activityTitle = document.createElement('summary'); activityTitle.textContent = '[Tool activity]'; activity.append(activityTitle);
+      const activityText = document.createElement('pre'); activityText.className = 'research-response'; activityText.textContent = JSON.stringify(data.activity, null, 2); activity.append(activityText); article.append(activity);
+      results.prepend(article); while (results.children.length > 6) results.lastElementChild?.remove();
+      status.textContent = `Search complete${data.finishReason === 'length' ? ' (output limit reached)' : ''}. Change the model to compare another run.`;
+    } catch (error) { status.textContent = (error as Error).message; }
+    finally { window.clearInterval(timer); run.disabled = false; load.disabled = false; clear.disabled = false; }
+  });
+</script>
