@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch: {}
+  workflow_call:
+    inputs:
+      commit_sha:
+        description: 'Exact validated publication commit to deploy'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -19,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit_sha || github.sha }}
 
       - uses: actions/setup-node@v4
         with:

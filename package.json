@@ -11,13 +11,17 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:research": "node --test scripts/research/*.test.mjs",
+    "research:run": "node --env-file-if-exists=.env.local scripts/research/run.mjs",
     "ready": "node scripts/ready.mjs",
     "pipeline:run": "node scripts/pipeline/run.mjs",
     "import:backlog": "node scripts/import/resolve-backlog.mjs",
     "import:seed": "node scripts/import/seed-queue.mjs"
   },
   "dependencies": {
+    "@ai-sdk/gateway": "^4.0.157",
     "@fontsource/ibm-plex-mono": "^5.1.0",
+    "ai": "^7.0.184",
     "astro": "^7.2.0",
     "zod": "^4.4.3"
   },

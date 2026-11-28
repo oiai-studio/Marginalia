@@ -7,10 +7,11 @@ import { defineConfig } from 'astro/config';
 // it has no command-callback form), so this branches on
 // npm_lifecycle_event instead, which npm sets to the script name.
 const isLocalDev = process.env.npm_lifecycle_event === 'dev';
+const isVercel = process.env.VERCEL === '1';
 
 export default defineConfig({
   site: 'https://oiai-studio.github.io',
-  base: isLocalDev ? '/' : '/Marginalia',
+  base: isLocalDev || isVercel ? '/' : '/Marginalia',
   output: 'static',
   trailingSlash: 'always',
 });

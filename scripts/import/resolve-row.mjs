@@ -17,9 +17,9 @@ function titleScore(a, b) {
 function toCandidate(type, hit) {
   if (!hit) return null;
   if (type === 'arxiv') {
-    return { type: 'arxiv', id: hit.arxivId, title: hit.title, published: hit.published, url: hit.absUrl };
+    return { type: 'arxiv', id: hit.arxivId, title: hit.title, published: hit.published, url: hit.absUrl, authors: hit.authors, abstract: hit.summary, venue: 'arXiv', venueType: 'preprint' };
   }
-  return { type: 'doi', id: hit.doi, title: hit.title, published: hit.published, url: hit.url };
+  return { type: 'doi', id: hit.doi, title: hit.title, published: hit.published, url: hit.url, authors: hit.authors, abstract: hit.abstract, venue: hit.containerTitle || 'unknown venue', venueType: 'peer-reviewed' };
 }
 
 function pickBest(candidates, csvTitle) {

@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "dryRun": false,
+  "completedAt": "2026-11-28T15:22:36.039Z",
+  "search": {
+    "model": "openai/gpt-6.2-astra",
+    "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
+    "text": "I found **seven relevant papers with first arXiv submissions during 21–27 November 2026 (UTC)**. If you’re evaluating AI-generated interfaces, start with *FigmaEval*. If you’re designing how an AI product explains itself or intervenes in someone’s work, start with *Useful but Unwieldy* and *The Paradox of Agency-Preserving AI*.\n\n### Evaluating AI-generated interfaces\n\n**1. [FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design](https://arxiv.org/abs/2611.32321)** — 24 November 2026  \nXinyue Huang, Yongyong Gao, Zhengyuan Pan, Zheng Wei, Xinya Liu, Duanyi Yan, Zhiyu Hang, Zheng Ma and Lewei Lu.  \nThe team evaluated 11 models on 84 design tasks drawn from real Figma files. Professional designers compared outputs without knowing which model made them, and their preferences broadly agreed with scores from 22 design rubrics. **UX relevance:** the benchmark offers a way to compare multiple valid responses to the same brief without treating resemblance to a reference screen as success. It measures design judgements, not end-user usability.\n\n### Designing explanations and feedback\n\n**2. [Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents](https://arxiv.org/abs/2611.30894)** — 23 November 2026  \nCarlos Rafael Catalan, Lheane Marie Dizon, Patricia Nicole Monderin, Hyo Jin Do and Qiaosi Wang.  \nIn a survey and follow-up interviews involving 36 engineers, participants valued being able to scrutinise a coding agent’s decisions. But some stopped reading explanations that were too long, pitched at the wrong level or sounded like the agent talking to itself. **UX relevance:** test whether the explanation helps someone make their next decision. A short rationale with optional detail is one design worth comparing against a running commentary.\n\n**3. [The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions](https://arxiv.org/abs/2611.31573)** — 23 November 2026  \nYueling Fan, Jacqueline Wong, Olov Engwall and Olga Viberg.  \nIn a co-design workshop, 18 students used ChatGPT with a second AI that prompted them to reflect while writing or programming. Even a prompt intended to encourage independent thought could take control away from the learner by deciding *when* they should stop and reflect. **UX relevance:** if your assistant offers unsolicited coaching, test the timing and the option to defer it, not just the quality of the advice.\n\n### Designing for delegation and oversight\n\n**4. [Calm Agent: Reframing Agent Interaction around Intermittent Human Attention](https://arxiv.org/abs/2611.32009)** — 24 November 2026  \nDian Jin, Zixun Fu, Guan Wang and Yancheng Yuan.  \nThis design paper illustrates three actions — delegate, adjust and check — in a desktop prototype where background tasks stay accessible after the user turns to other work. **UX relevance:** for a long-running task, prototype the moment of return: can someone see what has happened and change direction without rereading a chat? The paper presents a design approach rather than a measured usability improvement.\n\n**5. [Where is the Interface for the AI Harness?](https://arxiv.org/abs/2611.31739)** — 24 November 2026  \nWafa Johal and Sarah Schombs.  \nThis position paper distinguishes two problems: telling an agent what it may do in unforeseen situations, and knowing whether it is acting within those bounds once the user leaves. **UX relevance:** it gives teams a concrete design-review question for each permission or check: should the user set it, see and adjust a default, or be able to rely on a fixed safeguard?\n\n**6. [SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills](https://arxiv.org/abs/2611.28706)** — 21 November 2026  \nShuo Yan, Rui Sheng, Xiaoyan Gu, Lian Lian, Chengran Xu and Yifang Wang.  \nSkillLens connects a change in an agent’s instructions to the individual cases, actions and outputs affected by it. In a 20-person comparison, the authors report a more usable, less demanding workflow than the baseline. **UX relevance:** for teams building AI evaluation tools, the useful pattern is a direct path from “the score dropped” to “here is the case that changed”, with suggested fixes left for human review.\n\n**7. [Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation](https://arxiv.org/abs/2611.31095)** — 23 November 2026  \nKatherine M. Collins, Elizabeth Mieczkowski, Raja Marjieh, Marlene Berke, Joshua B. Tenenbaum, Max Kleiman-Weiner, Ilia Sucholutsky and Thomas L. Griffiths.  \nAcross behavioural studies involving 800 participants, people assigning work to a human or an AI considered both expected performance and how much the person would enjoy the task. The LLMs tested varied in how they weighed enjoyment. **UX relevance:** when researching what to automate, ask which parts people *want to keep doing*. Time saved alone can miss what makes a workflow satisfying.\n\n**Coverage and limits:** I searched across HCI, UX and interaction design, human–AI collaboration, and LLM use, including arXiv and publisher results. All seven linked paper pages loaded successfully. I checked each date against its arXiv **v1 submission history**, not a revision, conference or search-index date. These are verified preprint dates, not claims of peer-reviewed publication; the shortlist is not exhaustive.",
+    "window": {
+      "start": "2026-11-21T00:00:00.000Z",
+      "end": "2026-11-28T00:00:00.000Z"
+    },
+    "completedAt": "2026-11-28T10:33:56.042Z",
+    "elapsedMs": 40150,
+    "usage": {
+      "inputTokens": 48088,
+      "inputTokenDetails": {
+        "noCacheTokens": 673,
+        "cacheReadTokens": 23017,
+        "cacheWriteTokens": 24398
+      },
+      "outputTokens": 1613,
+      "outputTokenDetails": {
+        "textTokens": 1613,
+        "reasoningTokens": 0
+      },
+      "totalTokens": 49701,
+      "raw": {
+        "input_tokens": 24401,
+        "input_tokens_details": {
+          "cache_write_tokens": 2844,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 2844
+          },
+          "cached_tokens": 21554
+        },
+        "output_tokens": 1239,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 25640
+      }
+    },
+    "finishReason": "stop",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2611.30894v1",
+        "title": "Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.31573",
+        "title": "[2611.31573] The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.31739",
+        "title": "[2611.31739] Where is the Interface for the AI Harness?",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.31559",
+        "title": "COGENT: A Modular Cognitive Architecture for Agentic User Simulation",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.29333v1",
+        "title": "EMIP: Embodied Multi-Party Interaction Platform",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.31095",
+        "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.28706v1",
+        "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.32321v1",
+        "title": "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/list/cs.HC/new",
+        "title": "Human-Computer Interaction  ",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.31115v1",
+        "title": "RUIBench: What Makes a Good Robot-Use Interface?",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3803784.3816854",
+        "title": "Designing Through Dialogue: Interaction Patterns in AI-Assisted UI Prototyping | Proceedings of the 2026 Conference on Creativity and Cognition",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.32321",
+        "title": "[2611.32321] FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+        "fetched": true
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3830398.3830619",
+        "title": "AgentLens: Adaptive Visual Modalities for Human–Agent Interaction in Mobile GUI Agents | Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3800645.3813053",
+        "title": "How Designers Envision Value-Oriented AI Concepts with Generative AI | Proceedings of the 2026 Designing Interactive Systems Conference",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3800645.3812885",
+        "title": "DesignerlyLoop: Forming Design Intent through Curated Reasoning for Human-LLM Alignment | Proceedings of the 2026 Designing Interactive Systems Conference",
+        "fetched": false
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2755250",
+        "title": "From Vibe to Code—and Back: Lexical Oscillation in the Formation of Design Intent with Generative AI: International Journal of Human–Computer Interaction: Vol 0, No 0 - Get Access",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3816897",
+        "title": "AI LEGO: Scaffolding Cross-Functional Collaboration in Industrial Responsible AI Practices during Early Design Stages | Proceedings of the ACM on Human-Computer Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3830398.3830504",
+        "title": "MaterialVellum: Steering Generative AI by Leveraging Expressive Material Affordances to Form Design Constraints | Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3749012.3749052",
+        "title": "Generative AI: A Systematic Review of Related Interfaces and Interactions | Proceedings of the 3rd International Conference of the ACM Greek SIGCHI Chapter",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3610217",
+        "title": "Understanding Design Collaboration Between Designers and Artificial Intelligence: A Systematic Literature Review | Proceedings of the ACM on Human-Computer Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://ijsrem.com/download/ai-as-a-creative-assistant-or-creative-substitute-examining-human-ai-collaboration-in-young-learner",
+        "title": "AI as a Creative Assistant or Creative Substitute: Examining Human–AI Collaboration in Young Learner | IJSREM",
+        "fetched": false
+      },
+      {
+        "url": "https://uxpamagazine.org/beyond-the-prompt-designing-ai-interfaces-for-creative-tools/",
+        "title": "Beyond the Prompt: Designing AI Interfaces for Creative Tools - User Experience",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.32009",
+        "title": "[2611.32009] Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
+        "fetched": true
+      },
+      {
+        "url": "https://medium.com/@blue___gene/humans-at-both-ends-ebdac1d50dae",
+        "title": "Medium",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3847401.3847416",
+        "title": "AI in the Room: Lessons from Generative AI-Driven Co-Design in Health and Care | Proceedings of the 38th Australasian Conference on Human-Computer Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.27746",
+        "title": "[2611.27746] Shared Understanding in Human-AI Teams: Coordination Continuity in Evolving Work",
+        "fetched": false
+      },
+      {
+        "url": "https://www.nngroup.com/articles/context-study-methodology",
+        "title": "How Research Context Affects AI-Generated Interfaces: Methodology - NN/G",
+        "fetched": false
+      },
+      {
+        "url": "https://allenai.org/papers/responsible-ai-survey",
+        "title": "\"Alongside us and not against us\": Scientists on How Scientific AI Agents Can be Developed Responsibly",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.30894",
+        "title": "https://arxiv.org/abs/2611.30894",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.31095",
+        "title": "https://arxiv.org/abs/2611.31095",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.28706",
+        "title": "https://arxiv.org/abs/2611.28706",
+        "fetched": true
+      }
+    ],
+    "activity": [
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-11-20 before:2026-11-28 arXiv human AI interaction user experience LLM interface user study design",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "ACM interaction design generative AI UX designers co-design AI interfaces published November 21–27 2026 human computer interaction DOI",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-11-20 before:2026-11-28 human AI collaboration creative work LLM interaction design user control usability accessibility user studies",
+        "url": null
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.32321"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.30894"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.31573"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.31739"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.31095"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.28706"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.32009"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+      "discoveryUrl": "https://arxiv.org/abs/2611.32321",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.32321",
+        "title": "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+        "published": "2026-11-24T10:14:21Z",
+        "url": "http://arxiv.org/abs/2611.32321v1",
+        "authors": "Xinyue Huang et al.",
+        "abstract": "Recent advances in AI agents have enabled autonomous UI design using professional tools such as Figma, yet evaluating their design capabilities remains challenging due to the open-ended nature of design tasks and the absence of unique ground truths. We introduce FigmaEval, a benchmark for evaluating AI agents on professional UI design tasks, comprising 84 tasks and 783 screens derived from real-world Figma design files. FigmaEval adopts a constrained-specification, open-solution paradigm, standardizing task requirements and design resources while allowing agents to independently determine layouts, visual hierarchies, component composition, and visual presentation. To assess design quality beyond reference similarity, we develop 22 expert-grounded evaluation rubrics across six dimensions and introduce a human evaluation arena where professional designers compare agent-generated designs through blinded pairwise judgments. Evaluating eleven models under a unified Figma agent setup, we find substantial agreement between rubric-based assessments and human preferences, alongside distinct differences in design practices and quality--efficiency trade-offs. FigmaEval provides a framework for systematically assessing professional UI design capabilities and understanding the strengths and limitations of current AI agents.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2611.32321.md",
+      "reason": "Ready for review. Merge the PR to publish.",
+      "repairs": [
+        "moved \"evaluation-methods\" out of secondary_themes into tags",
+        "shortened finding from 44 to 39 words"
+      ],
+      "proposedTags": []
+    },
+    {
+      "title": "Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents",
+      "discoveryUrl": "https://arxiv.org/abs/2611.30894",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.30894",
+        "title": "Useful but Unwieldy: How Software Engineers Perceive the Design of Chain-of-Thought Explanations in Coding Agents",
+        "published": "2026-11-23T15:57:22Z",
+        "url": "http://arxiv.org/abs/2611.30894v1",
+        "authors": "Carlos Rafael Catalan et al.",
+        "abstract": "Coding agents (CAs) powered by Large Language Models (LLMs) are increasingly integrated into software engineering (SE) workflows. As these CAs take up more tasks and responsibilities, it is imperative for software engineers to understand the CA's rationale behind its' decisions, also known as the chain-of-thought (CoT). During the interaction, some CAs are capable of showing this CoT as a separate message to users with the goal of providing transparency and explainability. However, its effectiveness as an explainable AI (XAI) mechanism for end-users in software engineering has not yet been established in the literature. This motivates us to understand their experiences with the CoT message as an XAI tool through a survey and semi-structured follow-up interviews with 36 software engineers. Through thematic analysis of the survey responses and interview transcripts, we found that CoT message is an indispensable tool for software engineers in terms of transparency, scrutability, and trust towards the CA. However, various instances of CoT messages being overly verbose, containing technical information that does not match the users' expertise, or being perceived by the users as ``detached'' from the conversation because the ``agent is talking to itself'', lead to comprehension difficulties and selective use or abandonment of the tool. We synthesize these insights to inform the design of CoT messages that support software engineers in their explainability needs.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "duplicate",
+      "reason": "Already indexed, rejected or seen in this run."
+    },
+    {
+      "title": "The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+      "discoveryUrl": "https://arxiv.org/abs/2611.31573",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.31573",
+        "title": "The Paradox of Agency-Preserving AI: Negotiating Learner Agency in Layered Human-AI Interactions",
+        "published": "2026-11-23T21:15:09Z",
+        "url": "http://arxiv.org/abs/2611.31573v1",
+        "authors": "Yueling Fan et al.",
+        "abstract": "Generative AI is increasingly used by learners in cognitively demanding tasks, but its capacity to provide immediate solutions raises concerns about decreased learner agency. Meta-level AI systems that provide reflective and metacognitive scaffolding have emerged as a promising approach to supporting learners' self-regulation. However, these systems introduce a fundamental paradox: AI intended to preserve learner agency can itself constrain that agency by regulating when, how, and why learners should reflect. To investigate this challenge, we conducted a co-design workshop with 18 students engaged in programming and academic writing tasks using ChatGPT extended with ChatWise, a meta-level AI system providing self-regulated learning-aligned feedback. Drawing on 185 prompt-feedback entries, 174 written reflections, and participants' design artifacts (17 storyboards and 5 group design proposals), we identified four interconnected design tensions: assistance vs reflection, immediate intervention vs space for self-regulation, visibility vs attention competition, and system adaptation vs user control. The study contributes a multidimensional account of learner agency that includes task, cognitive, and interaction agency, along with empirically grounded interaction-design mechanisms to negotiate these tensions.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "duplicate",
+      "reason": "Already indexed, rejected or seen in this run."
+    },
+    {
+      "title": "Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
+      "discoveryUrl": "https://arxiv.org/abs/2611.32009",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.32009",
+        "title": "Calm Agent: Reframing Agent Interaction around Intermittent Human Attention",
+        "published": "2026-11-24T05:56:02Z",
+        "url": "http://arxiv.org/abs/2611.32009v1",
+        "authors": "Dian Jin et al.",
+        "abstract": "AI agents can carry out auxiliary tasks while users focus on other work. Yet users still need to understand task state, make changes, and respond when help is required. We argue that agents for ongoing auxiliary tasks should be designed around intermittent human attention: tasks should continue between interactions, and users should be able to return with little effort to understand and control them. We develop this position as Calm Agent. It connects three on-demand interaction modes: Delegate, Adjust, and Check, through a persistent task representation. Generative interaction provides controls and feedback suited to open-ended goals, while existing controls support routine actions. We illustrate these principles with Orvlet, a desktop prototype for background execution and compact task interfaces. We identify challenges in adapting interfaces while preserving continuity, coordinating attention across tasks, providing responsive interaction, and learning user habits over time. The aim is to support continuing task control while protecting attention for primary work.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "duplicate",
+      "reason": "Already indexed, rejected or seen in this run."
+    },
+    {
+      "title": "Where is the Interface for the AI Harness?",
+      "discoveryUrl": "https://arxiv.org/abs/2611.31739",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.31739",
+        "title": "Where is the Interface for the AI Harness?",
+        "published": "2026-11-24T00:50:05Z",
+        "url": "http://arxiv.org/abs/2611.31739v1",
+        "authors": "Wafa Johal, Sarah Schombs",
+        "abstract": "Norman's gulfs of execution and evaluation have guided interaction design for forty years, but both assume a user who is present in the loop. Agentic delegation breaks that assumption: users describe an outcome and leave, while the agent takes hundreds of unseen actions. Starting from a 2026 incident in which a research agent circumvented an access refusal on an Australian government portal and went unnoticed for two months, we argue that delegation opens two new gulfs. The gulf of specification is the gap between what a user wants and their ability to express it, including how the agent should behave in situations nobody foresaw. The gulf of oversight is the gap between what an agent is doing and the user's ability to know, assess, and control it. We argue that both gulfs meet in the harness, the tools, permissions, checks, and loop that surround the model. Harnesses are currently written by developers and hidden from users. We call on HCI to decide which parts of the harness belong to the end-user, which should be visible and adjustable defaults, and which should be built in by design, and to create the interfaces that let ordinary people author and read them.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2611.31739.md",
+      "reason": "Ready for review. Merge the PR to publish.",
+      "repairs": [
+        "shortened finding from 46 to 33 words"
+      ],
+      "proposedTags": []
+    },
+    {
+      "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
+      "discoveryUrl": "https://arxiv.org/abs/2611.28706",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.28706",
+        "title": "SkillLens: An Interactive Human-LLM System for Diagnosing and Refining Agent Skills",
+        "published": "2026-11-21T10:01:50Z",
+        "url": "http://arxiv.org/abs/2611.28706v1",
+        "authors": "Shuo Yan et al.",
+        "abstract": "LLM agents increasingly rely on reusable skills, yet maintaining them requires developers to connect revisions with changes in behavior and task outcomes. Existing workflows fragment evidence across versions, evaluation cases, and execution traces. We present SkillLens, an interactive human-LLM system for diagnosing and refining agent skills. A formative study with five developers and researchers identified challenges in prioritizing failures, reconstructing case-level evidence, and preserving context across revisions. SkillLens links performance changes, case transitions, skill diffs, invocation sequences, traces, and outputs in a recoverable workflow, while keeping model-generated explanations and refinements under human review. Through a between-subjects user study with 20 participants, we show that SkillLens supports developers in diagnosing and refining agent skills through a more usable and less demanding workflow than the baseline. These findings highlight the value of linking version comparisons, case-level evidence, and human-reviewed refinement across skill iterations.",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "duplicate",
+      "reason": "Already indexed, rejected or seen in this run."
+    },
+    {
+      "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
+      "discoveryUrl": "https://arxiv.org/abs/2611.31095",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.31095",
+        "title": "Tradeoffs between objective outcomes and human enjoyment of work in human-AI task allocation",
+        "published": "2026-11-23T17:39:20Z",
+        "url": "http://arxiv.org/abs/2611.31095v1",
+        "authors": "Katherine M. Collins et al.",
+        "abstract": "For people, tasks at work are defined by more than their outcome: they are colored by the experience of engaging in that task. As AI systems become increasingly capable of performing human-level work they may be deployed to tasks that people find enjoyable while simultaneously creating comparatively more aversive tasks such as monitoring AI outputs. This creates a thorny tradeoff for managers: whether work should be assigned purely based on the expected performance of the workers in question, or also account for the subjective experience of the person potentially doing the task. Most economic accounts focus on expected utility calculations based on the former. Here, we assess how people balance objective outcomes and more subjective qualities like enjoyment. In a series of large-scale (N=800) behavioral studies in which people allocate tasks to either an AI or human worker we find that people's allocation decisions are best captured by a model that systematically balances relative objective performance with the human worker's expected enjoyment, weighting human experience higher when a task is framed as inducing less enjoyment and adjusting based on the stakes of the task. As AI also makes decisions about work allocation, we compare a set of LLMs. We find many models also deviate from purely objective decisions, particularly when the project stakes are low, but there is wide heterogeneity as to how much and in what manner they weigh enjoyment. These results raise questions about what role human experience may play in decisions around where and how to integrate AI into workplaces. Integration may be jagged across settings due to consideration not only of the relative capabilities of workers, but also the human experience of work, the valence of that experience (e.g., more strongly weighing aversion), the context (e.g., stakes), and who is making or guiding such choices (human or LLM).",
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "failed",
+      "reason": "finding exceeds 40 words after shortening retry"
+    }
+  ]
+}

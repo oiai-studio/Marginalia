@@ -1,0 +1,7 @@
+docs/
+.research-output/
+data/research-runs/
+data/editions/
+.claude/
+.env*
+*.log
