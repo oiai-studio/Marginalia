@@ -43,3 +43,7 @@ The website displays SVGs at 80px, left aligned above the paper title. The book 
 Build with `npm run epub:proof -- 2026-11-28 03 data/edition-overviews/2026-11-28.json`. The browser proof offers Colour and Greyscale approximation; the latter is only a colour filter, not an e-ink display simulation. Proofs 01 and 02 remain separate. Fourteen EPUB tests pass, structural validation checks 67 internal references, and EPUBCheck reports zero errors or warnings. Browser checks cover the website and the book opener in colour and greyscale at normal and large text.
 
 No additional AI calls are needed for artwork. The renderer runs locally at build time; `sharp` flattens the EPUB PNGs with librsvg. Tests cover deterministic identity, the five theme mappings, unknown author counts, source-kit parity, multiply blending and embedded book assets.
+
+## Shared overviews on the website
+
+Expanded website entries reuse the saved edition overview before "What they found". Build-time imports pick up future supplements automatically; displaying an overview makes no model calls. Missing overviews add no placeholder. The lookup validates the snapshot checksum, overview length and source URL, and only displays prose while the current paper’s title, authors, source, publication details, theme, signals and finding still match the saved context. Adding an author count does not invalidate prose. Website rendering does not itself schedule overview generation or Kindle delivery.
