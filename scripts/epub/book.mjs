@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import matter from 'gray-matter';
+import { validateOverview } from './overview-validation.mjs';
 
 export const escapeXml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const nice = value => ({ 'n/a': 'Not applicable', 'not reported': 'Not reported',
@@ -8,6 +9,7 @@ const nice = value => ({ 'n/a': 'Not applicable', 'not reported': 'Not reported'
   'system-paper-no-eval': 'System paper, no evaluation', 'benchmark-or-dataset': 'Benchmark or dataset',
   'design-practice': 'Design practice' }[value] || String(value).replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()));
 const date = value => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
+const reported = value => value !== null && value !== undefined && !['', 'not reported', 'n/a', 'not applicable', 'needs-review', 'unknown venue'].includes(String(value).trim().toLowerCase());
 const xhtml = (title, body, type = '') => `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-GB" xml:lang="en-GB">
@@ -31,9 +33,20 @@ export function readPapers(edition) {
   });
 }
 
-export function makeBook(edition, { proof = '01' } = {}) {
+export function makeBook(edition, { proof = '01', overviews = null } = {}) {
   if (!/^[0-9]{2}$/.test(proof)) throw new Error('Proof number must have two digits.');
   const papers = readPapers(edition);
+  if (overviews) {
+    if (overviews.schemaVersion !== 1 || overviews.editionId !== edition.id) throw new Error('Overview supplement belongs to another edition.');
+    for (let i = 0; i < papers.length; i++) {
+      const snapshot = edition.papers[i];
+      const record = overviews.papers?.[snapshot.fileName];
+      if (!record || record.snapshotSha256 !== snapshot.sha256 || typeof record.overview !== 'string' || !record.overview.trim()) {
+        throw new Error(`Missing or stale overview: ${snapshot.fileName}`);
+      }
+      papers[i].overview = validateOverview(record.overview);
+    }
+  }
   const start = date(edition.window.start);
   const end = date(new Date(new Date(edition.window.end).getTime() - 86400000));
   const period = `${start} to ${end}`;
@@ -48,36 +61,39 @@ export function makeBook(edition, { proof = '01' } = {}) {
   }
   page('title.xhtml', title, `<section class="title-page" epub:type="titlepage" id="title">
 <p class="eyebrow">Marginalia</p><h1>Research notes</h1><p class="subtitle">UX, AI and interaction design</p>
-<p class="edition-date">${escapeXml(period)}</p><p>${papers.length} paper briefs</p>
-<p class="rule small">Reading proof ${proof}<br/>${escapeXml(date(edition.id))}</p>
-<p class="small">Original summaries and study details.<br/>Links lead to the full papers.</p>
-<p><a href="nav.xhtml">Contents</a></p></section>`, 'frontmatter');
+<p class="edition-date">${escapeXml(end)}</p><p>${papers.length} paper briefs</p>
+</section>`, 'frontmatter');
   const contents = `<nav epub:type="toc" id="toc" class="contents"><h1>In this edition</h1><ol>${papers.map(p => `<li><a href="${p.file}">${escapeXml(p.title)}</a></li>`).join('')}<li><a href="about.xhtml">About these notes</a></li></ol></nav>
 <nav epub:type="landmarks" class="landmarks" hidden="hidden"><h2>Landmarks</h2><ol><li><a epub:type="titlepage" href="title.xhtml">Title page</a></li><li><a epub:type="toc" href="nav.xhtml">Contents</a></li><li><a epub:type="bodymatter" href="${papers[0].file}">Paper briefs</a></li></ol></nav>`;
   page('nav.xhtml', 'In this edition', contents, 'frontmatter');
   for (const p of papers) {
     const s = p.signals;
-    const signal = (label, value) => `<p><strong>${label}</strong><br/>${escapeXml(value)}</p>`;
-    const participants = typeof s.participants === 'number' ? `${s.participants} participants` : nice(s.participants);
-    const population = ['n/a', 'not reported'].includes(s.population) ? nice(s.population) : s.population;
-    const participantDetail = participants === population ? participants : `${participants}; ${population}`;
+    const signal = (label, value) => reported(value) ? `<p><strong>${label}</strong><br/>${escapeXml(value)}</p>` : '';
+    const participants = typeof s.participants === 'number' ? `${s.participants} participants` : reported(s.participants) ? s.participants : '';
+    const population = reported(s.population) ? s.population : '';
+    const participantDetail = [...new Set([participants, population].filter(Boolean))].join('; ');
+    const signals = [
+      signal('Method', reported(s.study_type) ? nice(s.study_type) : ''),
+      signal('Participants', participantDetail),
+      signal('Setting', reported(s.task_setting) ? nice(s.task_setting) : ''),
+      signal('Model tested', s.model_tested), signal('Institutions', p.institutions),
+    ].filter(Boolean).join('\n');
+    const publication = [date(p.published), reported(p.venue) ? p.venue : '', p.venue_type === 'preprint' ? 'Preprint' : p.venue_type === 'peer-reviewed' ? 'Peer-reviewed' : ''].filter(Boolean).join(' · ');
     page(p.file, p.title, `<section epub:type="chapter" id="paper-${p.index}">
 <p class="eyebrow">Marginalia / ${String(p.index).padStart(2, '0')} of ${String(papers.length).padStart(2, '0')}</p>
-<h1>${escapeXml(p.title)}</h1><p class="byline">${escapeXml(p.authors)}</p>
-<p class="publication">${escapeXml(date(p.published))} · ${escapeXml(p.venue)} · ${p.venue_type === 'preprint' ? 'Preprint' : 'Peer-reviewed'}</p>
-<p class="theme">${escapeXml(nice(p.theme))}</p>
+<h1>${escapeXml(p.title)}</h1>${reported(p.authors) ? `<p class="byline">${escapeXml(p.authors)}</p>` : ''}
+<p class="publication">${escapeXml(publication)}</p>
+${reported(p.theme) ? `<p class="theme">${escapeXml(nice(p.theme))}</p>` : ''}
+${p.overview ? `<p class="overview">${escapeXml(p.overview)}</p>` : ''}
 <h2>What they found</h2><p class="finding">${escapeXml(p.finding)}</p>
-<div class="signals"><h2>Study details</h2>
-${signal('Method', nice(s.study_type))}${signal('Participants', participantDetail)}
-${signal('Setting', nice(s.task_setting))}${signal('Model tested', s.model_tested === 'not reported' ? 'Not reported' : s.model_tested)}
-${signal('Institutions', p.institutions)}</div>
+${signals ? `<div class="signals"><h2>Study details</h2>${signals}</div>` : ''}
 <p class="source"><a href="${escapeXml(p.url)}">Read the original paper</a></p>
 <p class="back"><a href="nav.xhtml">Back to contents</a></p></section>`, 'bodymatter');
   }
   page('about.xhtml', 'About these notes', `<section id="about"><p class="eyebrow">Marginalia</p><h1>About these notes</h1>
 <p>This edition contains ${papers.length} short paper briefs from the Marginalia index, covering ${escapeXml(period)}. Each brief preserves its published summary and study details.</p>
 <p>The summaries are original writing, not reproduced abstracts. Full papers remain with their authors and publishers. Source links open the original publications.</p>
-<p>“Not reported” means the paper did not state a value. “Not applicable” means the field did not apply. Preprint labels distinguish papers that have not been recorded here as peer-reviewed publications.</p>
+<p>Preprint labels distinguish papers that have not been recorded here as peer-reviewed publications.</p>
 <p><a href="https://marginalia-oiai.vercel.app/">Visit Marginalia</a></p><p class="back"><a href="nav.xhtml">Back to contents</a></p></section>`, 'backmatter');
   files.set('mimetype', 'application/epub+zip');
   files.set('META-INF/container.xml', `<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);

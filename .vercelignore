@@ -3,6 +3,7 @@ docs/
 output/
 data/research-runs/
 data/editions/
+data/edition-overviews/
 .claude/
 .env*
 *.log

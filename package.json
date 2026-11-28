@@ -14,6 +14,7 @@
     "test:research": "node --test scripts/research/*.test.mjs",
     "research:run": "node --env-file-if-exists=.env.local scripts/research/run.mjs",
     "epub:proof": "node scripts/epub/build.mjs",
+    "epub:overviews": "node --env-file-if-exists=.env.local scripts/epub/overviews.mjs",
     "test:epub": "node --test scripts/epub/*.test.mjs",
     "ready": "node scripts/ready.mjs",
     "pipeline:run": "node scripts/pipeline/run.mjs",

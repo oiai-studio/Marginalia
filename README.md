@@ -49,6 +49,15 @@ npm run epub:proof -- 2026-11-28 01
 npm run test:epub
 ```
 
+Proof 02 adds an original overview before each finding and omits study fields whose values are missing or not applicable. Its cover shows only the closing date, paper count and publication title. Prepare overviews with Astra once, then reuse them when adjusting the layout:
+
+```sh
+npm run epub:overviews -- 2026-11-28
+npm run epub:proof -- 2026-11-28 02 data/edition-overviews/2026-11-28.json
+```
+
+Overview generation needs Gateway credentials. Each paragraph explains the paper's question, approach and design tension in 25–80 words, grounded in the full paper. `data/edition-overviews/` retains the source URL, text hash, model and corresponding saved-entry hash. Rendering fails if an overview is missing or no longer matches its snapshot. Published site entries and their original edition snapshots keep their evidence fields.
+
 The output is under `output/epub/<edition>-proof-<number>/`: an EPUB, its extracted XHTML/CSS, a structural validation report and an interactive `preview.html`. The HTML uses the same content and typography rules, with text-size controls, but it is a browser approximation rather than Amazon's conversion. The EPUB is reflowable, leaves the reader's body font and size available, and includes clickable contents, separate paper sections, stacked study details and links to full papers. It contains the saved published summaries, not full paper text or the broader unvalidated search digest.
 
 Proof numbers give revisions distinct book titles and identifiers so they can be compared on a Kindle. Before enabling weekly generation/delivery, test an EPUB through Send to Kindle at normal and larger text sizes. See [the proof checklist](docs/kindle-proof.md). No Kindle delivery is scheduled yet.

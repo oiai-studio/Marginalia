@@ -55,3 +55,45 @@ test('the packaged EPUB has valid XML, a complete reading order and working inte
   assert.equal(result.xml, 'passed');
   assert.ok(result.internal_links_checked > 10);
 });
+
+test('overview precedes the finding and must match the saved snapshot', () => {
+  const edition = fixture();
+  const overview = 'The team explored how designers could inspect an agent before delegating work. They built an interface around the decisions a person needed to make, examining the tension between providing useful control and adding more work.';
+  const record = { snapshotSha256: edition.papers[0].sha256, overview };
+  const supplement = { schemaVersion: 1, editionId: edition.id, papers: { [edition.papers[0].fileName]: record } };
+  const html = makeBook(edition, { proof: '02', overviews: supplement }).files.get('EPUB/paper-01.xhtml');
+  assert.ok(html.indexOf(overview) < html.indexOf('<h2>What they found</h2>'));
+  assert.match(html, /Participants compared A &amp; B/);
+  record.snapshotSha256 = 'stale';
+  assert.throws(() => makeBook(edition, { overviews: supplement }), /stale/);
+});
+
+test('missing study fields disappear while reported participant information remains', () => {
+  const edition = fixture();
+  const paper = edition.papers[0];
+  paper.markdown = paper.markdown.replace('model_tested: "Model <A>"', 'model_tested: "not reported"')
+    .replace('participants: 12', 'participants: "n/a"').replace('task_setting: field-real-work', 'task_setting: "n/a"');
+  paper.sha256 = createHash('sha256').update(paper.markdown).digest('hex');
+  const html = makeBook(edition).files.get('EPUB/paper-01.xhtml');
+  assert.doesNotMatch(html, /<strong>Model tested<\/strong>|<strong>Setting<\/strong>|Not applicable|not reported/);
+  assert.match(html, /<strong>Participants<\/strong><br\/>designers/);
+});
+
+test('the whole study-details section disappears when every field is missing', () => {
+  const edition = fixture();
+  const paper = edition.papers[0];
+  paper.markdown = paper.markdown.replace('institutions: "A & B University"', 'institutions: "not reported"')
+    .replace('model_tested: "Model <A>"', 'model_tested: "not reported"').replace('participants: 12', 'participants: "n/a"')
+    .replace('population: designers', 'population: "not reported"').replace('study_type: interview-study', 'study_type: "not reported"')
+    .replace('task_setting: field-real-work', 'task_setting: "n/a"');
+  paper.sha256 = createHash('sha256').update(paper.markdown).digest('hex');
+  assert.doesNotMatch(makeBook(edition).files.get('EPUB/paper-01.xhtml'), /Study details|class="signals"/);
+});
+
+test('the cover shows only the closing date and omits proof and explanatory copy', () => {
+  const book = makeBook(fixture(), { proof: '02' });
+  const cover = book.files.get('EPUB/title.xhtml');
+  assert.match(cover, /class="edition-date">27 November 2026<\/p>/);
+  assert.doesNotMatch(cover, /Reading proof|Original summaries|Links lead|>Contents<\/a>|21 November 2026 to/);
+  assert.match(book.files.get('EPUB/nav.xhtml'), /epub:type="toc"/);
+});

@@ -15,6 +15,16 @@ The first layout uses a monochrome title page, a clickable contents list and one
 
 The first proof is a summary digest, not a bundle of paper PDFs. Its original-source links remain available for deeper reading.
 
+## Proof 02 puts the question before the findings
+
+Each paper now opens with a short overview explaining what the authors attempted to explore, how they approached it, and the design question that makes it interesting. The paragraph comes before "What they found" and avoids repeating the findings. Astra drafts the overview from the full paper; cached paragraphs can be edited for clarity without rereading or repaying for every paper. Overview records bind to the exact saved snapshot and retain the source URL and full-text hash. They supplement the digest rather than changing the public index's content schema.
+
+The Kindle brief omits metadata values such as "not reported", "n/a" and "not applicable". A reported participant count or population can appear on its own; the entire block disappears if both are missing. Other missing fields and empty study-details sections also disappear. This is a reading-layout choice: source entry and edition evidence fields remain intact.
+
+The cover shows the closing date, **27 November 2026**, instead of the full date range. The reading-proof/date block, explanatory copy and cover Contents link have been removed. Proof identifiers remain in the book metadata for comparing revisions. The separate contents page and native navigation remain available.
+
+Build this revision with `npm run epub:proof -- 2026-11-28 02 data/edition-overviews/2026-11-28.json`. Proof 01's generated files are retained separately. Ten EPUB tests pass, structural checks cover 53 internal references, and EPUBCheck 5.4.0 reports zero errors and zero warnings. The updated browser proof was checked at normal and enlarged type.
+
 ## Validation completed for Proof 01
 
 - Four EPUB-specific tests cover snapshot integrity, exclusion of the broader search digest, XML escaping, unsafe URLs, distinct proof identities, packaging and navigation.
@@ -22,4 +32,4 @@ The first proof is a summary digest, not a bundle of paper PDFs. Its original-so
 - EPUBCheck 5.4.0 reports zero errors and zero warnings. It does not validate the eventual appearance of Amazon's converted file.
 - The browser proof was inspected at normal and extra-large type. The reading frame stays 600 pixels wide as the text grows, and the contents link navigates correctly.
 
-Generated artifacts and external validation tools stay under ignored `output/` and `.research-output/`. The book builder uses Node.js, the existing frontmatter parser and Python's standard library. No model call is needed to produce a proof from the saved edition.
+Generated artifacts and external validation tools stay under ignored `output/` and `.research-output/`. The book builder uses Node.js, the existing frontmatter parser and Python's standard library. Once the optional overviews are prepared, rendering a proof makes no model calls.

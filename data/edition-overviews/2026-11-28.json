@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "editionId": "2026-11-28",
+  "papers": {
+    "2026-2611.32321.md": {
+      "snapshotSha256": "03024ef0f5a88467362e4cb3f946a2554321bb4b69a95ce830989d012adfacf5",
+      "fullTextSha256": "d49edaad8f03fc941bbd97988def9f27a77e9375b1e9ae42db6e7dc98de420d3",
+      "sourceUrl": "http://arxiv.org/abs/2611.32321v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:28:50.802Z",
+      "overview": "Designing an interface rarely has one correct answer, which makes AI design tools difficult to compare. The authors built FigmaEval around real Figma projects, giving agents the same briefs and assets while leaving layout decisions open. They explored how to assess both the resulting screens and the organisation of the editable files, using design criteria alongside professional designers' preferences.",
+      "editorialNote": "Revised for the proof to foreground the design question and approach rather than incidental counts or a background anecdote."
+    },
+    "2026-2611.30894.md": {
+      "snapshotSha256": "038b170087a0c5b45cbfcebc6b82b3254d7dcb3e4d1fcb6b1462504be0471eee",
+      "fullTextSha256": "e26b63d4cb1a648ea52c33e5b007cc1f0ad9c8c1d807f6aea1fa25b5089fc47c",
+      "sourceUrl": "http://arxiv.org/abs/2611.30894v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:28:58.315Z",
+      "overview": "When a coding agent proposes a fix, how much of its step-by-step explanation does an engineer need to read to judge the proposal? The authors surveyed 26 software engineers and 10 students, each of whom reviewed an example conversation with Cline in planning mode. They asked what made its chain-of-thought message easy or difficult to follow, what participants would change and why, then interviewed four respondents to clarify their answers."
+    },
+    "2026-2611.31573.md": {
+      "snapshotSha256": "3f79fbf4cc5303a1a220a599f8153238c6a3bf83bf315af0ef4bd076ccf47589",
+      "fullTextSha256": "b831a7a3ee4bd1929762e99e8268d747868faf41b85baafaadcd5450c4dbc40e",
+      "sourceUrl": "http://arxiv.org/abs/2611.31573v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:29:05.947Z",
+      "overview": "Can a second AI help students decide what to work out for themselves and what to ask ChatGPT to do, without making that choice for them? In a co-design workshop, 18 postgraduate students used ChatGPT to tackle programming problems or review a research paper, first on its own and then with ChatWise, a browser extension that comments on their prompts. They then sketched how they would redesign the extension."
+    },
+    "2026-2611.32009.md": {
+      "snapshotSha256": "c2f3e7d389fc2b1d3b8a487e46bfdcb4cffe23de8a7f1f20adbc6887fd6129fa",
+      "fullTextSha256": "8fee9d7df6fef2c834c17f2c81f876ddd323a61725d9743c32782c51c810b5bf",
+      "sourceUrl": "http://arxiv.org/abs/2611.32009v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:29:11.271Z",
+      "overview": "A writer might ask an AI agent to play music, then have to leave the manuscript and write another prompt just to turn the volume down. The authors used scenarios like this to explore how an agent could keep controls within reach without competing for attention. They built a prototype that pairs written requests with controls at the edge of the workspace, where users can also see when a task needs their input."
+    },
+    "2026-2611.31739.md": {
+      "snapshotSha256": "18296cdecfb10661a9ad292809b8c011830c57e22872fdb88e103b7a53de7a25",
+      "fullTextSha256": "a9aac1ae3ace1c79b01f96d429a2016efb38c4bfc86d371fa10c1a2728b4f0c0",
+      "sourceUrl": "http://arxiv.org/abs/2611.31739v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:29:15.567Z",
+      "overview": "As AI agents take on longer tasks, users need ways to state what they want and check what the agent is doing without supervising every step. Johal and Schombs revisited Don Norman's account of how people act through an interface to examine what changes when software can act independently. They explored what users should be able to configure and inspect as a task unfolds.",
+      "editorialNote": "Revised for the proof to foreground the design question and approach rather than incidental counts or a background anecdote."
+    },
+    "2026-2611.28706.md": {
+      "snapshotSha256": "560cdd22cf7045a550f8075a7f5a84e0720bd66eba2ae81038dfb7d638a325d7",
+      "fullTextSha256": "26cc1475a6dd839ad74554b6eb2a7aa55512681beccc2adde0be08ac30553e9b",
+      "sourceUrl": "http://arxiv.org/abs/2611.28706v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:29:25.843Z",
+      "overview": "Changing the instructions an AI agent reuses can fix one task while disrupting another that previously worked. The authors built SkillLens so developers can compare two versions of a skill, see which tasks changed from passing to failing, and inspect the steps the agent took in each case. A language model suggests explanations and edits, but developers decide which changes to test and which cases to rerun."
+    },
+    "2026-2611.33727.md": {
+      "snapshotSha256": "1578ecd4e82f3c14de54cf80acfc9a965216f101267cff32afa177b0828f03f3",
+      "fullTextSha256": "7da6be33ab3208c4f95688aa736ae30a32d59c8d1c24fb11ce68417f6c7af39e",
+      "sourceUrl": "http://arxiv.org/abs/2611.33727v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-11-28T16:29:34.863Z",
+      "overview": "What would older adults want to talk about with an AI companion, and what would make them want to call again? The researchers built Jiho, a voice app modelled on a phone call, and used call transcripts and interviews to study how 33 older adults in South Korea used it over two weeks. Jiho could open with a question about everyday life, but callers could also start conversations on their own terms."
+    }
+  }
+}
