@@ -4,7 +4,8 @@ import { checkMailConfig, deliverOnce, deliveryKey } from './delivery.mjs';
 
 test('test and weekly editions have independent delivery identities', () => {
   assert.equal(deliveryKey('2026-11-28'), '2026-11-28');
-  assert.equal(deliveryKey('2026-11-28', true), '2026-11-28-test');
+  assert.equal(deliveryKey('2026-11-28', true), '2026-11-28-test-05');
+  assert.notEqual(deliveryKey('2026-11-28', true, '04'), deliveryKey('2026-11-28', true, '05'));
   assert.throws(() => deliveryKey('../bad'), /date/);
 });
 test('mail configuration rejects missing credentials and non-Kindle recipients', () => {

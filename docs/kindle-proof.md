@@ -55,3 +55,7 @@ The manual proof scripts now also support regular editions without proof labels.
 ## Proof 04 adds an actual cover image
 
 Rob confirmed that Proof 03 arrived on his Kindle and its reading layout displayed correctly. Its library tile lacked a cover. Proof 04 embeds a generated JPEG, cover metadata and an opening cover page. The design includes Marginalia, edition 001, the closing date and four paper glyphs. The EPUB brief layout is preserved.
+
+## Proof 05 matches the supplied minimal cover
+
+The cover follows Rob’s reference: three white, grey and black fields, Arimo Regular type, an unpadded edition number, an abbreviated closing date and reversed Marginalia lettering. The saved issue numbering, cover metadata and reading layout remain the same.
