@@ -2,7 +2,7 @@ name: Weekly ingest
 
 # The successful research test now supplies discovery. Friday 07:00 UTC
 # is 07:00 London in winter and 08:00 in summer. Validated papers publish
-# directly to main and GitHub Pages. The previous retrieval/judging path remains
+# directly to main and Vercel. The previous retrieval/judging path remains
 # available as an explicit manual comparison.
 on:
   schedule:
@@ -65,17 +65,14 @@ jobs:
         if: ${{ inputs.discovery_source != 'legacy' }}
         env:
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           test -n "$AI_GATEWAY_API_KEY" || { echo 'Set the AI_GATEWAY_API_KEY repository secret.'; exit 1; }
-          test -n "$DEEPSEEK_API_KEY" || { echo 'Set the DEEPSEEK_API_KEY repository secret.'; exit 1; }
 
       - name: Run research ingest
         if: ${{ inputs.discovery_source != 'legacy' }}
         run: npm run research:run
         env:
           AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           RESEARCH_MODEL: ${{ inputs.research_model || vars.RESEARCH_MODEL || 'openai/gpt-6.2-astra' }}
           RESEARCH_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           RESEARCH_MAX_PAPERS: '15'
@@ -84,9 +81,7 @@ jobs:
         if: ${{ inputs.discovery_source == 'legacy' }}
         run: npm run pipeline:run
         env:
-          # Add DEEPSEEK_API_KEY as a repo secret (Settings > Secrets and
-          # variables > Actions) before this can judge or extract anything.
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           PIPELINE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           PIPELINE_SCORE_THRESHOLD: ${{ inputs.score_threshold }}
 
@@ -126,15 +121,14 @@ jobs:
           fi
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  # GITHUB_TOKEN pushes do not trigger the push-based Pages workflow.
+  # GITHUB_TOKEN pushes do not trigger the push-based deployment workflow.
   # Deploy explicitly, including retries where ingestion has nothing new to commit.
   deploy:
     needs: ingest
     if: ${{ needs.ingest.outputs.commit_sha != '' }}
     permissions:
       contents: read
-      pages: write
-      id-token: write
+    secrets: inherit
     uses: ./.github/workflows/deploy.yml
     with:
       commit_sha: ${{ needs.ingest.outputs.commit_sha }}

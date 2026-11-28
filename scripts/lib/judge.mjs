@@ -16,7 +16,7 @@
 //      selectPapers() below does that, in code, deterministically.
 //   2. The model never touches a closed vocabulary here. No themes, no
 //      tags — that's extraction's job, and keeping it out of this step
-//      removes DeepSeek's documented theme/tag confusion (v1-todo.md)
+//      removes documented theme/tag confusion (v1-todo.md)
 //      from the judging path entirely.
 //   3. A malformed item degrades to a zero score and a logged reason.
 //      It never throws, and it never takes its batch down with it.
@@ -25,7 +25,7 @@
 // prompt-building and response-parsing stay testable against a fixture,
 // with no provider involved.
 
-import { callDeepSeek } from './extract.mjs';
+import { callAstra } from './extract.mjs';
 
 /** Papers per model call. Small on purpose — attention per item drops
  * as batches grow, and one bad response costs ten items, not fifty. */
@@ -215,7 +215,7 @@ function chunk(items, size) {
  * towards the more expensive path is the safe direction. It costs one
  * scoring slot; failing the other way would silently lose good papers.
  */
-export async function triageCandidates(candidates, { callModel = callDeepSeek } = {}) {
+export async function triageCandidates(candidates, { callModel = callAstra } = {}) {
   const kept = [];
   const dropped = [];
 
@@ -268,7 +268,7 @@ export function totalScore(scores) {
  * land in the near-miss table where a human can see it was never judged,
  * rather than disappearing.
  */
-export async function scoreCandidates(candidates, { callModel = callDeepSeek } = {}) {
+export async function scoreCandidates(candidates, { callModel = callAstra } = {}) {
   const scored = [];
 
   for (const batch of chunk(candidates, BATCH_SIZE)) {
@@ -297,7 +297,7 @@ export async function scoreCandidates(candidates, { callModel = callDeepSeek } =
  * stable: the papers where one point either way decides whether they
  * publish. Papers far from the threshold are left alone.
  */
-export async function confirmBorderline(scored, { threshold, band = 1, callModel = callDeepSeek } = {}) {
+export async function confirmBorderline(scored, { threshold, band = 1, callModel = callAstra } = {}) {
   const borderline = scored.filter((p) => Math.abs(p.total - threshold) <= band);
   if (borderline.length === 0) return scored;
 
@@ -357,7 +357,7 @@ export function selectPapers(scored, { threshold, relevanceGate = 3, ceiling = I
  * never reaches an entry file — CONTENT-MODEL.md's "there is no opinion
  * field" is untouched by it.
  */
-export async function clusterAndSynthesise(selected, { callModel = callDeepSeek } = {}) {
+export async function clusterAndSynthesise(selected, { callModel = callAstra } = {}) {
   if (selected.length < 2) return '';
 
   const list = selected
