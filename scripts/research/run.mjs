@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 
 async function main() {
   const dryRun = process.env.RESEARCH_DRY_RUN !== '0';
-  if (!dryRun && !process.env.DEEPSEEK_API_KEY) throw new Error('Set DEEPSEEK_API_KEY before extracting entries.');
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) throw new Error('Set AI_GATEWAY_API_KEY for discovery and Astra extraction.');
   const ceiling = Number(process.env.RESEARCH_MAX_PAPERS || 15);
   if (!Number.isInteger(ceiling) || ceiling < 1 || ceiling > 40) throw new Error('RESEARCH_MAX_PAPERS must be an integer from 1 to 40.');
   const outputDir = path.join(root, '.research-output');

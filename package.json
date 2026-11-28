@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.11",
     "csv-parse": "^5.6.0",
     "csv-stringify": "^6.5.2",
     "gray-matter": "^4.0.3",
