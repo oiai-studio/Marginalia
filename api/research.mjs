@@ -1,7 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { generateText, stepCountIs } from 'ai';
-import { createGateway } from '@ai-sdk/gateway';
-import { collectEvidence, getModels, researchSystem } from '../scripts/research/core.mjs';
+import { getModels } from '../scripts/research/core.mjs';
+import { runResearchSearch } from '../scripts/research/search.mjs';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -31,36 +30,7 @@ export default async function handler(req, res) {
       return reply(400, { error: 'Enter a prompt between 1 and 12,000 characters.' });
     }
     if (!models.some(model => model.id === body.model)) return reply(400, { error: 'Choose a tool-capable model from the current catalogue.' });
-    // Prefer deployment OIDC. The SDK also resolves OIDC through @vercel/oidc.
-    const gateway = createGateway({ apiKey: process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY });
-    const started = Date.now();
-    const end = new Date(`${new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date())}T00:00:00Z`);
-    const start = new Date(end.getTime() - 7 * 86400000);
-    const window = { start: start.toISOString(), end: end.toISOString() };
-    const result = await generateText({
-      model: gateway(body.model),
-      system: researchSystem(window),
-      prompt: body.prompt,
-      tools: {
-        browserbase_search: gateway.tools.browserbaseSearch({ numResults: 10 }),
-        browserbase_fetch: gateway.tools.browserbaseFetch({ allowRedirects: true, format: 'markdown' }),
-      },
-      stopWhen: stepCountIs(12),
-      prepareStep: ({ stepNumber }) => stepNumber === 0
-        ? { toolChoice: { type: 'tool', toolName: 'browserbase_search' } }
-        : stepNumber === 11 ? { toolChoice: 'none' } : {},
-      maxOutputTokens: 10000,
-      maxRetries: 0,
-      abortSignal: AbortSignal.timeout(280000),
-    });
-    const evidence = collectEvidence(result.steps);
-    if (!result.text.trim()) return reply(502, { error: 'The model returned no digest. Try again or choose another model.' });
-    return reply(200, {
-      model: body.model, prompt: body.prompt, text: result.text,
-      window, completedAt: new Date().toISOString(), elapsedMs: Date.now() - started,
-      usage: result.totalUsage, finishReason: result.finishReason,
-      ...evidence,
-    });
+    return reply(200, await runResearchSearch({ model: body.model, prompt: body.prompt }));
   } catch (error) {
     // Never return provider request bodies, tokens, or raw tool errors to the client.
     const timeout = error?.name === 'TimeoutError' || error?.name === 'AbortError';

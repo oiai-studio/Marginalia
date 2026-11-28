@@ -1,25 +1,27 @@
 name: Weekly ingest
 
-# Scheduled trigger still paused. It was paused on 2026-08-10 while the
-# search was being tuned; the judging pipeline that replaced that search
-# landed 2026-08-31, and the schedule stays off until a real PR from it
-# has been read. Three things are new at once — a judge deciding what
-# ships, a threshold calibrated against exactly one week of data, and
-# entries that publish on merge — and the threshold is the one most
-# likely to need moving.
-#
-# To resume the weekly run, uncomment the schedule block below (it was
-# Monday 07:00 UTC). workflow_dispatch stays live meanwhile, so manual
-# runs work from the Actions tab or `gh workflow run ingest.yml`.
+# The successful research test now supplies discovery. Friday 07:00 UTC
+# is 07:00 London in winter and 08:00 in summer. Publishing still requires
+# merging the generated PR. The previous retrieval/judging path remains
+# available as an explicit manual comparison.
 on:
-  # schedule:
-  #   - cron: '0 7 * * 1'
+  schedule:
+    - cron: '0 7 * * 5'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Judge and report only — no extraction, no entries, no PR content'
+        description: 'Discover, resolve and report only; no extraction, entries or PR'
         type: boolean
-        default: false
+        default: true
+      discovery_source:
+        description: 'Paper discovery workflow'
+        type: choice
+        options: [research, legacy]
+        default: research
+      research_model:
+        description: 'Gateway model override (blank uses repository variable or Astra)'
+        type: string
+        required: false
       score_threshold:
         description: 'Override the bar (default 13, out of 15). Lower ships more.'
         type: string
@@ -29,9 +31,14 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: weekly-ingest-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +49,27 @@ jobs:
 
       - run: npm ci
 
-      - name: Run pipeline
+      - name: Check research credentials
+        if: ${{ inputs.discovery_source != 'legacy' }}
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          test -n "$AI_GATEWAY_API_KEY" || { echo 'Set the AI_GATEWAY_API_KEY repository secret.'; exit 1; }
+          test -n "$DEEPSEEK_API_KEY" || { echo 'Set the DEEPSEEK_API_KEY repository secret.'; exit 1; }
+
+      - name: Run research ingest
+        if: ${{ inputs.discovery_source != 'legacy' }}
+        run: npm run research:run
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          RESEARCH_MODEL: ${{ inputs.research_model || vars.RESEARCH_MODEL || 'openai/gpt-6.2-astra' }}
+          RESEARCH_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          RESEARCH_MAX_PAPERS: '15'
+
+      - name: Run legacy pipeline
+        if: ${{ inputs.discovery_source == 'legacy' }}
         run: npm run pipeline:run
         env:
           # Add DEEPSEEK_API_KEY as a repo secret (Settings > Secrets and
@@ -51,14 +78,29 @@ jobs:
           PIPELINE_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           PIPELINE_SCORE_THRESHOLD: ${{ inputs.score_threshold }}
 
+      - name: Prepare research PR summary
+        if: ${{ success() && inputs.discovery_source != 'legacy' }}
+        run: cp .research-output/summary.md scripts/pipeline/run-summary.md
+
+      - name: Keep research diagnostics
+        if: ${{ always() && inputs.discovery_source != 'legacy' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-run-${{ github.run_number }}
+          path: .research-output/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Validate before opening a PR
+        if: ${{ !inputs.dry_run }}
+        run: npm run build
+
       - name: Count new entries
         id: count
         run: echo "n=$(git status --porcelain src/content/entries | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
 
-      # A dry run writes no entries, so there is nothing to open a PR
-      # for — read the summary in the job log instead.
-      - name: Show summary (dry run)
-        if: ${{ inputs.dry_run }}
+      - name: Show review summary
+        if: success()
         run: cat scripts/pipeline/run-summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open pull request
@@ -72,3 +114,4 @@ jobs:
           add-paths: |
             src/content/entries/**
             data/backlog-queue.csv
+            data/research-runs/**

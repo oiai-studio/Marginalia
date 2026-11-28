@@ -1,5 +1,13 @@
 # The machine proposes, the human decides
 
+## Default discovery changed on 2026-11-28
+
+The successful Vercel research test now supplies the weekly shortlist through the shared `scripts/research/search.mjs` function. `scripts/research/run.mjs` converts the digest into structured title/URL records, checks them against the digest, resolves their identities and first-publication dates through arXiv/Crossref, deduplicates, then reuses the full-text extraction and PR review gate described below. It does not reapply the old scoring filter or drain the backlog. Every outcome and the search evidence are archived in `data/research-runs/`; local and failed-run diagnostics live in ignored `.research-output/` and Actions artifacts.
+
+Friday 07:00 UTC scheduling is defined in `ingest.yml` and becomes active on the default branch. Manual runs default to dry mode. `AI_GATEWAY_API_KEY` authenticates discovery in GitHub Actions, and `DEEPSEEK_API_KEY` authenticates extraction. The manual `legacy` discovery option retains the earlier retrieval and judging behaviour documented below. See README's "Weekly research ingest" section for commands and limits.
+
+## Legacy retrieval and shared extraction
+
 A scheduled GitHub Action pulls new papers, scores them for relevance and design usefulness, fills the signal fields from full text for the ones that clear the bar, writes entry files with `status: published`, and opens one pull request. Rob reviews and merges, and merging is what puts papers on the site.
 
 **This changed on 2026-08-31, in both directions.** The pipeline used to collect broadly and rank nothing, handing over forty unsorted papers a week; it now judges, and proposes roughly eight. And entries used to be written as drafts for a separate manual status flip; they are now written live, so the pull request is the gate rather than a staging step. Merging is no longer cheap and does carry editorial weight — that is the point of the change, not a side effect of it.

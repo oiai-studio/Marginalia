@@ -54,7 +54,10 @@ population      Who they were, in five words or fewer, as the paper describes
                 them. Not your characterisation.
 study_type      One of: [${closedList(STUDY_TYPES)}]
 task_setting    One of: [${closedList(TASK_SETTINGS)}]
-theme           One of: [${closedList(THEME_SLUGS)}]
+theme           One of: [${closedList(THEME_SLUGS)}]. Choose the primary
+                design question, using these meanings:
+                ${THEMES.map(theme => `${theme.slug}: ${theme.label}`).join('\n                ')}
+                Tags such as "delegation" are never themes.
 secondary_themes  Zero to two from the same list.
 tags            From the closed tag list only: [${closedList(TAGS)}].
                 Anything outside it goes in proposed_tags instead.
@@ -262,22 +265,34 @@ export function validateExtraction(raw) {
  */
 export async function extractSignals(fullText, meta, { callModel = callDeepSeek } = {}) {
   const prompt = buildExtractionPrompt(fullText, meta);
-  const responseText = await callModel(prompt);
-
-  let raw;
-  try {
-    raw = JSON.parse(responseText);
-  } catch (err) {
-    return { ok: false, errors: [`model response was not valid JSON: ${err.message}`] };
+  let result;
+  // Retry one invalid extraction with explicit feedback and the original
+  // paper. Code never guesses the missing theme or other evidence fields.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const feedback = attempt === 0 ? '' : `\n\nYour previous extraction failed validation: ${result.errors.join('; ')}. Re-read the paper and return a complete corrected JSON object using only the allowed vocabularies.`;
+    const responseText = await callModel(prompt + feedback);
+    try {
+      result = validateExtraction(JSON.parse(responseText));
+    } catch {
+      result = { ok: false, errors: ['model response was not valid JSON'] };
+    }
+    if (result.ok) {
+      if (attempt > 0) result.data.repairs.push('re-extracted once after validation failure');
+      break;
+    }
   }
-
-  const result = validateExtraction(raw);
   if (!result.ok) return result;
 
   const shortened = await shortenFinding(result.data.finding, { callModel });
   if (shortened.changed) {
     result.data.finding = shortened.finding;
     result.data.repairs.push(shortened.note);
+  }
+
+  // A failed shortening attempt must skip this paper before writing it,
+  // rather than creating an invalid entry that blocks the entire weekly PR.
+  if (wordCount(result.data.finding) > MAX_FINDING_WORDS) {
+    return { ok: false, errors: [`finding exceeds ${MAX_FINDING_WORDS} words after shortening retry`] };
   }
 
   return result;

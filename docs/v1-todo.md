@@ -1,5 +1,11 @@
 # What's left to ship v1
 
+## Research ingest update, 2026-11-28
+
+The Vercel research test succeeded with GPT-6.2 Astra. The next phase connects that same search function to registry resolution, first-publication date checks, deduplication, full-text extraction and a review PR. See README's "Weekly research ingest" section. The updated workflow prepares Friday 07:00 UTC runs when merged to the default branch; it retains manual dry runs and the older discovery/scoring path as a comparison. Gateway and DeepSeek repository secrets are configured. EPUB and Kindle delivery remain a later phase.
+
+The August notes below are historical. Their paused schedule and scoring calibration describe the legacy pipeline, not the new research discovery path.
+
 ## Status (paused here, 2026-08-10)
 
 Rob's stepping away to work on other things. Picking up: the site itself is fully built, deployed, and live at `oiai-studio.github.io/Marginalia` — that part's done. The open thread is the ingest pipeline's search quality. Today's session broadened arXiv/Crossref coverage, fixed two real Crossref query bugs, and improved (but didn't fully solve) DeepSeek's tendency to overshoot the 40-word finding cap and confuse tags for themes. The weekly schedule is deliberately paused — commented out in `ingest.yml`, not deleted — so nothing fires unattended while Rob keeps tuning the search; manual test runs still work. PR #3 is open with 34 real candidate papers from the latest test run, still `queued`, worth a look next time. Start in the Pipeline section below.
