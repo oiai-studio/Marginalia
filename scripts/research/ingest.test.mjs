@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { identifierFromUrl, inWindow, ingestShortlist } from './ingest.mjs';
 import { researchWindow, validateShortlist } from './search.mjs';
+import { crossrefDate } from '../lib/fetch-crossref.mjs';
 
 const window = { start: '2026-11-21T00:00:00.000Z', end: '2026-11-28T00:00:00.000Z' };
 const known = () => ({ arxivIds: new Set(), dois: new Set(), rejected: new Set() });
@@ -37,6 +38,28 @@ test('publication checks enforce boundaries and reject incomplete dates', () => 
   assert.equal(inWindow(null, window), false);
   assert.deepEqual(researchWindow(new Date('2026-11-28T10:00:00Z')), window);
   assert.equal(researchWindow(new Date('2026-07-01T23:30:00Z')).end, '2026-07-02T00:00:00.000Z');
+});
+
+test('Crossref date-parts reach the window check as precise ISO dates', () => {
+  // Regression (4 December 2026): [2026, 12, 2] joined raw gave "2026-12-2",
+  // which inWindow refused as imprecise. Two in-window journal papers were
+  // dropped as outside-window and the digest promised papers the edition
+  // never contained. Any day from 1 to 9 hit this.
+  const december = { start: '2026-11-27T00:00:00.000Z', end: '2026-12-04T00:00:00.000Z' };
+  assert.equal(crossrefDate([2026, 12, 2]), '2026-12-02');
+  assert.equal(crossrefDate([2026, 1, 9]), '2026-01-09');
+  assert.equal(crossrefDate([2026, 11, 30]), '2026-11-30');
+  assert.equal(inWindow(crossrefDate([2026, 12, 2]), december), true);
+  assert.equal(inWindow(crossrefDate([2026, 12, 3]), december), true);
+
+  // Partial deposits stay short so the window check keeps refusing them
+  // rather than having a missing day invented for it.
+  assert.equal(crossrefDate([2026]), '2026');
+  assert.equal(crossrefDate([2026, 12]), '2026-12');
+  assert.equal(crossrefDate([]), null);
+  assert.equal(crossrefDate(undefined), null);
+  assert.equal(inWindow(crossrefDate([2026]), december), false);
+  assert.equal(inWindow(crossrefDate([2026, 12]), december), false);
 });
 
 test('dry run resolves metadata but never writes or extracts', async () => {

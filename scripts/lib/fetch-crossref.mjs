@@ -28,10 +28,28 @@ function plainAbstract(abstract) {
     .trim() || null;
 }
 
+/** Crossref returns dates as numeric `date-parts`, e.g. [2026, 12, 2]. Joining
+ * those raw yields "2026-12-2", which ingest's window check rejects as
+ * imprecise (see inWindow in scripts/research/ingest.mjs), silently dropping
+ * every journal paper published on days 1-9 of a month. Pad a complete
+ * year-month-day to ISO instead.
+ *
+ * Genuinely partial dates stay short on purpose: Crossref often deposits a
+ * year, or a year and month, with no day at all, and the window check must
+ * keep refusing those rather than have a missing day invented for it. */
+export function crossrefDate(dateParts) {
+  if (!Array.isArray(dateParts) || !Number.isInteger(dateParts[0])) return null;
+  const [year, month, day] = dateParts;
+  const pad = (value, width) => String(value).padStart(width, '0');
+  if (!Number.isInteger(month)) return pad(year, 4);
+  if (!Number.isInteger(day)) return `${pad(year, 4)}-${pad(month, 2)}`;
+  return `${pad(year, 4)}-${pad(month, 2)}-${pad(day, 2)}`;
+}
+
 function normalize(work) {
   if (!work) return null;
   const dateParts = work.published?.['date-parts']?.[0] ?? work['published-print']?.['date-parts']?.[0];
-  const published = dateParts ? dateParts.join('-') : null;
+  const published = crossrefDate(dateParts);
   const authors = (work.author ?? [])
     .map((a) => [a.given, a.family].filter(Boolean).join(' '))
     .filter(Boolean);
