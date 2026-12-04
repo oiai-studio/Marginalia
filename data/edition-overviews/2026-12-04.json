@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "editionId": "2026-12-04",
+  "papers": {
+    "2026-2612.01143.md": {
+      "snapshotSha256": "a12e82a467cf49872d0524f9826a3fa0c7788b691c41aaccefe356f83f08a877",
+      "fullTextSha256": "93e119c840f9488cfd86f66fad735b41bb9314aded65d6aaa81296a50e2fcd56",
+      "sourceUrl": "http://arxiv.org/abs/2612.01143v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-04T15:39:07.110Z",
+      "overview": "How can people tell what an AI agent has achieved between check-ins without piecing together every search and file edit? The researchers built PARSE, an interface that tracks revisions to results and links them to the decisions that shaped them, so users can start with what changed and inspect the underlying evidence. They compared it with periodic activity summaries as participants reviewed two recorded tasks at three points in each."
+    },
+    "2026-2611.40014.md": {
+      "snapshotSha256": "17d0f94f5e399f72038c1ec2982563ae81eaa36a12d55b134dfc7fa975933100",
+      "fullTextSha256": "7a4857e62cd8b613449539fa3a6eb5726c7b975ce9775289864b20b5230f1952",
+      "sourceUrl": "http://arxiv.org/abs/2611.40014v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-04T15:39:11.559Z",
+      "overview": "How can someone revisit an early assumption in a long AI conversation and work out which later answers need another look? The authors built a workspace that groups each prompt and reply with any explanation the model provides, using cards and diagrams to organise the conversation. The design challenge is to make connections visible without suggesting that a diagram of what the model wrote proves how it reached an answer."
+    },
+    "2026-2612.01609.md": {
+      "snapshotSha256": "4a2883844ed29635c823648fb27b3798710fc831da79ebe0374925ec31cdf13b",
+      "fullTextSha256": "6fe7213f979b98b8de47f6aada906291ec5a593c8f5f26cc6a0f314772b7a7d4",
+      "sourceUrl": "http://arxiv.org/abs/2612.01609v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-04T15:39:17.648Z",
+      "overview": "Does asking people what they value in an AI reply help predict how they will rate it? Using the PRISM dataset, the author compared the importance 1,330 participants assigned to six qualities, including safety and helpfulness, with how closely their judgements of each quality tracked their overall scores for opening replies. The test was whether knowing someone's stated priorities added anything beyond what other people's ratings could predict."
+    },
+    "2026-2612.00474.md": {
+      "snapshotSha256": "85cfafd16e24d3a7e53c420870b043a9d8a47a2c04cdad3a073607cd03b1e3bf",
+      "fullTextSha256": "620aba7f2551459836d91c72a59c3ac19ecd890e1996a6852b4887490d6053db",
+      "sourceUrl": "http://arxiv.org/abs/2612.00474v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-04T15:39:23.937Z",
+      "overview": "When people write with AI, who proposes how a draft should sound? Asking a writer to name a tone leaves the choice open; offering a friendlier version puts a specific change on the table. Across 355,844 redacted Microsoft Copilot conversations, the researchers used a language model to distinguish drafting from editing and identify style requests and suggestions, then compared how writers replied to different kinds of follow-up question."
+    }
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "dryRun": false,
+  "completedAt": "2026-12-04T15:39:01.539Z",
+  "search": {
+    "model": "openai/gpt-6.2-astra",
+    "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
+    "text": "I found **six papers relevant to UX design and AI** with a verified journal publication or first arXiv submission between **27 November and 3 December 2026 inclusive (UTC)**: two journal articles and four preprints.\n\n**If you read one:** start with *From Traces to Work Representations*. It tests a concrete interface decision: when someone returns to an AI agent’s work, should you show them what the agent did, or what changed and why?\n\n### Designing AI agents people can oversee\n\n**[From Traces to Work Representations: Supporting Sensemaking of Long-Horizon AI Agent Work](https://arxiv.org/abs/2612.01143)**  \nChengbo Zheng, Yujie Zheng and Shuai Ma · **1 December 2026** · arXiv preprint  \nIn a controlled study with 34 participants, an interface that linked outcomes, reasons and supporting evidence helped people understand an agent’s work faster and more accurately than periodic activity summaries. Participants did not report a significant difference in workload. **UX implication:** for a “while you were away” view, lead with what changed and why, then let people inspect the evidence. Test comprehension as well as satisfaction.\n\n**[From Co-Creation to Co-Agency: Adaptive Agency Allocation in Human–Agentic AI Collaboration for Product Design](https://doi.org/10.3390/ai7120508)**  \nAmir Mohammad Amin Nezhad, Parisa Jourabchi Amirkhizi, Siamak Pedrammehr and Milad Hajiamiri · **2 December 2026** · *AI*, journal article  \nIn short product-design tasks, designers produced concepts that experts rated more highly, and reported less workload, when the assistant varied how much initiative it took. The advantage held in a 72-person comparison where every version had the same permission to carry out delegated work. **UX implication:** prototype an assistant that backs off after repeated rejection and lets the designer explicitly delegate or take control. The study supports that combination, not any one rule in isolation.\n\n**[Human-AI Chain-of-Thought, a collaborative workspace for sensemaking, visualization, steering, validation, and trust](https://arxiv.org/abs/2611.40014)**  \nNathan Conklin and Chris North · **29 November 2026** · arXiv preprint  \nThe authors present a prototype that links conversational exchanges to evidence and explanations, and propose branching controls for revising what the model uses next. **UX implication:** instead of making someone restart a long chat to correct one assumption, explore letting them change that assumption and continue from there. This is a design proposal, not evidence that branching improves trust or comprehension.\n\n### Designing personalisation, writing and first-use experiences\n\n**[Does Eliciting Preferences Personalize? Stated vs Revealed LLM Attribute Priorities in Human-LLM Interaction](https://arxiv.org/abs/2612.01609)**  \nFlorian A. D. Burnat · **1 December 2026** · arXiv preprint, accepted at IUI 2027  \nFor 1,330 participants, knowing which qualities people said they valued did not predict their ratings of new LLM conversations better than a common default. **UX implication:** before adding a preferences questionnaire to onboarding, test whether its answers improve the experience over a well-chosen default. A setting can still express a requirement the user wants respected, even when it does not predict a higher rating.\n\n**[Setting the Tone: An observational study of style cues in human–AI co-writing](https://arxiv.org/abs/2612.00474)**  \nConnie Hsueh, Hans W. A. Hanley, Samuel F. Way, Rebecca Janßen, Chuck Kwong, Wendy Wang and Seth Spielman · **30 November 2026** · arXiv preprint  \nAcross 355,844 English-language Copilot conversations, the assistant suggested stylistic directions 4.2 times as often as users did. Specific suggestions, such as yes-or-no questions, were followed by more engagement than open-ended ones. **UX implication:** when testing a prompt such as “Make this more formal?”, measure whether the result still sounds like the writer. A reply to the suggestion is not evidence that the writer preferred the change.\n\n**[Prompting Across Generations: Question Complexity, Creativity, and Perceived Response Quality in Human-LLM Interaction](https://doi.org/10.3390/jintelligence14120331)**  \nShira Darchi, Yuval Pinter and Talya Sadeh · **3 December 2026** · *Journal of Intelligence*, journal article  \nNinety UK adults who were new to generative AI used GPT-4o to plan a trip and write a personal greeting. Prompt complexity differed by task, but not significantly between the younger and older groups. Replies that connected more disparate concepts received somewhat lower quality ratings. **UX implication:** test first-use guidance around what someone is trying to do, rather than assuming older users need simpler prompts.\n\n**Coverage and limits:** I searched across HCI, interaction design, human–AI collaboration, LLM use, prototyping and accessibility, including searches targeting ACM and arXiv. All primary pages I attempted to fetch were accessible. I used publisher dates and arXiv version-one histories rather than search-result dates. That check excluded one apparent match on AI coding agents and accessibility: its [Zenodo preprint](https://doi.org/10.5281/zenodo.24429402) was issued on 23 November, before its 1 December arXiv submission. This is a verified shortlist, not an exhaustive bibliography.",
+    "window": {
+      "start": "2026-11-27T00:00:00.000Z",
+      "end": "2026-12-04T00:00:00.000Z"
+    },
+    "completedAt": "2026-12-04T15:38:08.640Z",
+    "elapsedMs": 48348,
+    "usage": {
+      "inputTokens": 204081,
+      "inputTokenDetails": {
+        "noCacheTokens": 673,
+        "cacheReadTokens": 96488,
+        "cacheWriteTokens": 106920
+      },
+      "outputTokens": 1678,
+      "outputTokenDetails": {
+        "textTokens": 1678,
+        "reasoningTokens": 0
+      },
+      "totalTokens": 205759,
+      "raw": {
+        "input_tokens": 106923,
+        "input_tokens_details": {
+          "cache_write_tokens": 11984,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11984
+          },
+          "cached_tokens": 94936
+        },
+        "output_tokens": 1176,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 108099
+      }
+    },
+    "finishReason": "stop",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2612.01609v1",
+        "title": "Does Eliciting Preferences Personalize? Stated vs. Revealed LLM Attribute Priorities in Human–LLM Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://www.mdpi.com/2079-3200/14/12/331",
+        "title": "Prompting Across Generations: Question Complexity, Creativity, and Perceived Response Quality in Human-LLM Interaction",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/html/2612.00474v1",
+        "title": "Setting the Tone: An observational study of style cues in human–AI co-writing",
+        "fetched": false
+      },
+      {
+        "url": "https://www.mdpi.com/2673-2688/7/12/508",
+        "title": "From Co-Creation to Co-Agency: Adaptive Agency Allocation in Human–Agentic AI Collaboration for Product Design",
+        "fetched": true
+      },
+      {
+        "url": "https://link.springer.com/article/10.1007/s44163-026-02901-w",
+        "title": "A structured review of traditional team effectiveness frameworks in human-AI design collaboration | Discover Artificial Intelligence | Springer Nature Link",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/list/cs.HC/new",
+        "title": "Human-Computer Interaction  ",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.02028v1",
+        "title": "[2612.02028v1] AI Coding Agents and Web Accessibility: Keyboard and Screen-Reader Access to Public-Benefit Forms",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.04274v1",
+        "title": "[2612.04274v1] What Survives Preregistered Testing in Multi-Agent Handoffs?",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.36154v1",
+        "title": "Quantifying Human-AI Synergy",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.36449v1",
+        "title": "Why Johnny Can’t Vibe: The Competence Paradox of AI-Assisted Software Development",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.41444v1",
+        "title": "Beyond Static GUI Agent: Evolving LLM-based GUI Testing via Dynamic Memory",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3790758",
+        "title": "Co-Constructed or Constrained? How AI Collaboration Tools Reshape UI Design Practice in a Time-Boxed Design Challenge | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3808045.3808062",
+        "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration | Proceedings of the 5th Annual Symposium on Human-Computer Interaction for Work",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.13211v1",
+        "title": "Designing UIs with GenAI: Understanding the Use, Benefits, and Limitations of Prompt-to-Design Generators",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3773035",
+        "title": "Towards Human–AI Synergy in UI Design: Supporting Iterative Generation with LLMs | ACM Transactions on Computer-Human Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3808045.3808062",
+        "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration | Proceedings of the 5th Annual Symposium on Human-Computer Interaction for Work",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3800424.3800430",
+        "title": "Generated Inaccessible: Measuring WCAG Violations in AI UI Design Tools | Proceedings of the 23rd International Web for All Conference",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790758",
+        "title": "Co-Constructed or Constrained? How AI Collaboration Tools Reshape UI Design Practice in a Time-Boxed Design Challenge | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3706598.3713166",
+        "title": "Prototyping with Prompts: Emerging Approaches and Challenges in Generative AI Design for Collaborative Software Teams | Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3790800",
+        "title": "Prototyping Multimodal GenAI Real-Time Agents with Counterfactual Replays and Hybrid Wizard-of-Oz | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2612.01143v1",
+        "title": "From Traces to Work Representations: Supporting Sensemaking of Long-Horizon AI Agent Work",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.40014",
+        "title": "Human-AI Chain-of-Thought, a collaborative workspace for sensemaking, visualization, steering, validation, and trust",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.36135",
+        "title": "Negotiating Future Visions with AI-Generated Images in Cooperative Design Workshops",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.36197v1",
+        "title": "Waypoint: Collaborative Planning and Authorising with Coding Agents",
+        "fetched": false
+      },
+      {
+        "url": "https://www.designwhine.com/chris-noessel-ai-agent-ux-beyond-chat/",
+        "title": "Chris Noessel On AI Agent UX Beyond Chat | DesignWhine",
+        "fetched": false
+      },
+      {
+        "url": "https://www.preprints.org/manuscript/202611.3093/v1",
+        "title": "Contextual Judgment and Delegated Authority in Generative AI: A Perspective from a Christmas Card Editing Task[v1] | Preprints.org",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.01609",
+        "title": "https://arxiv.org/abs/2612.01609",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.00474",
+        "title": "https://arxiv.org/abs/2612.00474",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.02028",
+        "title": "https://arxiv.org/abs/2612.02028",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.01143",
+        "title": "https://arxiv.org/abs/2612.01143",
+        "fetched": true
+      },
+      {
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.24429402",
+        "title": "https://api.datacite.org/dois/10.5281/zenodo.24429402",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/html/2608.24641v1",
+        "title": "Aging of Prompt Engineering Techniques Across LLM Versions",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2608.24641",
+        "title": "Aging of Prompt Engineering Techniques Across LLM Versions",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2608.24641",
+        "title": "[2608.24641] Aging of Prompt Engineering Techniques Across LLM Versions",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2502.18737",
+        "title": "Intent Tagging: Exploring Micro-Prompting Interactions for Supporting Granular Human-GenAI Co-Creation Workflows",
+        "fetched": false
+      },
+      {
+        "url": "https://www.frontiersin.org/journals/human-dynamics/articles/10.3389/fhumd.2026.1990681/full",
+        "title": "Frontiers | From text-to-image to text-to-video: the reconfiguration of prompting practice in human-AI co-creation in 2022–2025",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2502.18737",
+        "title": "[2502.18737] Intent Tagging: Exploring Micro-Prompting Interactions for Supporting Granular Human-GenAI Co-Creation Workflows",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2510.23324",
+        "title": "Partnering with Generative AI: Experimental Evaluation of Human-Led and Model-Led Interaction in Human-AI Co-Creation",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2305.03852",
+        "title": "[2305.03852] CHAI-DT: A Framework for Prompting Conversational Generative AI Agents to Actively Participate in Co-Creation",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2512.18388",
+        "title": "Exploration vs. Fixation: Scaffolding Divergent and Convergent Thinking for Human-AI Co-Creation with Generative Models",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3706598.3713861",
+        "title": "Intent Tagging: Exploring Micro-Prompting Interactions for Supporting Granular Human-GenAI Co-Creation Workflows | Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      }
+    ],
+    "activity": [
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-11-26 before:2026-12-04 UX design human AI interaction LLM user study arXiv ACM",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-11-26 before:2026-12-04 interaction design generative AI prototyping UX designers interface evaluation usability site:dl.acm.org OR site:arxiv.org",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-11-26 before:2026-12-04 human AI collaboration interface design user control conversational agents accessibility HCI preprint November December",
+        "url": null
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.01609"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.00474"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.02028"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://www.mdpi.com/2673-2688/7/12/508"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://www.mdpi.com/2079-3200/14/12/331"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.01143"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2611.40014"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://api.datacite.org/dois/10.5281/zenodo.24429402"
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "before:2026-11-27 preprint \"Prompting Across Generations\" Darchi OR \"From Co-Creation to Co-Agency\" Nezhad",
+        "url": null
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "From Traces to Work Representations: Supporting Sensemaking of Long-Horizon AI Agent Work",
+      "discoveryUrl": "https://arxiv.org/abs/2612.01143",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.01143",
+        "title": "From Traces to Work Representations: Supporting Sensemaking of Long-Horizon AI Agent Work",
+        "published": "2026-12-01T07:05:27Z",
+        "url": "http://arxiv.org/abs/2612.01143v1",
+        "authors": "Chengbo Zheng et al.",
+        "abstract": "AI agents increasingly perform long-horizon work through extended sequences of tool calls, file edits, and decisions. Because users may return only intermittently, they must understand an evolving body of work they did not directly perform or continuously observe. Existing agent interfaces represent execution mainly through traces or activity summaries, leaving users to reconstruct the task-semantic state of the delegated work to the agent. We characterize this as a representation gap in long-horizon agent oversight. Drawing on sensemaking theory, we introduce Progressive Agent-work Representation for Sensemaking (PARSE), which represents execution as an evolving structure of versioned Outcomes and Rationales, their consequential relationships, and inspectable evidence. This progressive representation allows returning users to start an externalized understanding of the work rather than fully construct it from execution records. In a controlled within-subject study (N=34), PARSE improved task-relevant understanding and reduced the time required to reach it compared with periodic activity summaries, without significant differences in perceived workload or subjective experience. Our findings show that externalizing the task-semantic structure of agent work can reduce sensemaking costs during intermittent oversight.",
+        "authorCount": 3,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.01143.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "From Co-Creation to Co-Agency: Adaptive Agency Allocation in Human–Agentic AI Collaboration for Product Design",
+      "discoveryUrl": "https://doi.org/10.3390/ai7120508",
+      "candidate": {
+        "source": "crossref",
+        "doi": "10.3390/ai7120508",
+        "title": "From Co-Creation to Co-Agency: Adaptive Agency Allocation in Human–Agentic AI Collaboration for Product Design",
+        "published": "2026-12-2",
+        "url": "https://doi.org/10.3390/ai7120508",
+        "authors": "Amir Mohammad Amin Nezhad et al.",
+        "abstract": "Agentic artificial intelligence extends conceptual product design beyond responsive assistance to proactive initiative and bounded task execution, making the allocation of human and AI agency a consequential design decision. An Agency Allocation Controller (AAC) was developed through sequential mixed-methods research involving 24 designers, the expert validation of allocation rules, and two within-subject experiments. In Phase 2 (n = 72), the integrated Adaptive configuration achieved higher expert-rated design performance and lower cognitive workload than reactive Generative AI and fixed Level-3 Agentic AI, although Level-4 execution was available only to the Adaptive condition. An independent matched-permission experiment (Phase 3; n = 72) found higher design performance under AAC than under nonadaptive Level-3 delegation (β = 0.338) or scheduled switching (β = 0.196), together with a lower workload, despite equivalent Level-4 permissions. Exploratory Agency Fit associations were consistent with the proposed framework but did not establish causal mediation. The findings indicate an incremental benefit of designer-supervised, state-sensitive allocation beyond execution access and state-independent agency variation in short conceptual-design tasks.",
+        "authorCount": 4,
+        "venue": "AI",
+        "venueType": "peer-reviewed"
+      },
+      "status": "outside-window",
+      "reason": "Registry first-publication date is missing, imprecise or outside the search window."
+    },
+    {
+      "title": "Human-AI Chain-of-Thought, a collaborative workspace for sensemaking, visualization, steering, validation, and trust",
+      "discoveryUrl": "https://arxiv.org/abs/2611.40014",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2611.40014",
+        "title": "Human-AI Chain-of-Thought, a collaborative workspace for sensemaking, visualization, steering, validation, and trust",
+        "published": "2026-11-29T19:43:50Z",
+        "url": "http://arxiv.org/abs/2611.40014v1",
+        "authors": "Nathan Conklin, Chris North",
+        "abstract": "In long conversations with reasoning models, prompts, answers, assumptions, evidence, and intermediate reasoning are spread across interfaces, making them difficult to inspect or revise together. We propose Human-AI Chain-of-Thought, a persistent collaborative workspace in which users can inspect and revise the record of their reasoning with an AI. Knowledge Cards link each exchange to available reasoning artifacts, provenance, and reconstructed reasoning structures. Users inspect these through linked textual and graphical views. Proposed branch-based interactions let users annotate, challenge, endorse, and selectively revise the context used for subsequent generation. Multiscale navigation and consequence-guided attention are intended to help users inspect long reasoning histories. The observability requirements distinguish generated rationales, external evidence, mechanistic measurements, and activation-based readouts. We present a prototype and an evaluation agenda for comprehension, steering, and calibrated reliance. We argue that explainable AI should help users inspect and revise shared reasoning throughout a conversation, as well as explain individual answers.",
+        "authorCount": 2,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2611.40014.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Does Eliciting Preferences Personalize? Stated vs Revealed LLM Attribute Priorities in Human-LLM Interaction",
+      "discoveryUrl": "https://arxiv.org/abs/2612.01609",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.01609",
+        "title": "Does Eliciting Preferences Personalize? Stated vs Revealed LLM Attribute Priorities in Human-LLM Interaction",
+        "published": "2026-12-01T11:49:23Z",
+        "url": "http://arxiv.org/abs/2612.01609v1",
+        "authors": "Florian A. D. Burnat",
+        "abstract": "Intelligent interfaces increasingly ask users which qualities they want from a language model (factuality, safety, helpfulness, and the like) in order to personalize its behavior. But asking personalizes only if the answers predict a user better than giving everyone the same default. Using the PRISM Alignment dataset, which links 1,500 participants' stated priorities and sociodemographics to their ratings of 8,011 live conversations with 21 LLMs, we compare, for 1,330 participants, the priorities they state in a survey with those implied by how their ratings respond to the same qualities (a rating-predictive weight, not a behavioral choice). The two agree only weakly (mean within-person rank correlation 0.22): ratings reward helpfulness far above any other quality, and safety drops furthest. For this task and these models, knowing a user's stated priorities does not detectably improve predictions of how that user rates new conversations: a single ordering learned from other users does as well (with no gain from adding stated priorities), and so do population-wide coefficients when predicting scores directly. A user's own past ratings add essentially nothing either, beyond how generously that user rates overall: with a median of 6 conversations per person, these data cannot distinguish small individual attribute weighting from weighting that is merely unestimable. Demographic differences appear in how highly people state safety as a priority, with no detectable difference in how they reward it. Stated preferences may still serve as constraints a user wants respected; for prediction, however, interfaces should validate elicitation against a strong default, calibrate to each user's rating level before weighting qualities, and treat disagreement between what users say and reward as a prompt for clarification rather than a license to overwrite their choices.",
+        "authorCount": 1,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.01609.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Setting the Tone: An observational study of style cues in human–AI co-writing",
+      "discoveryUrl": "https://arxiv.org/abs/2612.00474",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.00474",
+        "title": "Setting the Tone: An observational study of style cues in human--AI co-writing",
+        "published": "2026-11-30T22:32:04Z",
+        "url": "http://arxiv.org/abs/2612.00474v1",
+        "authors": "Connie Hsueh et al.",
+        "abstract": "AI writing assistants increasingly help shape the style of everyday communication, including the tone, syntax, and literary devices used in writing. Yet the interplay between users and AI systems and how each steers these stylistic choices remain poorly understood. In this work, we study how people request, revise, and respond to style directions in AI-assisted writing with Microsoft Copilot by analyzing a dataset of 355,844 privacy-redacted English-language conversations. We identify 510,511 distinct writing artifacts and use a multi-pass LLM-judge annotation pipeline to distinguish editing from drafting and to identify human style directions (what users ask for) and Copilot style suggestions. We find that work emails are the largest writing artifact category and primarily involve editing initial drafts for \"professional\" and \"formal\" styles. We find a large imbalance in which party contributes to the stylistic agenda: only about a quarter of writing artifacts contain any explicit human style direction, meanwhile Copilot suggests style directions 4.2 times as frequently. We further find that these style suggestions are followed by more style engagement, and bounded suggestions like yes-or-no questions are followed by more engagement than open-ended direction. These observational findings demonstrate that AI assistants introduce and shape writing styles, playing an active role as a co-communicator even if not explicitly prompted to do so. This motivates further research into how AI-mediated styles impact interpersonal communication, how AI product designs influence how we write, and how mechanisms of stylistic homogenization emerge.",
+        "authorCount": 7,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.00474.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [
+        "re-extracted once after validation failure"
+      ],
+      "proposedTags": []
+    },
+    {
+      "title": "Prompting Across Generations: Question Complexity, Creativity, and Perceived Response Quality in Human-LLM Interaction",
+      "discoveryUrl": "https://doi.org/10.3390/jintelligence14120331",
+      "candidate": {
+        "source": "crossref",
+        "doi": "10.3390/jintelligence14120331",
+        "title": "Prompting Across Generations: Question Complexity, Creativity, and Perceived Response Quality in Human-LLM Interaction",
+        "published": "2026-12-3",
+        "url": "https://doi.org/10.3390/jintelligence14120331",
+        "authors": "Shira Darchi et al.",
+        "abstract": "Natural-language prompts mediate interaction with large language models (LLMs), yet individual differences in prompt formulation remain underexplored. Grounded in question-asking research, this study examined age-related differences in prompt complexity and prompt semantic creativity during initial interactions. Ninety participants (45 younger and 45 older adults) with no prior generative AI experience completed three tasks interacting with GPT-4o. We assessed prompt complexity using PrediQT and prompt and response semantic creativity using the Divergent Semantic Integration (DSI) score. Younger adults showed slightly higher prompt semantic creativity than older adults, whereas complexity varied by task but not age. This contrasting pattern suggests that complexity and semantic creativity capture partly distinct aspects of prompt formulation, paralleling age effects on originality but not complexity in question-asking research. Prompt semantic creativity was positively associated with GPT response semantic creativity, suggesting semantic continuity between prompts and responses. However, greater GPT response semantic creativity was associated with lower self-evaluated quality. Greater semantic divergence therefore did not necessarily correspond to higher perceived response quality. The study distinguishes between prompt complexity and semantic creativity and examines how these features relate to GPT responses and user evaluations. The findings provide initial evidence that age and task context relate to different aspects of prompt formulation during early interactions with generative AI.",
+        "authorCount": 3,
+        "venue": "Journal of Intelligence",
+        "venueType": "peer-reviewed"
+      },
+      "status": "outside-window",
+      "reason": "Registry first-publication date is missing, imprecise or outside the search window."
+    }
+  ]
+}
