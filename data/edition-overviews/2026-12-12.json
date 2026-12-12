@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "editionId": "2026-12-12",
+  "papers": {
+    "2026-2612.09889.md": {
+      "snapshotSha256": "f0e2ac788f00e88c250c13709c3ded481cf1955a64ea65739930346d2384a321",
+      "fullTextSha256": "6b3639835589edc757a1608a6830751de96de3d1b65896ba53dc467c1504d139",
+      "sourceUrl": "http://arxiv.org/abs/2612.09889v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:07:29.485Z",
+      "overview": "How can a chat interface help people question the assumptions in an AI answer without making them stop and review every reply? The authors built Priori, whose sidebar can flag, for example, that career advice treats future earnings as the main priority. They compared plain chat with two versions of Priori: one listed the assumptions; the other also let people choose a different priority and ask for a revised answer."
+    },
+    "2026-2612.11559.md": {
+      "snapshotSha256": "fd82fe8dccfba7d5713b7b7e923220cd60d3e32affda828a13203711eba8eeb8",
+      "fullTextSha256": "b5f3f1f8d3f1ac4daf4ae9734d1b3a75c8ad55941498d6ff4d26403614b73e00",
+      "sourceUrl": "http://arxiv.org/abs/2612.11559v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:07:38.876Z",
+      "overview": "Can an AI chat interface help people plan around a usage limit without giving them a running balance to worry about? After surveying 953 regular AI users about how they handled limits, the researchers tested three versions of a chat tool with 135 participants doing workplace writing tasks. One hid credit use, another showed the balance and estimated costs as people typed, and a third also explained which model it recommended and why."
+    },
+    "2026-2612.11568.md": {
+      "snapshotSha256": "8a336a53d95a6422995ec083b395cd114a2ef78153675d7fdc20b6859af3ed62",
+      "fullTextSha256": "d519e48c0ddc10c02f0abc93d291d37c368fd87568f8fb36cbb83d0120f0cc9c",
+      "sourceUrl": "http://arxiv.org/abs/2612.11568v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:07:48.964Z",
+      "overview": "Can an AI assistant anticipate which part of a reply a user will focus on when several points are relevant to the task? The researchers built a benchmark from real conversations, mostly about coding, and compared models' predictions with the lines users addressed in their next messages. In simulations where users could see only the start of each reply, they tested whether moving the predicted lines there helped users complete tasks without changing the wording."
+    },
+    "2026-2612.11660.md": {
+      "snapshotSha256": "1fcddb10ad3cbfc02e910a5c2a4f27e0a2fbc74c3da109ce6120f1e97e02bef4",
+      "fullTextSha256": "1b0ad3fb056a62f0ad430beea1a53bce79dbd7cd8c6f2e2cf9c6387c40c37dd4",
+      "sourceUrl": "http://arxiv.org/abs/2612.11660v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:07:56.124Z",
+      "overview": "How can developers decide whether a correction they made in one session should become a standing rule for their coding agent? The authors reviewed ten systems and interviewed six practitioners to map design choices such as when to suggest a rule and who should approve it. They built an interactive prototype that let practitioners use their own session logs to compare reviewing each suggestion as it arose with considering several sessions together."
+    },
+    "2026-2612.11295.md": {
+      "snapshotSha256": "c18851429da3f38d12beaefbd6219cc126b2c5eac9b067e6e95122e4a4d4381f",
+      "fullTextSha256": "3c4eacc81a98dbfdb3d9747a2f0386974f08f1fe3d17a8d6c70dbbc69bab90cb",
+      "sourceUrl": "http://arxiv.org/abs/2612.11295v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:08:01.802Z",
+      "overview": "How can an AI assistant give people a reason to check what they are about to submit without simply giving them more work? On a prototype intranet, participants completed administrative requests manually and with one of three chatbot designs: chat alone, a summary of the request to review before submission, or a form to fill in alongside the conversation. The researchers compared workload ratings and completion times with recordings of pupil size and brain activity."
+    },
+    "2026-2612.15248.md": {
+      "snapshotSha256": "258d91642dc2cceb586ab16a2e0677b4e4084ec61eacf1e8825e1c6dc1437e44",
+      "fullTextSha256": "e2dc74067d5f64634eca5d30692620bdcf62ebd68b9d5426b83bde57b5294be0",
+      "sourceUrl": "http://arxiv.org/abs/2612.15248v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-12T00:08:08.381Z",
+      "overview": "How do people steer an AI-generated image through physical actions when the system can respond in unexpected ways? The researchers built Spatial++, which lets people arrange coloured clay to compose landscapes, play instruments to evoke fire or water, and pose their hands to shape mythical creatures. They watched 24 participants try each activity and asked when changes on screen felt like a creative contribution from the AI rather than a loss of control."
+    }
+  }
+}

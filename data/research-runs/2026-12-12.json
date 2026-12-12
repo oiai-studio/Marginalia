@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "dryRun": false,
+  "completedAt": "2026-12-12T00:07:21.549Z",
+  "search": {
+    "model": "openai/gpt-6.2-astra",
+    "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
+    "text": "I found **six UX and AI papers with a first arXiv submission dated 5–11 December 2026 (UTC)**. These are preprint dates, not conference dates or later revisions. For a designer building an AI assistant, I’d start with the first two: one tests how to make an assistant’s assumptions easier to change; the other shows why making usage limits visible may not help people manage them.\n\n| Paper and first preprint date | What it found, and why it matters for UX |\n|---|---|\n| [Cognitive Enablers: Toward Interfaces that Empower Users to Notice and Contest Hidden AI Defaults of Their Own Volition](https://arxiv.org/abs/2612.09889) — Steven Molotnikov, Cathy Mengying Fang and Pattie Maes. **6 December 2026** | A chat sidebar showed choices the LLM had made on the user’s behalf and offered alternatives. In a study of 160 people, participants reported greater control than with ordinary chat, without reporting more mental effort. **Design implication:** let people change an assumption where they see it, rather than making them work out how to rephrase the prompt. |\n| [AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations](https://arxiv.org/abs/2612.11559) — Felicia Fang-Yi Tan, Sandeep Avula and Oded Nov. **7 December 2026** | After surveying 953 frequent AI users, the authors tested a chat interface that displayed usage and estimated message costs. In the 135-person experiment, greater visibility increased anxiety and model-switching without reducing consumption. **Design implication:** when testing a quota indicator, measure whether people can finish their task within budget, not just whether they notice the limit. |\n| [What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction](https://arxiv.org/abs/2612.11568) — Yang Liu and 12 co-authors. **7 December 2026** | Across 40,375 conversation turns, users’ follow-ups often picked up on a point before the end of the assistant’s reply. Putting the right point first shortened controlled conversations, but models struggled to predict which point that would be. **Design implication:** test answer ordering and ways for users to choose what to expand, rather than assuming the model knows their priority. |\n| [Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe](https://arxiv.org/abs/2612.11660) — Ningzhi Tang, Runxiang Cheng, Alan Ross, Andrew Macvean and Tao Dong. **7 December 2026** | The authors examined ten coding-agent systems and built a prototype that lets developers compare personalisation options using examples from their own session histories. **Useful research method:** show participants what an agent might learn from a recognisable past session. The prototype evaluation involved five practitioners, so it is a method to borrow rather than a settled preference finding. |\n| [Rethinking Frictionless Design: A NeuroIS Investigation of Intentional Friction in Generative AI-Assisted Task Performance](https://arxiv.org/abs/2612.11295) — K. Sollazzo, A.J. Karran, T. Rolon-Merette, C.K. Coursaris, S. Sénécal and P.M. Léger. **7 December 2026** | In a 32-person workplace-task study, two chatbot designs that deliberately made users pause did not outperform ordinary chat on behavioural measures, although their physiological measures differed. **Design implication:** before adding a mandatory review step, test whether it actually improves the decision. Extra effort is not itself evidence of better oversight. |\n| [Spatial++: Investigations in Embodied Interaction Configurations for Co-Creating with Real-Time Generative AI](https://arxiv.org/abs/2612.15248) — Summer Chao and Dina El-Zanfaly. **9 December 2026** | Twenty-four participants used clay, musical instruments or hand movements to steer generative output. AI variation felt collaborative when people could recognise their own contribution; when they could not, unpredictability felt like loss of control. **Design implication:** for creative AI tools, test whether users can point to what changed because of their action. |\n\n**Promising paper — date unverified:** [Eliciting Community Voice in Generative AI Conversational Agent Design for Parent-Child Interaction Therapy Among Low-Income Hispanic Caregivers: Focus Group Study](https://formative.jmir.org/2026/1/e105131) is relevant to participatory design of conversational agents. JMIR’s journal and preprint pages blocked retrieval, so I could not confirm its first publication date or findings and have not counted it.\n\n**Coverage:** I searched across HCI, UX, interaction design, human–AI collaboration and LLM use, including arXiv, ACM and publisher results. I checked each listed preprint against its arXiv version history. The JMIR check remains incomplete, and this is a verified shortlist rather than an exhaustive bibliography.",
+    "window": {
+      "start": "2026-12-05T00:00:00.000Z",
+      "end": "2026-12-12T00:00:00.000Z"
+    },
+    "completedAt": "2026-12-12T00:05:52.378Z",
+    "elapsedMs": 46122,
+    "usage": {
+      "inputTokens": 59273,
+      "inputTokenDetails": {
+        "noCacheTokens": 676,
+        "cacheReadTokens": 36202,
+        "cacheWriteTokens": 22395
+      },
+      "outputTokens": 1566,
+      "outputTokenDetails": {
+        "textTokens": 1566,
+        "reasoningTokens": 0
+      },
+      "totalTokens": 60839,
+      "raw": {
+        "input_tokens": 22398,
+        "input_tokens_details": {
+          "cache_write_tokens": 3419,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3419
+          },
+          "cached_tokens": 18976
+        },
+        "output_tokens": 1079,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 23477
+      }
+    },
+    "finishReason": "stop",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.09889",
+        "title": "Cognitive Enablers: Toward Interfaces that Empower Users to Notice and Contest Hidden AI Defaults of Their Own Volition",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.11568",
+        "title": "[2612.11568] What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/html/2612.11660v1",
+        "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.15248",
+        "title": "Spatial++: Investigations in Embodied Interaction Configurations for Co-Creating with Real-Time Generative AI",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/html/2612.11559",
+        "title": "AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.16150",
+        "title": "[2612.16150] Heads-Up Agentic Interactions: Opportunities and Challenges",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.11559",
+        "title": "[2612.11559] AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.14499",
+        "title": "Multimodal Intent Modeling in Visual Analytics: Channels, Context, and Interpretation Before and After LLMs",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.17326",
+        "title": "[2612.17326] Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.14714",
+        "title": "Visitor Acceptance of a Hybrid Human-AI Walking Tour",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3790758",
+        "title": "Co-Constructed or Constrained? How AI Collaboration Tools Reshape UI Design Practice in a Time-Boxed Design Challenge | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791567",
+        "title": "Improving User Interface Generation Models from Designer Feedback | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790758",
+        "title": "Co-Constructed or Constrained? How AI Collaboration Tools Reshape UI Design Practice in a Time-Boxed Design Challenge | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791776",
+        "title": "When Designers Sweat: Behavioral Traces of GenAI Co-Creation | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791185",
+        "title": "Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3803784.3816854",
+        "title": "Designing Through Dialogue: Interaction Patterns in AI-Assisted UI Prototyping | Proceedings of the 2026 Conference on Creativity and Cognition",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791776",
+        "title": "When Designers Sweat: Behavioral Traces of GenAI Co-Creation | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3773035",
+        "title": "Towards Human–AI Synergy in UI Design: Supporting Iterative Generation with LLMs | ACM Transactions on Computer-Human Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3816940",
+        "title": "Generative AI as a Mediator in Creator Collaboration: Challenges, Design Opportunities, and Concerns | Proceedings of the ACM on Human-Computer Interaction",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3800645.3812885",
+        "title": "DesignerlyLoop: Forming Design Intent through Curated Reasoning for Human-LLM Alignment | Proceedings of the 2026 Designing Interactive Systems Conference",
+        "fetched": false
+      },
+      {
+        "url": "https://formative.jmir.org/2026/1/e105131",
+        "title": "JMIR Formative Research - Eliciting Community Voice in Generative AI Conversational Agent Design for Parent-Child Interaction Therapy Among Low-Income Hispanic Caregivers: Focus Group Study",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.11295",
+        "title": "Rethinking Frictionless Design: A NeuroIS Investigation of Intentional Friction in Generative AI-Assisted Task Performance",
+        "fetched": true
+      },
+      {
+        "url": "https://iris.unito.it/bitstream/2318/2104384/1/Exploring%20Users%E2%80%99%20Mental%20Models%20of%20Conversational%20Agents_A%20systematic%20Review.pdf",
+        "title": "Exploring Users' Mental Models of Conversational Agents: A Systematic Review — 10 December 2026",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/list/cs.HC/new",
+        "title": "Human-Computer Interaction  ",
+        "fetched": false
+      },
+      {
+        "url": "https://www.researchsquare.com/article/rs-10325273/v1",
+        "title": "From passive detection to embedded care: a systematic mapping and taxonomy of mental health detection and conversational agents in social media ecosystems | Research Square",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.11660",
+        "title": "https://arxiv.org/abs/2612.11660",
+        "fetched": true
+      },
+      {
+        "url": "https://preprints.jmir.org/preprint/105131",
+        "title": "https://preprints.jmir.org/preprint/105131",
+        "fetched": true
+      }
+    ],
+    "activity": [
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-12-04 before:2026-12-12 user experience design human AI interaction LLM paper arXiv December 2026",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "site:dl.acm.org after:2026-12-04 before:2026-12-12 generative AI UX designers user study interaction design human AI collaboration",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "December 5–11 2026 human computer interaction conversational interfaces large language models user research co-design publisher university preprint December 2026",
+        "url": null
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.09889"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.11559"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.11568"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.11660"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://formative.jmir.org/2026/1/e105131"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.11295"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://formative.jmir.org/2026/1/e105131"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://preprints.jmir.org/preprint/105131"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.15248"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Cognitive Enablers: Toward Interfaces that Empower Users to Notice and Contest Hidden AI Defaults of Their Own Volition",
+      "discoveryUrl": "https://arxiv.org/abs/2612.09889",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.09889",
+        "title": "Cognitive Enablers: Toward Interfaces that Empower Users to Notice and Contest Hidden AI Defaults of Their Own Volition",
+        "published": "2026-12-06T17:14:57Z",
+        "url": "http://arxiv.org/abs/2612.09889v1",
+        "authors": "Steven Molotnikov et al.",
+        "abstract": "LLM assistants routinely resolve what humans leave unspecified, invisibly embedding normative assumptions, framings, and values into fluent responses. Consequently, users with limited time and attention default to accepting outputs with underlying decisions they would have otherwise challenged. Existing interventions combat this overreliance through friction, coercing engagement at the expense of user satisfaction. As an alternative to this tradeoff, we instead focus on lowering the cost of contestation through ``cognitive enablers'': oversight interfaces that empower users to exercise judgment of their own volition. We introduce Priori, an interface that surfaces a model's high-level choices alongside actionable alternatives in a dedicated sidebar. In our study (N=160), participants felt a greater sense of autonomy and agency in how they interacted with the AI, while reporting no additional mental effort and a clear preference for the interface over base chat. These findings suggest meaningful oversight can emerge from accessible agency rather than engineered friction.",
+        "authorCount": 3,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.09889.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations",
+      "discoveryUrl": "https://arxiv.org/abs/2612.11559",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.11559",
+        "title": "AI Usage Limits and Token Anxiety: The Effects of Resource Visibility on Model Selection, Prompting, and Trust in AI Recommendations",
+        "published": "2026-12-07T17:40:39Z",
+        "url": "http://arxiv.org/abs/2612.11559v1",
+        "authors": "Felicia Fang-Yi Tan et al.",
+        "abstract": "AI use is among the fastest-growing categories of technology expenditure, and providers have increasingly imposed token budgets and usage limits on users. How users experience, work around, and want to be informed about limits remains understudied. Through a survey of frequent AI users (N = 953), we show that users manage AI resource constraints reactively (recovering post-disruption) more than proactively. Deriving four design challenges, we built a proof-of-concept chat interface featuring persistent AI resource tracking, message cost estimation, and explainable model recommendations. An experimental evaluation (N = 135) revealed that resource visibility significantly increased token anxiety, model-switching, and exploratory behavior without reducing resource expenditure or changing prompting strategy. While users generally trusted model recommendations, they infrequently adopted them. Together, these results demonstrate that resource visibility does not directly translate to resource manageability. We conclude with implications for resource-visible LLM interfaces and design recommendations to support users under resource constraints.",
+        "authorCount": 3,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.11559.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+      "discoveryUrl": "https://arxiv.org/abs/2612.11568",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.11568",
+        "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+        "published": "2026-12-07T17:49:32Z",
+        "url": "http://arxiv.org/abs/2612.11568v1",
+        "authors": "Yang Liu et al.",
+        "abstract": "AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost. To study this problem, we formulate the User Attention Prediction task and construct a 40,375-turn real-world benchmark, testing whether models can anticipate user focus against the explicit focus in each follow-up reply. This focus falls before the end of the reply in nearly half of all turns, concentrating interaction friction while new post-focus content sees under 1% proactive uptake. Controlled multi-turn experiments further show that limiting per-turn reception degrades task success and can collapse collaboration, whereas front-loading precisely predicted focus without altering reply text cuts dialogue turns and restores completion. Yet current methods struggle to predict user focus accurately. All evaluated LLMs score below 46% in top-1 hit rate on such mid-response turns, where accuracy does not reliably scale with general capability. User profiling, long-term memory, and personal agent frameworks likewise yield limited gains. Supervised fine-tuning captures partial signal, yet introduces position shortcuts and catastrophic forgetting. Together, these findings show that anticipating what matters to users right now remains a key challenge for attention-aligned interactive AI.",
+        "authorCount": 13,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.11568.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [
+        "shortened finding from 41 to 40 words"
+      ],
+      "proposedTags": []
+    },
+    {
+      "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+      "discoveryUrl": "https://arxiv.org/abs/2612.11660",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.11660",
+        "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+        "published": "2026-12-07T18:46:04Z",
+        "url": "http://arxiv.org/abs/2612.11660v1",
+        "authors": "Ningzhi Tang et al.",
+        "abstract": "Developers increasingly customize their AI coding agents by mining past session trajectories to generate rules in agent context files (e.g., AGENTS.md) and skills. While the technical pipeline for this is well explored, the interaction design of deploying such pipelines to users remains under-examined. Based on analysis of 10 deployed systems and contextual interviews with 6 practitioners, we constructed an interaction design space of 6 layers and 16 dimensions. To make the space concrete, relatable, and actionable, we designed a self-grounded runnable probe that automatically generates a website that populates each dimension with interactive examples from users' own local agent session logs, allowing users to compare design choices against their own lived experiences using coding agents. We assessed the design space's descriptive power and the probe's grounding effect through a formative evaluation with 5 practitioners, revealing divergent design rationales and systematic gaps across existing practices.",
+        "authorCount": 5,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.11660.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Rethinking Frictionless Design: A NeuroIS Investigation of Intentional Friction in Generative AI-Assisted Task Performance",
+      "discoveryUrl": "https://arxiv.org/abs/2612.11295",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.11295",
+        "title": "Rethinking Frictionless Design: A NeuroIS Investigation of Intentional Friction in Generative AI-Assisted Task Performance",
+        "published": "2026-12-07T15:24:37Z",
+        "url": "http://arxiv.org/abs/2612.11295v1",
+        "authors": "K. Sollazzo et al.",
+        "abstract": "Generative AI assistants increasingly mediate consequential organisational decisions. Interfaces designed to minimise friction may structurally encourage passive acceptance of AI output over deliberate oversight. Drawing on dual-process theory, desirable difficulties research, and predictive processing, this study examined whether intentional friction, that is, deliberately introduced resistance at a decision-relevant point, sustains cognitive engagement with AI-assisted work without imposing unwarranted cost. Participants (n = 32) completed a utilitarian enterprise task under a manual control condition and one of three AI modalities: a frictionless chatbot, a synthesis-based chatbot, and a distribution-based chatbot. Perceptual, behavioural, pupillometric, and electroencephalographic data were recorded. AI assistance raised confidence and trust but lengthened completion time. Contrary to a friction-quantity account, the two friction-augmented interfaces did not differ from the frictionless chatbot on perceptual or behavioural measures, yet they diverged at the neurophysiological level, producing contrasting spectral and connectivity signatures. The synthesis-based condition combined the most favourable descriptive profile with elevated frontal theta, consistent with friction organised around a bounded, resolvable discrepancy; the distribution-based condition showed global desynchronization and the highest reported workload, consistent with unresolved, distributed demand. The character of friction may determine whether AI interaction design supports or undermines the engaged oversight that accountable human-AI collaboration requires.",
+        "authorCount": 6,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.11295.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Spatial++: Investigations in Embodied Interaction Configurations for Co-Creating with Real-Time Generative AI",
+      "discoveryUrl": "https://arxiv.org/abs/2612.15248",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.15248",
+        "title": "Spatial++: Investigations in Embodied Interaction Configurations for Co-Creating with Real-Time Generative AI",
+        "published": "2026-12-09T16:26:15Z",
+        "url": "http://arxiv.org/abs/2612.15248v1",
+        "authors": "Summer Chao, Dina El-Zanfaly",
+        "abstract": "Recent advances in real-time generative AI enable evolving outputs, yet how embodied and spatial interactions support creative engagement beyond screen-based input remains underexplored. We present a research-through-design investigation of three embodied interaction probes: a tangible probe using colored clay, a sound-based probe using musical instruments, and a probe using hand poses and movements. Through a user study (N = 24), we examined how these configurations shaped sense-making, interaction strategies, perceived agency, and co-creation. Our findings show that embodied action enabled immediate exploration and real-time feedback supported experimentation, but perceived agency depended on legible action-output relationships. Participants described co-creation when they recognized their influence while AI introduced variation; when that influence was obscured, unpredictability was experienced as reduced control. Prior embodied experience shaped which configurations felt intuitive. We contribute design considerations for embodied, real-time human-AI co-creation, centered on legible mappings, recognizable human influence, adjustable generative variation, and diverse forms of embodied expression.",
+        "authorCount": 2,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.15248.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [
+        "re-extracted once after validation failure"
+      ],
+      "proposedTags": []
+    }
+  ]
+}
