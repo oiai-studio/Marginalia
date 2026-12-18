@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "dryRun": false,
+  "completedAt": "2026-12-18T13:35:58.481Z",
+  "search": {
+    "model": "openai/gpt-6.2-astra",
+    "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
+    "text": "I found **one journal article and six new arXiv preprints** relevant to UX design and AI use during **11–17 December 2026 inclusive (UTC)**. For a team building an LLM assistant, I’d start with *Let Me Check* for a concrete interface pattern and *REGENUI-BENCH* for a way to test what happens when a user changes their mind.\n\n### Designing the interaction\n\n| Paper | What it found | Why it matters for UX |\n|---|---|---|\n| [Let Me Check: Reviewing and Revising LLM Constraints After Context Compaction](https://arxiv.org/abs/2612.21553) — Kai Zheng. **14 Dec**, preprint. | After a long chat was condensed, 12 participants could inspect and edit the instructions the assistant had kept. Compared with ordinary chat, they reported less effort and felt better able to keep their requirements intact. Previewing the next answer took extra time. | If your assistant summarises long conversations, let people see what survived, trace it to their original words and correct it. A preview may be worth offering without making it compulsory. |\n| [Interaction modalities in generative fashion design education: a comparative study](https://doi.org/10.1093/iwc/iwag055) — Kevin Fred Mwaita, Richard L Davis, Livia Müller, Antonella De Angeli, Michael Haller and Thiemo Wambsganss. **14 Dec**, *Interacting with Computers*. | Thirty-six apprentices, working in groups of three, tried sketch, text and combined input. They preferred sketch plus text and reported the most control with it, even though experts rated its outputs no better technically than text-only designs. | When choosing an input method for a creative AI tool, measure how well people can steer it, not just the quality of the final artefact. |\n| [How Does It Know Me? Interpreting and Negotiating Longitudinal Personalization](https://arxiv.org/abs/2612.20390) — Zhigang Ni, Season Ji, Weinan Shi and Chun Yu. **13 Dec**, preprint. | In a 12-day deployment of a personalised assistant, people struggled to explain why expected suggestions were missing. In one documented case, accepting a suggestion changed a profile priority without making clear what the person had endorsed. | “This suggestion is useful now” and “remember this as a lasting preference” are different actions. Make that distinction visible when designing feedback controls. |\n| [Less Effort, More Gains: Back-Briefing for Efficient Human-AI Collaboration](https://arxiv.org/abs/2612.18539) — Hongyong Zeng, Ante Wang, Yaoxiang Wang, Yujie Lin, Jingyao Liu, Hongyao Tu, Derek F. Wong, Jinsong Su and Shuangyuan Yang. **11 Dec**, preprint. | The assistant pairs its answer with a short account of task progress. In coding and document-editing evaluations, the authors report better performance with less checking effort than either answering directly or asking questions first. | For long outputs, prototype a short “what I did” note alongside the result. Test whether people can tell what still needs checking without rereading the whole answer. |\n\n### Evaluating the experience\n\n| Paper | What it found | Why it matters for UX |\n|---|---|---|\n| [REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces](https://arxiv.org/abs/2612.18589) — Jinghan Yu, Renlong Cheng, Jiachen Mao, Mengzhou Wu, Dezhi Ran, Zihe Song, Wei Yang and Tao Xie. **11 Dec**, preprint. | On a benchmark where requirements emerge and change, existing interface generators passed **65–93%** of initial stages but only **1–3%** of revision stages. Keeping track of requirements and asking targeted questions helped. | Don’t stop a usability test at the first plausible screen. Give the user a new constraint halfway through and check whether the interface **and** its recommendation change correctly. |\n| [DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents](https://arxiv.org/abs/2612.26760) — Haowen Hu, Liuxin Zhang, Hui Li, Pengzhou Cheng and Zhuosheng Zhang. **16 Dec**, preprint. | The benchmark tests agents that operate an interface while the user gives new instructions. In the systems with a separate conversational front end, only **18–34%** of correctly understood updates were successfully carried out. | Test an agent’s acknowledgement separately from its action. After “Got it, I’ll change that”, can the user see whether the change actually happened? |\n| [Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated](https://arxiv.org/abs/2612.22758) — Zihan Chen, Di Zhu and Lei Nico Zheng. **14 Dec**, preprint. | Across 866,527 chatbot conversations, measures of answer content detected five of seven unannounced model replacements; engagement measures detected none. The logs show what people did, not everything they noticed. | When rolling out a model change, inspect answers to representative user tasks. A stable follow-up rate is not evidence that the experience stayed the same. |\n\n**Coverage and limits.** I searched across HCI, interaction design, prototyping, conversational interfaces and human–AI collaboration, including arXiv and publisher sources. I checked all six preprints against their arXiv **first-submission (v1)** records, not revision or indexing dates. Oxford’s article page blocked direct access, but its [publisher-deposited Crossref record](https://api.crossref.org/works/10.1093/iwc/iwag055) confirmed the online publication date and study details. This is a verified shortlist, not an exhaustive review.",
+    "window": {
+      "start": "2026-12-11T00:00:00.000Z",
+      "end": "2026-12-18T00:00:00.000Z"
+    },
+    "completedAt": "2026-12-18T13:34:55.311Z",
+    "elapsedMs": 34900,
+    "usage": {
+      "inputTokens": 48632,
+      "inputTokenDetails": {
+        "noCacheTokens": 673,
+        "cacheReadTokens": 19203,
+        "cacheWriteTokens": 28756
+      },
+      "outputTokens": 1774,
+      "outputTokenDetails": {
+        "textTokens": 1774,
+        "reasoningTokens": 0
+      },
+      "totalTokens": 50406,
+      "raw": {
+        "input_tokens": 28759,
+        "input_tokens_details": {
+          "cache_write_tokens": 11155,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11155
+          },
+          "cached_tokens": 17601
+        },
+        "output_tokens": 1245,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 30004
+      }
+    },
+    "finishReason": "stop",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.18589",
+        "title": "REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.22758",
+        "title": "Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26760",
+        "title": "[2612.26760] DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.20390",
+        "title": "How Does It Know Me? Interpreting and Negotiating Longitudinal Personalization",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.23694",
+        "title": "What's Lost in Leaderboards? Use-Case-Specific Criteria for Preference-Based LLM Leaderboards",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3857929",
+        "title": "Same Prompt, Different Support: Comparing Model and Prompt Effects in Mental Well-Being Contexts | Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
+        "fetched": false
+      },
+      {
+        "url": "https://academic.oup.com/iwc/advance-article/doi/10.1093/iwc/iwag055/9238664?searchresult=1",
+        "title": "Interaction modalities in generative fashion design education: a comparative study | Interacting with Computers | Oxford Academic",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.18539",
+        "title": "Less Effort, More Gains: Back-Briefing for Efficient Human-AI Collaboration",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.27088",
+        "title": "[2612.27088] Exploring Natural Language Interfaces for Storage Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26618",
+        "title": "[2612.26618] Multimodal Learning Analytics in Open-Ended Learning Environments",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2612.18618",
+        "title": "AI-Augmented Human Collaboration: A Field Experiment in Meeting Intentionality",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26126",
+        "title": "A person-centred approach to human-agent collaboration: User heterogeneity and the role of partner identity",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.20786",
+        "title": "Whatever We Are: Queering Human-AI Relationships",
+        "fetched": false
+      },
+      {
+        "url": "https://readsearch.ai/paper/arxiv/2612.26219v1",
+        "title": "LLMCon: External Game Augmentation That Reshapes How Games…",
+        "fetched": false
+      },
+      {
+        "url": "https://readsearch.ai/paper/arxiv/2612.21553v1",
+        "title": "Let Me Check: Reviewing and Revising LLM Constraints After…",
+        "fetched": false
+      },
+      {
+        "url": "https://readsearch.ai/paper/arxiv/2612.27567v1",
+        "title": "Embedding Human Spatial Experience in Architectural Design…",
+        "fetched": false
+      },
+      {
+        "url": "https://www.mdpi.com/2673-2688/7/12/508",
+        "title": "From Co-Creation to Co-Agency: Adaptive Agency Allocation in Human–Agentic AI Collaboration for Product Design",
+        "fetched": false
+      },
+      {
+        "url": "https://www.idomkt.com/es/insights/advanced-ux-diseno-ux-con-inteligencia-artificial",
+        "title": "Diseño UX con inteligencia artificial: delegar y verificar",
+        "fetched": false
+      },
+      {
+        "url": "https://link.springer.com/chapter/10.1007/978-3-032-26717-7_4",
+        "title": "Left, Right, Down, or Round: Exploring the Design of Patterns in Chatbot Interfaces and How Users Like Them | Springer Nature Link",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3816046.3816229",
+        "title": "Same, Same But Different? A Cross-Domain Analysis of Chatbot User Interfaces | Proceedings of the 8th ACM Conference on Conversational User Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2639667",
+        "title": "From Inquiry to Interaction: Evaluating Interaction Styles of AI-Based Conversational Agents: International Journal of Human–Computer Interaction: Vol 0, No 0 - Get Access",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3663547.3759749",
+        "title": "Call, Text, or Face-to-Face? Evaluating GenAI Chatbot Interface Preferences of Older Adults | Proceedings of the 27th International ACM SIGACCESS Conference on Computers and Accessibility",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3719160.3736631",
+        "title": "User Preferences in Conversational AI for Healthcare: Insights from an Interview Study | Proceedings of the 7th ACM Conference on Conversational User Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790441",
+        "title": "DuetUI: A Bidirectional Context Loop for Human-Agent Co-Generation of Task-Oriented Interfaces | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3706598.3713456",
+        "title": "Exploring the Impact of Avatar Representations in AI Chatbot Tutors on Learning Experiences | Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://link.springer.com/chapter/10.1007/978-3-032-12385-5_20",
+        "title": "A Study on Chatbot UI Design Processes Utilizing Generative AI: Integrating ChatGPT and MidJourney | Springer Nature Link",
+        "fetched": false
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2024.2400379",
+        "title": "User Preferences on a Generative AI User Interface Through a Choice Experiment: International Journal of Human–Computer Interaction: Vol 41 , No 12  - Get Access",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3706598.3713456",
+        "title": "Exploring the Impact of Avatar Representations in AI Chatbot Tutors on Learning Experiences | Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2612.23474v1",
+        "title": "LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.23233",
+        "title": "Resonating with Machinelike Bodies: The Human-Robot Experience (HRX) Theatre Methodology for Embodied, More-than-Human Prototyping",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2509.16779",
+        "title": "Improving User Interface Generation Models from Designer Feedback",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2611.32321v1",
+        "title": "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2509.10652",
+        "title": "Vibe Coding in Product Teams: Reconfiguring AI-Assisted Workflows, Prototyping, and Collaboration",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2608.12605",
+        "title": "Surprise2Refine: Axis-Centered Exploration-To-Refinement for Agent-Assisted Creative Scaffolding",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2608.04293",
+        "title": "LEGOUI: Designing with UI-DSL Bricks to Balance Transparency and Controllability",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2605.15124",
+        "title": "Usable but Conventional: An Empirical Study on the UX of AI-Generated Interface Prototypes",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2609.21285v1",
+        "title": "GUIDE: Designer-in-the-loop Authoring of Conformant Generative User Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/html/2510.04452v3",
+        "title": "Understanding User Experiences of Computer Use Agents: Design Space and Opportunities for Building Agent UX Prototypes",
+        "fetched": false
+      },
+      {
+        "url": "https://academic.oup.com/iwc/advance-article/doi/10.1093/iwc/iwag055/9238664",
+        "title": "https://academic.oup.com/iwc/advance-article/doi/10.1093/iwc/iwag055/9238664",
+        "fetched": false
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1093/iwc/iwag055",
+        "title": "https://api.crossref.org/works/10.1093/iwc/iwag055",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.21553",
+        "title": "https://arxiv.org/abs/2612.21553",
+        "fetched": true
+      }
+    ],
+    "activity": [
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-12-10 before:2026-12-18 (arXiv OR ACM) \"user experience\" (\"generative AI\" OR LLM) interaction design research",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "December 11–17 2026 HCI human AI collaboration co-design interfaces end-user control LLM cs.HC UX designers arXiv December 2026",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-12-10 before:2026-12-18 (site:dl.acm.org OR site:link.springer.com OR site:tandfonline.com) user study AI chatbot interface design human-computer interaction",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-12-10 before:2026-12-18 site:arxiv.org designers prototyping usability testing generative AI user interface design workflows LLM",
+        "url": null
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.18589"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.22758"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.20390"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.18539"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://academic.oup.com/iwc/advance-article/doi/10.1093/iwc/iwag055/9238664"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://api.crossref.org/works/10.1093/iwc/iwag055"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.21553"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.26760"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Let Me Check: Reviewing and Revising LLM Constraints After Context Compaction",
+      "discoveryUrl": "https://arxiv.org/abs/2612.21553",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.21553",
+        "title": "Let Me Check: Reviewing and Revising LLM Constraints After Context Compaction",
+        "published": "2026-12-14T06:09:08Z",
+        "url": "http://arxiv.org/abs/2612.21553v1",
+        "authors": "Kai Zheng",
+        "abstract": "Context compaction can disrupt constraints that users expect to persist across a task. Users need a way to review and revise the instructions retained for subsequent answers. We present an interface that exposes retained constraints as editable entries, links them to users' original messages, and offers optional answer previews to inform revision. A within-participant study with 12 participants compared ordinary chat, constraint review and editing, and review and editing with previews during paper-sharing tasks, using the same retention backend. Mean self-reported constraint-maintenance ratings were higher and workload ratings lower with review and editing; the preview condition showed further favorable descriptive differences alongside longer post-compaction task times. Together, ratings and revision cases support making retained constraints accessible and connecting their revision to concrete answers.",
+        "authorCount": 1,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.21553.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Interaction modalities in generative fashion design education: a comparative study",
+      "discoveryUrl": "https://doi.org/10.1093/iwc/iwag055",
+      "candidate": {
+        "source": "crossref",
+        "doi": "10.1093/iwc/iwag055",
+        "title": "Interaction modalities in generative fashion design education: a comparative study",
+        "published": "2026-12-14",
+        "url": "https://doi.org/10.1093/iwc/iwag055",
+        "authors": "Kevin Fred Mwaita et al.",
+        "abstract": "Abstract Fashion design apprentices work through sketching, but generative artificial intelligence tools rely on text prompts, forcing them to translate visual ideas into words. Prior work has studied sketch-based and prompt-based input modalities, but systematic comparison of input modalities within a unified system remains understudied. We present a within-group evaluation with 36 fashion design apprentices in 12 groups of three, each sharing a single iPad, across sketch, prompt, and multimodal conditions, investigating their effects on interaction behaviour, perceived usefulness, user satisfaction, creativity support, design space exploration, and design outcomes. We analysed group-level interaction logs (N = 12 groups), individual-level questionnaires (N = 36), and qualitative feedback from participants, alongside expert-based evaluations. Our results reveal that although multimodal and prompt conditions achieved higher expert-rated technical quality than the sketch condition, participants preferred the multimodal condition. Regarding interaction behaviour, group-level logs showed that groups in the multimodal condition invested more manual effort per AI generation cycle, whereas groups in the prompt condition made frequent short text adjustments to iterate towards their goal. The multimodal condition scored significantly higher than sketch on perceived usefulness, user satisfaction, and design space exploration (p <.05); a significant overall effect on creativity support was also observed, but was on par with the prompt condition. In the direct preference and focus-group responses, participants reported the most control with the multimodal condition, but experts rated the multimodal designs equal in technical quality to the prompt designs. We contribute a comparison of these input modalities and design recommendations for supporting fashion design apprentices.",
+        "authorCount": 6,
+        "venue": "Interacting with Computers",
+        "venueType": "peer-reviewed"
+      },
+      "status": "failed",
+      "reason": "full text fetch failed: 403"
+    },
+    {
+      "title": "How Does It Know Me? Interpreting and Negotiating Longitudinal Personalization",
+      "discoveryUrl": "https://arxiv.org/abs/2612.20390",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.20390",
+        "title": "How Does It Know Me? Interpreting and Negotiating Longitudinal Personalization",
+        "published": "2026-12-13T03:38:04Z",
+        "url": "http://arxiv.org/abs/2612.20390v1",
+        "authors": "Zhigang Ni et al.",
+        "abstract": "Longitudinal assistants accumulate context and representations of their users, yet people may struggle to understand why an expected result does not appear or how to reshape an interpretation. We examine these experiences through a twelve-day deployment of Octopus, which uses everyday recordings and goals elicited through profile-building dialogue to generate short personalized suggestion cards. Twelve exit interviews and targeted record checks show three difficulties. Participants struggled to explain absent results and decide what to try next. They recognized concerns in representations while contesting scope, emphasis, or rationale. In one retained case, accepting a card changed a profile priority without specifying what was endorsed. Participants also found value in recording review and dialogue before a card appeared. We argue that longitudinal personalization becomes an interaction object in its own right: people negotiate how the system interprets them and how it interprets their responses.",
+        "authorCount": 4,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.20390.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Less Effort, More Gains: Back-Briefing for Efficient Human-AI Collaboration",
+      "discoveryUrl": "https://arxiv.org/abs/2612.18539",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.18539",
+        "title": "Less Effort, More Gains: Back-Briefing for Efficient Human-AI Collaboration",
+        "published": "2026-12-11T14:04:56Z",
+        "url": "http://arxiv.org/abs/2612.18539v1",
+        "authors": "Hongyong Zeng et al.",
+        "abstract": "With the development of LLMs, human-AI collaboration has become ubiquitous, now predominantly occurring through text-based chat interfaces. However, because AI interaction dynamics differ fundamentally from human communication, optimal collaboration paradigms remain under-explored. This paper examines two dominant paradigms, direct answering and proactive questioning, revealing that both introduce distinct interaction inefficiencies. Users are frequently forced to either meticulously verify task completion states or navigate unhelpful conversational turns. To bridge this gap, we introduce Back-Briefing, a paradigm that delivers answers alongside a concise task brief. This brief allows users to instantly gauge progress toward task completion, bypassing exhaustive reading and redundant questioning. To automate evaluation, we develop a decision-aware user simulation framework that mirrors human information processing: skimming the brief before deciding whether to read the full response. We use this simulator to construct interaction trajectories and verify efficiency, subsequently optimizing the underlying model via Rejection Fine-Tuning (RFT) and Direct Preference Optimization (DPO). Evaluating on two typical collaborative tasks, coding and document editing, we show that Back-Briefing simultaneously maximizes task performance and minimizes user effort. Finally, a comprehensive human study confirms its substantial utility for real users.",
+        "authorCount": 9,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.18539.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces",
+      "discoveryUrl": "https://arxiv.org/abs/2612.18589",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.18589",
+        "title": "REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces",
+        "published": "2026-12-11T14:36:01Z",
+        "url": "http://arxiv.org/abs/2612.18589v1",
+        "authors": "Jinghan Yu et al.",
+        "abstract": "Generative user interface (GenUI) agents build task-specific interfaces and often produce a reasonable first page, but real decisions rarely arrive fully specified: hard constraints remain hidden until elicited, and requirements are revised mid-task. Existing benchmarks cover text-only dialogues or fully specified interface generation, but do not evaluate eliciting hidden constraints and recovering from revisions through an interface. We introduce ReGenUI-Bench, an interactive benchmark of 50 counterfactual stable/reversal task pairs that tests whether GenUI agents keep decisions correct as specifications evolve. Each episode spans initialization (P0), elicitation (P1) of hidden user constraints, and revision (P2) that preserves or invalidates the earlier choice. Across 2,900 episodes, existing GenUI methods show a Phase-0 illusion, passing 65-93% of P0 but only 1-3% of P2. These methods fail mainly because they keep no persistent task state and rarely ask about hidden constraints, and their scores further mix pipeline failures with model ability. To separate the two, we pair the benchmark with PANELS, a training-free reference agent with explicit task state and grounded clarification questions. On the same backbones, PANELS passes far more revisions, showing that current models can partly elicit and revise with a stateful, elicitation-aware pipeline. Across six LLM families, models still fail most revisions (18-43% pass P2), mostly by missing the constraint that matters. Without an interface, the same models ask about hidden constraints and complete far more plans. GenUI agents therefore struggle with eliciting constraints and revising plans, not with building the interface. Evaluating GenUI agents requires testing elicitation, revision, and interface consistency together. Project page: https://jinghan-yu.github.io/ReGenUI-Bench/",
+        "authorCount": 8,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.18589.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+      "discoveryUrl": "https://arxiv.org/abs/2612.26760",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.26760",
+        "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+        "published": "2026-12-16T15:16:06Z",
+        "url": "http://arxiv.org/abs/2612.26760v1",
+        "authors": "Haowen Hu et al.",
+        "abstract": "Despite advances in visual grounding and multi-step task execution, GUI agents are commonly evaluated under pre-specified task requirements that remain fixed throughout execution. In practice, user intent and interface states continue to evolve during execution, requiring bidirectional interaction in which new user feedback guides subsequent actions and GUI observations inform clarification or intervention. We introduce DuplexGUI, a benchmark for full-duplex GUI interaction, where bidirectional communication proceeds concurrently with task execution. DuplexGUI evaluates responsiveness, proactivity, and task coordination across web, mobile, and desktop environments through five tasks. It comprises 2,831 fixed interaction instances, supplemented by model-specific coordination episodes. The benchmark separates interaction decisions from execution outcomes, assesses the need for intervention in paired contexts, and checks whether agents preserve task requirements and progress when adapting or switching tasks. We evaluate eight systems spanning framework-based, collaborative, and native-duplex configurations. Results reveal a substantial gap between understanding user input and acting on it. Among updates correctly understood by collaborative frontends, only 18.18-34.48% are successfully executed. Paired evaluations expose both missed interventions and redundant questions, while coordination episodes reveal failures to follow priorities and complete resumed work. These findings highlight the need to evaluate how communication shapes ongoing execution and identify state-grounded intervention, effective task redirection, and context retention as key challenges for full-duplex GUI agents.",
+        "authorCount": 5,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.26760.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated",
+      "discoveryUrl": "https://arxiv.org/abs/2612.22758",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.22758",
+        "title": "Would You Notice? How Users Respond When a Large Language Model Assistant Is Silently Updated",
+        "published": "2026-12-14T17:32:56Z",
+        "url": "http://arxiv.org/abs/2612.22758v1",
+        "authors": "Zihan Chen et al.",
+        "abstract": "Providers of AI assistants routinely replace the model behind an assistant's name without telling its users. Research on AI use, grounded in instance-based learning, holds that people learn a system from experience and adapt their use. We observe what users of a free chatbot service built on large language models did at seven unannounced replacements and two announced ones, dated by the service's public code history and observed in its public conversation logs (866,527 conversations, April 2023 to September 2024). The answers changed every time: a text classifier separates replies written before and after a replacement with an AUC of 0.70 to 0.88, against 0.57 at dates without one, while users' requests alone do not separate the two weeks. At single replacements, \"As an AI language model\" openings fell from 5.0% to 0.8% of first replies, and coding requests answered with code free of placeholders rose from 35.0% to 42.9%. Use did not follow. Across the five replacements of the GPT-4 model the share of conversations with a follow-up changed by +0.2 points, with the effect placed between -1.0 and +2.9 points, and experienced and first-time visitors responded alike. Visitors who had met the old model's gaps in code kept asking for complete code, and a search for remarks that the assistant had changed finds 11. Use did follow single answers: conversations that begin with a declining reply are 10.7 points less likely to continue. Use registered the answer at hand, not the model behind it: no visitor had enough conversations to tell the versions apart, and experience with the old model carried over in no way the logs can show. Measures of the answers flag 5 of the 7 silent replacements at a 5% false-alarm budget; measures of engagement flag none.",
+        "authorCount": 3,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.22758.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "editionId": "2026-12-18",
+  "papers": {
+    "2026-2612.21553.md": {
+      "snapshotSha256": "0f82fef3f3acf4218685c9ca2b9e4ef5c589cbfa7430010f237877eab40b3de1",
+      "fullTextSha256": "76906f6a451390ac1a14a24974871245b8b124f382c55ccd1a0eadb5b5ef5a9b",
+      "sourceUrl": "http://arxiv.org/abs/2612.21553v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:02.050Z",
+      "overview": "When an AI assistant summarises a conversation, how can users check which instructions it has kept and whether they still mean what the user intended? The study compared ordinary chat with an editable list of instructions linked to the original messages, both with and without answer previews. A preview lets users check how the assistant applies an instruction rather than judge its wording alone, but it adds a step before they resume their task."
+    },
+    "2026-2612.20390.md": {
+      "snapshotSha256": "54825f4cb5bd5ba1f450c0f78682c8c2ab02b16bdf5ae609c6fbf4ca8969777b",
+      "fullTextSha256": "fd8403f24e3ccbb72b3a000a656fa9f227e40c9f1d64f21eb167b9a3368e9c6e",
+      "sourceUrl": "http://arxiv.org/abs/2612.20390v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:06.548Z",
+      "overview": "How do people make sense of the profile an AI assistant builds over time, and how can they challenge assumptions they can only partly see? In a 12-day study, Octopus used conversations about personal goals to build profiles, then paired those profiles with recordings from participants' days to suggest next steps. In exit interviews, the researchers asked participants how they understood the assistant's behaviour and what they wanted to change."
+    },
+    "2026-2612.18539.md": {
+      "snapshotSha256": "5af09eddea5daec253cf51ff832d17af53b7af2fe9a3da5025c1285425310fb3",
+      "fullTextSha256": "068643efef9c5953bad17233d59e9bad5bc0bfb40fa2498edf4d2829a6178342",
+      "sourceUrl": "http://arxiv.org/abs/2612.18539v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:11.730Z",
+      "overview": "How should an AI assistant respond when a request leaves some requirements unstated? Asking questions first can make users clarify details that do not matter, while answering immediately can leave them searching a long reply for mistaken assumptions. In coding and document editing tasks, the authors tested back-briefing: users first see a short account of the work, its assumptions and possible next steps, then decide whether to accept it, request changes or inspect the full answer."
+    },
+    "2026-2612.18589.md": {
+      "snapshotSha256": "7901b7a9c452cd03c126789f0d269d89bf5f39169e6ba33d2d3ebf88e5ca7932",
+      "fullTextSha256": "7a673a6478007d10861773844641df90805b6925f4ffc89afa33e3f75efd4281",
+      "sourceUrl": "http://arxiv.org/abs/2612.18589v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:17.309Z",
+      "overview": "Can an AI that generates a planning interface uncover needs the user hasn't mentioned and adapt the plan without undoing choices that still fit? The authors built ReGenUI-Bench around paired tasks in which a simulated user reveals a requirement only if asked, then gives an update that rules out an earlier choice in one version but not the other. The benchmark checks both the revised plan and what the user sees on screen."
+    },
+    "2026-2612.26760.md": {
+      "snapshotSha256": "f9f80f44201126e3b9a5f58c84e0863ca42b8067dc4e1b12ba47da2e8f3f4d6e",
+      "fullTextSha256": "95da2122a9274d5fa3dad742c9b086d1bcc7affc142e98da2f623b5e056543d2",
+      "sourceUrl": "http://arxiv.org/abs/2612.26760v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:24.643Z",
+      "overview": "Can a user redirect an AI agent while it works in an app without losing the parts of the original request that still apply? The authors built DuplexGUI to test what agents say and do when instructions or priorities change during web, mobile and desktop tasks. Paired scenarios also test when to interrupt: an agent should ask who to invite if the request leaves that unclear, but proceed if it names the recipients."
+    },
+    "2026-2612.22758.md": {
+      "snapshotSha256": "6a92834ca5b00a7935dc6dd8265bc1e015a0f5e0f5401b474bd2daa82c94d910",
+      "fullTextSha256": "4a62e7ce2cdbb2e8732bcca2365ed73257223ae1bb7ee430580fc45a0122e50e",
+      "sourceUrl": "http://arxiv.org/abs/2612.22758v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2026-12-18T13:36:29.675Z",
+      "overview": "Do people change how they use a chatbot when a different model starts answering but the chat page looks the same? The researchers examined conversation logs from a free service before and after seven silent updates, using weeks without updates as a baseline. They looked for changes in follow-ups and return visits, and checked whether people who had received incomplete code still felt the need to ask explicitly for the whole thing."
+    }
+  }
+}
