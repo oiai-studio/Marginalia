@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "editionId": "2027-01-01",
+  "papers": {
+    "2026-2612.44473.md": {
+      "snapshotSha256": "64ee8fa8c3027b403e0f6be90e79da34f5b12f7b729f201fe5fe4e4573f9cd59",
+      "fullTextSha256": "c2107561e712b00ff68688fd8bee7a51f915232300018762ddce9e8f4395b2eb",
+      "sourceUrl": "http://arxiv.org/abs/2612.44473v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:33:48.686Z",
+      "overview": "When should an AI assistant recommend an option, and when should it help people weigh the options without steering them towards one? The researchers tested four reply styles, varying whether the assistant expressed uncertainty and whether it named a preferred option. Each participant read one reply and justified a choice in one of four scenarios that differed in what was at stake and whether there was a single best answer."
+    },
+    "2026-2612.42116.md": {
+      "snapshotSha256": "9b4a950bef79f12187d8856473a5807be8d5b8e3e5e98e3124d2f9316cbfb921",
+      "fullTextSha256": "cceb64d2c656ade4c5701d4026c1e5a40a5601e60e4d17795c9843ed5b9bd66b",
+      "sourceUrl": "http://arxiv.org/abs/2612.42116v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:33:56.218Z",
+      "overview": "How can an AI writing tool help students spot weaknesses in an argument while leaving them to decide what to change and how to express it? The authors built Revisage Analytics, which maps an essay's claims and supporting evidence, using colour to show how well each part works. They compared two versions: selecting a weak point either revealed a suggested rewrite straight away or offered a hint and left the rewrite optional."
+    },
+    "2026-2612.46433.md": {
+      "snapshotSha256": "48adb4fccb96d01ebfa8d2628678ac56cb2f3b3431c9061fc75d49780419f540",
+      "fullTextSha256": "39c2916545f7bab28776f0153e608085a0f05122e8ae7ae0a00f1367e6be41f5",
+      "sourceUrl": "http://arxiv.org/abs/2612.46433v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:34:01.463Z",
+      "overview": "Where do people draw the line between an AI assistant that supports them and one that simply echoes their views? The researchers used storyboards contrasting seven forms of sycophancy with neutral replies to explore what regular users noticed and preferred. In a second workshop, participants drafted an app description and a message about a workplace disagreement with two chatbots, one more inclined to agree than the other, then sketched features they wanted."
+    },
+    "2026-2612.50896.md": {
+      "snapshotSha256": "62171c5d58620315fb2319365f2d511d9612eb01311d338fe063e51a2c1cfe78",
+      "fullTextSha256": "54ab847dc5452a9fcd25414e8ef85f84a6b268eff973bda17e5dee54124bea2a",
+      "sourceUrl": "http://arxiv.org/abs/2612.50896v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:34:06.534Z",
+      "overview": "How can authors steer an interactive story while leaving room for a player and a language model to take it in unexpected directions? In Dramamancer, authors describe characters and set rules for moving between scenes, while the model narrates in response to what players type. The researchers examined eight months of public use alongside a study in which seven authors made games, tested each other's work and discussed how play compared with their intentions."
+    },
+    "2026-2612.47068.md": {
+      "snapshotSha256": "8238d4dc782a57985e05216dde0d822ff04a706e35766177e9eb2b063f073de5",
+      "fullTextSha256": "7bbb5074e3d006cc9bc63577e2a1eb32ccda2fd63b5fb7909af76be422896af2",
+      "sourceUrl": "http://arxiv.org/abs/2612.47068v2",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:34:09.847Z",
+      "overview": "How can onboarding help people recognise when their own question steers an AI search answer towards one side of a debate? The authors propose a short exercise in which users research a contested topic and judge how complete each answer seems. The challenge is to let people encounter a one-sided answer through a question they would genuinely ask, even though an unscripted search may produce a balanced response."
+    },
+    "2026-2612.47427.md": {
+      "snapshotSha256": "7af9aa5b7bf6534c7fc250a8180fb8cc00ec2b9517f50fe57320ead6f7704bb0",
+      "fullTextSha256": "234e53987c694eddd13c4dfc9eef2000c853084a2a9034a86db51efb083781d9",
+      "sourceUrl": "http://arxiv.org/abs/2612.47427v1",
+      "model": "openai/gpt-6.2-astra",
+      "createdAt": "2027-01-01T15:34:14.195Z",
+      "overview": "When children design with adults and AI writes the code, how much say do children have over how a prototype looks and behaves? In four workshops, children aged 6 to 11 and adult design partners used Gemini Canvas to turn sketches and descriptions into interactive prototypes, including two-player games. The researchers observed how the groups worked together and later asked children who they thought had made what was on screen."
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "dryRun": false,
+  "completedAt": "2027-01-01T15:33:42.808Z",
+  "search": {
+    "model": "openai/gpt-6.2-astra",
+    "prompt": "Search for academic papers published in the last week that combine UX design and AI or LLM use.",
+    "text": "I found **nine papers on UX design and AI use for 25–31 December 2026 (UTC)**: two journal articles and seven first arXiv submissions. If you’re designing an AI assistant, start with **Contextual Design Friction** for evidence on when *not* to give an immediate answer. If your team is adopting AI prototyping tools, start with **Who Gets to Decide?** for what happens at design review.\n\n### Designing AI interactions\n\n1. **[Contextual Design Friction to Foster Mindful Interaction in Human-AI Collaboration](https://arxiv.org/abs/2612.44473)** — Junti Zhang, Yugin Tan, Renwen Zhang, Yitian Yang and Yi-Chieh Lee. *28 December 2026 · arXiv preprint.*  \n   An experiment across four task contexts found that expressing uncertainty encouraged critical thinking when the stakes were high, but offered little benefit when they were low. Holding back an answer supported more varied solutions on creative tasks but reduced accuracy on less creative ones. **Design implication:** test friction against the task it is meant to improve; don’t make every user pause by default.\n\n2. **[What to Revise, How Much Help? Effectiveness-Aware Argument Diagram and Progressive AI Feedback for Agency, Calibrated Reliance, Authorship, and Voice](https://arxiv.org/abs/2612.42116)** — Natasha Atmadja, Erick Purwanto, Yihui Li, J. Elliot Casal and Detong Xia. *25 December 2026 · arXiv preprint.*  \n   In a randomised comparison, writers could either get immediate feedback or ask for help in stages: locate a problem, request a hint, then see a suggested revision. Many stopped before requesting a correction, and the staged group reported a stronger sense of authorship. This is a concrete alternative to making “rewrite for me” the default action in an AI editor.\n\n3. **[From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy](https://arxiv.org/abs/2612.46433)** — Yuchen Wu, Yumeng Wang, Yi Evie Zhang and Ge Wang. *29 December 2026 · arXiv preprint; accepted to CHI 2027.*  \n   In interviews, hands-on sessions and co-design with 14 active LLM users, participants drew different lines between welcome agreement and unhelpful flattery depending on the situation. For conversational UX research, that suggests testing the same response in different contexts rather than treating agreement as a single tone preference.\n\n4. **[Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer](https://arxiv.org/abs/2612.50896)** — Shm Garanganao Almeda, Tiffany Wang, Nicholas Jennings, Hongwei Zhou, Yuqian Sun, Melissa Roemmele, Isabel Li, John Joon Young Chung, Yi Wang and Max Kreminski. *31 December 2026 · arXiv preprint; forthcoming at CHI 2027.*  \n   An eight-month deployment of an interactive storytelling platform showed how authors dealt with an LLM taking a scene somewhere unexpected. They used fixed rules where an outcome mattered and gave the model freedom elsewhere. It’s a useful case for teams deciding which parts of an agent’s behaviour designers must be able to guarantee.\n\n5. **[Toward Calibrating Mental Models of LLM-Infused Search through Onboarding](https://arxiv.org/abs/2612.47068)** — Oliver Huang, Majeed Kazemitabaar and April Wang. *29 December 2026 · first arXiv submission; revised 30 December.*  \n   The authors propose letting people experience how rewording a question changes which views an AI search answer covers. For a search team, that’s an onboarding concept to prototype in place of a generic warning about bias. This is a **proposal**, not evidence that the onboarding works.\n\n6. **[Relational Framing Shapes the Effects of AI-Initiated Input on Decision Confidence and Trust in AI](https://doi.org/10.1080/10447318.2026.2778934)** — Ruichen Niu, Xingyu Wang, Wei Wu, Qiang Li and Yudong Fang. *29 December 2026 · journal article, published online.*  \n   The paper examines how users’ understanding of their relationship with an AI affects their response when it offers input unprompted. It is relevant to teams designing proactive suggestions. I verified the publication details from the publisher’s [Crossref record](https://api.crossref.org/works/10.1080/10447318.2026.2778934), but not the full text, so I would not infer which framing worked best.\n\n### Using AI in UX practice\n\n7. **[Who Gets to Decide? Generative AI and Occupational Jurisdiction in UX Practice](https://arxiv.org/abs/2612.48682)** — Prakash Chandra Shukla, Diva Smriti, Srishti Shekhar Agrawal, Ali Baigelenov, Phuong Bui and Paul C Parsons. *30 December 2026 · arXiv preprint; accepted to CHI 2027.*  \n   An analysis of 138 r/UXDesign threads found an important distinction: some AI-generated prototypes opened a discussion, while others arrived at review as effectively settled decisions. For teams adopting these tools, the useful evaluation question is not just “Did UX sign off?” but “Could UX still change the underlying proposal, and how much work did that take?”\n\n8. **[Human-machine collaboration in AI-assisted interface design and comparison of design tools](https://dergipark.org.tr/en/pub/asdt/article/2027203)** — Semiha Elifsu Okumuş and Alper Raif İpek. *26 December 2026 · journal article in Turkish; English title and abstract available.*  \n   The authors compare the documented capabilities of Figma AI/Figma Make, Uizard, Relume and Google Stitch, including what each generates and what the designer can change afterwards. Useful for shortlisting tools on **editability and control**; it is a documentation review, not a usability test or a timed productivity comparison.\n\n9. **[“I Can Make Anything”: How Vibe Coding Shapes Co-Design Dynamics with Children](https://arxiv.org/abs/2612.47427)** — Daeun Hwang, Michele Newman, Zhiyu (Alex) Zhang, Jingyuan (Catherine) Fu, Jin Ha Lee and Jason Yip. *29 December 2026 · arXiv preprint; forthcoming at CHI 2027.*  \n   Across five co-design sessions, children aged 6–11 could direct prototypes in their own words. The obstacle shifted from needing an adult to build an idea to getting the AI to interpret it as intended. For participatory design workshops, the practical lesson is to plan time for participants to identify and correct mismatches, not just generate a first prototype.\n\n**Coverage and limits:** I searched across HCI, UX practice, interaction design, co-design and human–AI collaboration, including arXiv, ACM and journal results. Dates above are journal publication dates or arXiv **v1** dates, not search-index or conference dates. The Taylor & Francis page blocked access, so coverage of that article is incomplete. This is a verified shortlist, not an exhaustive bibliography.",
+    "window": {
+      "start": "2026-12-25T00:00:00.000Z",
+      "end": "2027-01-01T00:00:00.000Z"
+    },
+    "completedAt": "2027-01-01T15:32:07.333Z",
+    "elapsedMs": 33894,
+    "usage": {
+      "inputTokens": 87166,
+      "inputTokenDetails": {
+        "noCacheTokens": 676,
+        "cacheReadTokens": 51503,
+        "cacheWriteTokens": 34987
+      },
+      "outputTokens": 2091,
+      "outputTokenDetails": {
+        "textTokens": 2091,
+        "reasoningTokens": 0
+      },
+      "totalTokens": 89257,
+      "raw": {
+        "input_tokens": 34990,
+        "input_tokens_details": {
+          "cache_write_tokens": 3961,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3961
+          },
+          "cached_tokens": 31026
+        },
+        "output_tokens": 1563,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 36553
+      }
+    },
+    "finishReason": "stop",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.46433",
+        "title": "[2612.46433] From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.50896",
+        "title": "[2612.50896] Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.47427",
+        "title": "\"I Can Make Anything\": How Vibe Coding Shapes Co-Design Dynamics with Children",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.44473",
+        "title": "Contextual Design Friction to Foster Mindful Interaction in Human-AI Collaboration",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.48682",
+        "title": "Who Gets to Decide? Generative AI and Occupational Jurisdiction in UX Practice",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.48365",
+        "title": "InterChartQA: Benchmarking Multimodal Large Language Models for Interaction-Driven Chart Analysis",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.42116",
+        "title": "What to Revise, How Much Help? Effectiveness-Aware Argument Diagram and Progressive AI Feedback for Agency, Calibrated Reliance, Authorship, and Voice",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.18589",
+        "title": "REGENUI-BENCH: Evaluating Elicitation and Revision in Generative Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.44426",
+        "title": "Human, AI, or Both? Visual Vocabulary and Mental Models of Content Origin",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.47068",
+        "title": "Toward Calibrating Mental Models of LLM-Infused Search through Onboarding",
+        "fetched": false
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S1071581926002764?dgcid=rss_sd_all",
+        "title": "Beyond the object: A design space of everyday-object interface driven by user intentions and object attributes in MR - ScienceDirect",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3860661.3860700",
+        "title": "LLM-Based Agents for Human-AI Interaction Design: A Review and Empirical Mapping from Generative Personas to Simulated Users | Proceedings of the 2026 International Conference on Artificial Intelligence and Design",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3791185",
+        "title": "Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791216",
+        "title": "CoNode: Visualizing Workflows for Knowledge Reuse and Recombination in Team–AI Collaborative Design | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3811427.3811449",
+        "title": "Reflection-in-the-Loop: An AI-Augmented Visual Environment for Early-Stage Interface Design | Proceedings of the 2026 International Conference on Advanced Visual Interfaces",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791329",
+        "title": "Decoupling of Usefulness and Novelty: Evaluating the Impact of Generative AI on Design Outputs and Novice Designers' Creative Thinking | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3791567",
+        "title": "Improving User Interface Generation Models from Designer Feedback | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/full/10.1145/3772318.3790536",
+        "title": "“It Became My Buddy, But I’m Not Afraid to Disagree”: A Multi-Session Study of UX Evaluators Collaborating with Conversational AI Assistants | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790536",
+        "title": "“It Became My Buddy, But I’m Not Afraid to Disagree”: A Multi-Session Study of UX Evaluators Collaborating with Conversational AI Assistants | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3772318.3790779",
+        "title": "InspirationGraph for Progressive Design Space Exploration | Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        "fetched": false
+      },
+      {
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1988808/full",
+        "title": "Frontiers | Technology acceptance and affect in generative AI-assisted design: associations with perceived design novelty and utility",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.47427",
+        "title": "\"I Can Make Anything\": How Vibe Coding Shapes Co-Design Dynamics with Children",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.44419",
+        "title": "'Deshi Ad Studio': A Participatory AI Tool for Culturally Grounded Advertisement Making",
+        "fetched": false
+      },
+      {
+        "url": "https://dergipark.org.tr/en/pub/asdt/article/2027203",
+        "title": "\n            \n    Yapay zekâ destekli arayüz tasarımında insan-makine iş birliği ve tasarım araçlarının karşılaştırılması\n    -\n    Art-ekin Sanat Tasarım Dergisi\n    ",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.44473",
+        "title": "Contextual Design Friction to Foster Mindful Interaction in Human-AI Collaboration",
+        "fetched": false
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2778934",
+        "title": "Relational Framing Shapes the Effects of AI-Initiated Input on Decision Confidence and Trust in AI: International Journal of Human–Computer Interaction: Vol 0, No 0 - Get Access",
+        "fetched": false
+      },
+      {
+        "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1983937/full",
+        "title": "Frontiers | Generative AI course affordances and creative design problem-solving behaviors: evidence from project-based design courses in application-oriented universities",
+        "fetched": false
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.47068",
+        "title": "https://arxiv.org/abs/2612.47068",
+        "fetched": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.42116",
+        "title": "https://arxiv.org/abs/2612.42116",
+        "fetched": true
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1080/10447318.2026.2778934",
+        "title": "https://api.crossref.org/works/10.1080/10447318.2026.2778934",
+        "fetched": true
+      }
+    ],
+    "activity": [
+      {
+        "tool": "browserbase_search",
+        "query": "after:2026-12-24 before:2027-01-01 arXiv human computer interaction UX design large language models AI interface study",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "site:dl.acm.org OR site:sciencedirect.com after:2026-12-24 before:2027-01-01 human AI collaboration interaction design user experience generative AI designers",
+        "url": null
+      },
+      {
+        "tool": "browserbase_search",
+        "query": "December 25–31 2026 human-AI co-design LLM prototyping user study onboarding agency generative interfaces HCI papers open access",
+        "url": null
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.44473"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.48682"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.47068"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.46433"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.42116"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2778934"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://dergipark.org.tr/en/pub/asdt/article/2027203"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.47427"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://arxiv.org/abs/2612.50896"
+      },
+      {
+        "tool": "browserbase_fetch",
+        "url": "https://api.crossref.org/works/10.1080/10447318.2026.2778934"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Contextual Design Friction to Foster Mindful Interaction in Human-AI Collaboration",
+      "discoveryUrl": "https://arxiv.org/abs/2612.44473",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.44473",
+        "title": "Contextual Design Friction to Foster Mindful Interaction in Human-AI Collaboration",
+        "published": "2026-12-28T08:27:44Z",
+        "url": "http://arxiv.org/abs/2612.44473v1",
+        "authors": "Junti Zhang et al.",
+        "abstract": "The drive toward frictionless AI systems promises efficiency but risks fostering mindless AI reliance, eroding the critical engagement and user control essential to meaningful human-AI collaboration. To counter this, researchers have proposed design friction, which strategically constrains AI outputs to disrupt heuristic acceptance and prompt analytical thinking. However, existing frictional designs have been evaluated only within single-task settings, leaving their cross-context efficacy unexamined, which is increasingly problematic as general-purpose generative AI is now deployed across tasks with widely varying cognitive demands. We operationalized two frictional design features: deliberate uncertainty and deliberate withholding, and evaluated them in a between-subjects experiment across four task contexts varying in stakes and creativity demand. We found that the effectiveness of AI friction is conditional on specific task characteristics. Deliberate uncertainty elevated critical thinking under high stakes, but offered little under low stakes. Deliberate withholding promoted autonomy and solution diversity in high-creativity tasks, but actively degraded task accuracy in low-creativity ones. We synthesize these findings into a contextual framework that reframes the design question from whether to introduce friction toward which form of friction suits which configuration of task demand.",
+        "authorCount": 5,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.44473.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "What to Revise, How Much Help? Effectiveness-Aware Argument Diagram and Progressive AI Feedback for Agency, Calibrated Reliance, Authorship, and Voice",
+      "discoveryUrl": "https://arxiv.org/abs/2612.42116",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.42116",
+        "title": "What to Revise, How Much Help? Effectiveness-Aware Argument Diagram and Progressive AI Feedback for Agency, Calibrated Reliance, Authorship, and Voice",
+        "published": "2026-12-25T13:05:30Z",
+        "url": "http://arxiv.org/abs/2612.42116v1",
+        "authors": "Natasha Atmadja et al.",
+        "abstract": "Intelligent writing assistants can improve drafts quickly, but immediate one-shot rewrites may bypass the reflection through which writers exercise agency, calibrate reliance on AI, maintain authorship, and preserve their voice. We present Revisage Analytics, a student-facing interface for argumentative revision that combines an effectiveness-aware Crossley argument diagram with Staged Feedback. Before acting on feedback, writers can use the diagram to identify missing argument elements, inspect support relationships, and compare the effectiveness of individual elements. Writers can request feedback in three stages. Location cues flag missing, weak, or poorly connected elements. Writers can then request indirect hints to guide self-correction and, if needed, direct revisions with explanations and justifications. Our mixed-methods study compared Staged Feedback and Immediate Feedback in a randomized experiment using the same diagram in both conditions. The study also included interaction-log analysis, stimulated-recall interviews, and expert linguistic review. Writers using Staged Feedback reported significantly higher levels of calibrated reliance, authorship, and voice preservation. Many Staged Feedback sessions ended without direct corrections. Linguistic analysis showed that writers who accessed corrections often expressed the suggested changes in their own words. Logs and interviews showed that writers navigated the diagram nonsequentially and revised deliberately before requesting corrections. We introduce revision-by-escalation, a mixed-initiative interaction paradigm that pairs inspectable, effectiveness-aware argument diagnostics with writer-controlled escalation of AI help. Together, the experimental and process data suggest that letting writers choose what to revise and how much help to request can support deliberate revision, calibrated reliance, authorship, and voice.",
+        "authorCount": 5,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.42116.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy",
+      "discoveryUrl": "https://arxiv.org/abs/2612.46433",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.46433",
+        "title": "From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy",
+        "published": "2026-12-29T11:36:07Z",
+        "url": "http://arxiv.org/abs/2612.46433v1",
+        "authors": "Yuchen Wu et al.",
+        "abstract": "Large language models (LLMs) exhibit sycophancy, prioritizing agreement with users over accurate or critical engagement. While prior work has identified diverse sycophancy subtypes and shown that user reception varies, how users differentially evaluate distinct subtypes and what factors shape their divergent judgments remain understudied. We address these gaps by synthesizing ML, NLP, and HCI research into a taxonomy of seven sycophancy subtypes. Grounded in this taxonomy, we conducted a two-stage study with 14 active LLM users, combining storyboard interviews with hands-on interaction and co-design. We find that users experience sycophancy not as a static defect, but as an interactive boundary renegotiated across contexts by situated expectations. Beyond suppression, we identify design opportunities for navigating sycophancy by making model dispositions transparent, enabling actionable plurality, and supporting continuous behavioral calibration. Finally, we argue that these mechanisms should look beyond momentary user preferences, fostering critical reflection and preserving human agency in ongoing decisions.",
+        "authorCount": 4,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.46433.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer",
+      "discoveryUrl": "https://arxiv.org/abs/2612.50896",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.50896",
+        "title": "Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer",
+        "published": "2026-12-31T16:58:00Z",
+        "url": "http://arxiv.org/abs/2612.50896v1",
+        "authors": "Shm Garanganao Almeda et al.",
+        "abstract": "Incorporating LLM-driven agents into software can increase its flexibility---but the innumerable interaction trajectories made possible in open-ended human-agent interactions are difficult for interaction designers to anticipate and constrain. We investigate LLM-mediated open-endedness, and how designers create strategies to manage it, through a study of Dramamancer: a platform for playing and authoring LLM-driven interactive narratives. We analyze traces and themes from an 8-month public deployment and a 2-month first-person engagement as a community of practice with 7 authors, including 3 authors from the development team. We characterize the interpretive uncertainty of human-authored, LLM-delivered storytelling, and the strategies authors develop to manage it: using deterministic tools to circumvent uncertainty, and shifting the style, scope, and abstraction level of what they attempt to control. We discuss considerations for LLM-mediated interaction design beyond interactive narrative, with insights for future systems to help designers sensemake agent behavior and author boundaries to steer open-ended interactions.",
+        "authorCount": 10,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.50896.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Toward Calibrating Mental Models of LLM-Infused Search through Onboarding",
+      "discoveryUrl": "https://arxiv.org/abs/2612.47068",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.47068",
+        "title": "Toward Calibrating Mental Models of LLM-Infused Search through Onboarding",
+        "published": "2026-12-29T18:02:22Z",
+        "url": "http://arxiv.org/abs/2612.47068v2",
+        "authors": "Oliver Huang et al.",
+        "abstract": "Information seeking requires choosing what to look for and which sources to use. LLM-infused search now makes these choices for users, out of their sight. On controversial topics where no single answer is correct, these choices depend heavily on how users word their questions. Prior work has found that LLM-infused search widens the gap between people with different views more than traditional search does. People write more prompts that lean toward their own view, and judge what they find more one-sidedly. This gap builds up from individual searches. Users carry over misconceptions from traditional search, such as assuming that their own wording is neutral, and these need calibration. We propose a brief onboarding workflow, completed before users rely on LLM-infused search in everyday use, in which users experience this selective exposure, see how it shifts their own and others' opinions, and learn how their wording shapes what a response covers. We envision that calibrating mental models at the individual level can narrow the gap at the collective level. In this paper, we argue why such onboarding could calibrate users' mental models of LLM-infused search, and outline the challenges and open questions in designing it.",
+        "authorCount": 3,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.47068.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [],
+      "proposedTags": []
+    },
+    {
+      "title": "Relational Framing Shapes the Effects of AI-Initiated Input on Decision Confidence and Trust in AI",
+      "discoveryUrl": "https://doi.org/10.1080/10447318.2026.2778934",
+      "candidate": {
+        "source": "crossref",
+        "doi": "10.1080/10447318.2026.2778934",
+        "title": "Relational Framing Shapes the Effects of AI-Initiated Input on Decision Confidence and Trust in AI",
+        "published": "2026-12-29",
+        "url": "https://doi.org/10.1080/10447318.2026.2778934",
+        "authors": "Ruichen Niu et al.",
+        "abstract": null,
+        "authorCount": 5,
+        "venue": "International Journal of Human–Computer Interaction",
+        "venueType": "peer-reviewed"
+      },
+      "status": "failed",
+      "reason": "full text fetch failed: 403"
+    },
+    {
+      "title": "Who Gets to Decide? Generative AI and Occupational Jurisdiction in UX Practice",
+      "discoveryUrl": "https://arxiv.org/abs/2612.48682",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.48682",
+        "title": "Who Gets to Decide? Generative AI and Occupational Jurisdiction in UX Practice",
+        "published": "2026-12-30T15:41:48Z",
+        "url": "http://arxiv.org/abs/2612.48682v1",
+        "authors": "Prakash Chandra Shukla et al.",
+        "abstract": "Generative AI enables colleagues across product teams to produce interfaces and prototypes, creating new occasions to negotiate UX occupational roles. Using occupational jurisdiction as a sensitizing lens, we conducted a hybrid thematic analysis of 138 r/UXDesign threads and their comments. Contributors described generated artifacts that opened exploration and others treated as effectively settled before design review. Their accounts distinguish retained approval from practical opportunities to influence a proposal's premises or secure substantial revision. Contributors questioned whether expanded responsibilities brought recognition and whether review arrangements would receive organizational support. These accounts extend descriptions of blurred occupational boundaries by specifying how similar participation can accompany different opportunities to direct work. They also distinguish assigned review duties from reports or expectations of being held answerable for outcomes. For HCI, the findings motivate evaluating AI-supported workflows through reviewers' scope to redirect decisions and the workload required to do so, alongside the artifacts produced.",
+        "authorCount": 6,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "failed",
+      "reason": "model returned \"needs-review\" for study_type — needs a human decision, not writable"
+    },
+    {
+      "title": "Human-machine collaboration in AI-assisted interface design and comparison of design tools",
+      "discoveryUrl": "https://dergipark.org.tr/en/pub/asdt/article/2027203",
+      "status": "unresolved",
+      "reason": "No unambiguous registry match for the claimed title."
+    },
+    {
+      "title": "“I Can Make Anything”: How Vibe Coding Shapes Co-Design Dynamics with Children",
+      "discoveryUrl": "https://arxiv.org/abs/2612.47427",
+      "candidate": {
+        "source": "arxiv",
+        "arxivId": "2612.47427",
+        "title": "\"I Can Make Anything\": How Vibe Coding Shapes Co-Design Dynamics with Children",
+        "published": "2026-12-29T22:30:56Z",
+        "url": "http://arxiv.org/abs/2612.47427v1",
+        "authors": "Daeun Hwang et al.",
+        "abstract": "Children in co-design encounter a gap between their design ideas and what they can build. Bridging this gap often required adult technical mediation, which limited children's ability to direct the artifact. We present a five-session exploratory study incorporating vibe coding into co-design with children ages 6-11 at an intergenerational design group. Children directed artifact creation through natural language, while adults reorganized their roles around children's directive control. The gap between children's ideas and the artifact came from how the AI interpreted their words instead of what children could build. System imprecision, visual mismatch, and modality constraints introduced challenges that required adults' relational support. This work contributes: an exploratory framework describing how vibe coding's technical properties shaped adult-child relational dynamics, and strategies children developed without explicit instruction to work with AI, a theoretical examination of how prior co-design models apply with AI-mediated execution, and practical guidance for vibe coding in co-design.",
+        "authorCount": 8,
+        "venue": "arXiv",
+        "venueType": "preprint"
+      },
+      "status": "written",
+      "fileName": "2026-2612.47427.md",
+      "reason": "Ready for automated validation and publication.",
+      "repairs": [
+        "re-extracted once after validation failure"
+      ],
+      "proposedTags": []
+    }
+  ]
+}
